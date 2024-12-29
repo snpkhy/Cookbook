@@ -1,0 +1,95 @@
+﻿<controls:MetroWindow x:Class="Cookbook.Views.MainWindow"
+                      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                      xmlns:controls="http://metro.mahapps.com/winfx/xaml/controls"
+                      xmlns:prism="http://prismlibrary.com/"
+                      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                      xmlns:viewModels="clr-namespace:Cookbook.ViewModels"
+                      xmlns:icons="http://metro.mahapps.com/winfx/xaml/iconpacks"
+                      xmlns:behaviors="http://schemas.microsoft.com/xaml/behaviors"
+                      mc:Ignorable="d"
+                      Height="450" Width="800"
+                      prism:ViewModelLocator.AutoWireViewModel="True"
+                      d:DataContext="{d:DesignInstance viewModels:MainWindowViewModel}">
+
+    <controls:MetroWindow.Resources>
+        <!--<ResourceDictionary>
+            --><!-- This is the template for all menu items. In this sample we use the glyph items. --><!--
+            <DataTemplate x:Key="HamburgerMenuItem" DataType="{x:Type controls:HamburgerMenuGlyphItem}">
+                <DockPanel Height="48" LastChildFill="True">
+                    <Grid x:Name="IconPart" Width="{Binding RelativeSource={RelativeSource AncestorType={x:Type controls:HamburgerMenu}}, Path=CompactPaneLength}" DockPanel.Dock="Left">
+                        <Image Margin="12" HorizontalAlignment="Center" VerticalAlignment="Center" Source="{Binding Glyph}"/>
+                    </Grid>
+                    <TextBlock x:Name="TextPart" VerticalAlignment="Center" FontSize="16" Text="{Binding Label}"/>
+                </DockPanel>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType={x:Type controls:HamburgerMenu}}, Path=PanePlacement}">
+                        <Setter TargetName="IconPart" Property="DockPanel.Dock" Value="Right"/>
+                        <Setter TargetName="TextPart" Property="Margin" Value="8,0,0,0"/>
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+
+            --><!-- This is the template for the option menu item --><!--
+            <DataTemplate x:Key="HamburgerOptionsMenuItem" DataType="{x:Type controls:HamburgerMenuIconItem}">
+                <DockPanel Height="48" LastChildFill="True">
+                    <ContentControl x:Name="IconPart" Width="{Binding RelativeSource={RelativeSource AncestorType={x:Type controls:HamburgerMenu}}, Path=CompactPaneLength}" Content="{Binding Icon}" DockPanel.Dock="Left" Focusable="False" IsTabStop="False"/>
+                    <TextBlock x:Name="TextPart" VerticalAlignment="Center" FontSize="16" Text="{Binding Label}"/>
+                </DockPanel>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType={x:Type controls:HamburgerMenu}}, Path=PanePlacement}" Value="Right">
+                        <Setter TargetName="IconPart" Property="DockPanel.Dock" Value="Right"/>
+                        <Setter TargetName="TextPart" Property="Margin" Value="8,0,0,0"/>
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+
+        </ResourceDictionary>-->
+    </controls:MetroWindow.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- PaneBackground #33FB86 -->
+        <controls:HamburgerMenu Grid.Column="0" PaneBackground="#33FB86" DisplayMode="CompactOverlay" HamburgerWidth="48" ItemTemplate="{StaticResource HamburgerMenuItem}" OptionsItemTemplate="{StaticResource HamburgerOptionsMenuItem}">
+            <!-- Header -->
+            <controls:HamburgerMenu.HamburgerMenuHeaderTemplate>
+                <DataTemplate>
+                    <!--<TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16" Foreground="White" Text="Main menu"/>-->
+                    <TextBox controls:TextBoxHelper.Watermark="Search" Style="{StaticResource MahApps.Styles.TextBox.Search}" VerticalAlignment="Center"/>
+                </DataTemplate>
+            </controls:HamburgerMenu.HamburgerMenuHeaderTemplate>
+            <!-- Items -->
+            <controls:HamburgerMenu.ItemsSource>
+                <controls:HamburgerMenuItemCollection>
+                    <!--<controls:HamburgerMenuIconItem Icon="{icons:ForkAwesome Kind=Home}"/>-->
+                    <controls:HamburgerMenuGlyphItem Glyph="\Resources\home.png" Label="Home"/>
+                </controls:HamburgerMenuItemCollection>
+            </controls:HamburgerMenu.ItemsSource>
+
+            <behaviors:Interaction.Triggers>
+                <behaviors:EventTrigger EventName="ItemInvoked">
+                    <behaviors:InvokeCommandAction Command="{Binding ItemInvokedCommand}" CommandParameter="{Binding RelativeSource={RelativeSource Self}}"/>
+                </behaviors:EventTrigger>
+            </behaviors:Interaction.Triggers>
+        </controls:HamburgerMenu>
+
+        <!-- APPLICATION'S THEME CHANGING -->
+        <!--<ToggleButton Grid.Column="1" Width="200" Height="50">
+            <TextBlock Text="{Binding Text}"/>
+            <behaviors:Interaction.Triggers>
+                <behaviors:EventTrigger EventName="Checked">
+                    <behaviors:InvokeCommandAction Command="{Binding ChangeThemeToDarkCommand}"/>
+                </behaviors:EventTrigger>
+                <behaviors:EventTrigger EventName="Unchecked">
+                    <behaviors:InvokeCommandAction Command="{Binding ChangeThemeToLightCommand}"/>
+                </behaviors:EventTrigger>
+            </behaviors:Interaction.Triggers>
+        </ToggleButton>-->
+
+    </Grid>
+</controls:MetroWindow>

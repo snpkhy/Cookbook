@@ -1,0 +1,27 @@
+﻿using Cookbook.Views;
+using System.Windows;
+using MahApps.Metro.Controls.Dialogs;
+using Cookbook.DataBase;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+
+namespace Cookbook;
+
+public partial class App
+{
+	protected override Window CreateShell()
+	{
+		return Container.Resolve<MainWindow>();
+	}
+
+	protected override void OnStartup(StartupEventArgs e)
+	{
+		DatabaseFacade facade = new DatabaseFacade(new UserDataContext());
+		facade.EnsureCreated();
+		base.OnStartup(e);
+	}
+
+	protected override void RegisterTypes(IContainerRegistry containerRegistry)
+	{
+		containerRegistry.RegisterSingleton<IDialogCoordinator, DialogCoordinator>();
+	}
+}
