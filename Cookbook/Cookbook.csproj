@@ -30,6 +30,7 @@
 
   <ItemGroup>
     <Folder Include="EventAggregator\" />
+    <Folder Include="Styles\" />
   </ItemGroup>
 
 </Project>

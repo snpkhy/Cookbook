@@ -8,7 +8,7 @@ public class Recipe
 	[Key]
 	public Guid              Id          { get; set; } = Guid.NewGuid(); // for identification purposes
 	public string?           Name        { get; set; }
-	public RecipeDifficulty? Difficulty  { get; set; } 
+	public RecipeDifficulty? Difficulty  { get; set; }
 	public int?              Servings    { get; set; } // number of servings
 	public string?           PrepTime    { get; set; } 
 	public string?           CookTime    { get; set; }

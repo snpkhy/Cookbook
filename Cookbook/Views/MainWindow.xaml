@@ -14,8 +14,8 @@
                       d:DataContext="{d:DesignInstance viewModels:MainWindowViewModel}">
 
     <controls:MetroWindow.Resources>
-        <!--<ResourceDictionary>
-            --><!-- This is the template for all menu items. In this sample we use the glyph items. --><!--
+        <ResourceDictionary>
+             <!--This is the template for all menu items. In this sample we use the glyph items.--> 
             <DataTemplate x:Key="HamburgerMenuItem" DataType="{x:Type controls:HamburgerMenuGlyphItem}">
                 <DockPanel Height="48" LastChildFill="True">
                     <Grid x:Name="IconPart" Width="{Binding RelativeSource={RelativeSource AncestorType={x:Type controls:HamburgerMenu}}, Path=CompactPaneLength}" DockPanel.Dock="Left">
@@ -31,7 +31,7 @@
                 </DataTemplate.Triggers>
             </DataTemplate>
 
-            --><!-- This is the template for the option menu item --><!--
+             <!--This is the template for the option menu item--> 
             <DataTemplate x:Key="HamburgerOptionsMenuItem" DataType="{x:Type controls:HamburgerMenuIconItem}">
                 <DockPanel Height="48" LastChildFill="True">
                     <ContentControl x:Name="IconPart" Width="{Binding RelativeSource={RelativeSource AncestorType={x:Type controls:HamburgerMenu}}, Path=CompactPaneLength}" Content="{Binding Icon}" DockPanel.Dock="Left" Focusable="False" IsTabStop="False"/>
@@ -44,23 +44,24 @@
                     </DataTrigger>
                 </DataTemplate.Triggers>
             </DataTemplate>
-
-        </ResourceDictionary>-->
+            <Thickness x:Key="Margin">5,5,5,5</Thickness>
+        </ResourceDictionary>
     </controls:MetroWindow.Resources>
 
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto"/>
             <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
 
         <!-- PaneBackground #33FB86 -->
-        <controls:HamburgerMenu Grid.Column="0" PaneBackground="#33FB86" DisplayMode="CompactOverlay" HamburgerWidth="48" ItemTemplate="{StaticResource HamburgerMenuItem}" OptionsItemTemplate="{StaticResource HamburgerOptionsMenuItem}">
+        <controls:HamburgerMenu Grid.Column="0" DisplayMode="CompactOverlay" HamburgerWidth="48" ItemTemplate="{StaticResource HamburgerMenuItem}" OptionsItemTemplate="{StaticResource HamburgerOptionsMenuItem}">
             <!-- Header -->
             <controls:HamburgerMenu.HamburgerMenuHeaderTemplate>
                 <DataTemplate>
                     <!--<TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16" Foreground="White" Text="Main menu"/>-->
-                    <TextBox controls:TextBoxHelper.Watermark="Search" Style="{StaticResource MahApps.Styles.TextBox.Search}" VerticalAlignment="Center"/>
+                    <TextBox controls:TextBoxHelper.Watermark="Search" Style="{StaticResource MahApps.Styles.TextBox.Search}" VerticalAlignment="Center" Margin="5"/>
                 </DataTemplate>
             </controls:HamburgerMenu.HamburgerMenuHeaderTemplate>
             <!-- Items -->
@@ -78,18 +79,26 @@
             </behaviors:Interaction.Triggers>
         </controls:HamburgerMenu>
 
-        <!-- APPLICATION'S THEME CHANGING -->
-        <!--<ToggleButton Grid.Column="1" Width="200" Height="50">
-            <TextBlock Text="{Binding Text}"/>
-            <behaviors:Interaction.Triggers>
-                <behaviors:EventTrigger EventName="Checked">
-                    <behaviors:InvokeCommandAction Command="{Binding ChangeThemeToDarkCommand}"/>
-                </behaviors:EventTrigger>
-                <behaviors:EventTrigger EventName="Unchecked">
-                    <behaviors:InvokeCommandAction Command="{Binding ChangeThemeToLightCommand}"/>
-                </behaviors:EventTrigger>
-            </behaviors:Interaction.Triggers>
-        </ToggleButton>-->
+         <!--APPLICATION'S THEME CHANGING--> 
+        <Button Grid.Column="2"
+                Margin="{StaticResource Margin}"
+                Width="30"
+                Height="30"
+                Command="{Binding ChangeThemeToLightCommand}"
+                VerticalAlignment="Top"
+                controls:VisibilityHelper.IsVisible="{Binding Path=IsDarkTheme}">
+            <icons:Modern Kind="WeatherSun"/>
+        </Button>
+        
+        <Button Grid.Column="2" 
+                Margin="{StaticResource Margin}"
+                Width="30"
+                Height="30"
+                Command="{Binding ChangeThemeToDarkCommand}" 
+                VerticalAlignment="Top"
+                controls:VisibilityHelper.IsCollapsed="{Binding Path=IsDarkTheme}">
+            <icons:Modern Kind="Moon"/>
+        </Button>
 
     </Grid>
 </controls:MetroWindow>

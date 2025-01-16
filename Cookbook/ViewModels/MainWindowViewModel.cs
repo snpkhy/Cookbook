@@ -1,50 +1,46 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using ControlzEx.Theming;
 using System.Windows;
-using ControlzEx.Theming;
 
 namespace Cookbook.ViewModels;
-	
+
 public class MainWindowViewModel : BindableBase
 {
-	#region public string Text
+	#region public bool IsDarkTheme
 
-	private string? _text;
-
-	public string? Text
+	private bool _isDarkTheme;
+	public bool IsDarkTheme
 	{
-		get => _text;
-		set => SetProperty(ref _text, value);
+		get => _isDarkTheme;
+		set => SetProperty(ref _isDarkTheme, value);
 	}
 
 	#endregion
 
 	public MainWindowViewModel()
 	{
-		ItemInvokedCommand = new DelegateCommand<object>(OnItemInvoked);
-		//Text                      = "Dark";
-		//ChangeThemeToDarkCommand  = new DelegateCommand(ChangeThemeToDark);
-		//ChangeThemeToLightCommand = new DelegateCommand(ChangeThemeToLight);
+		ThemeManager.Current.ChangeTheme(Application.Current, "Dark", "Olive");
+		ItemInvokedCommand        = new DelegateCommand<object>(OnItemInvoked);
+		IsDarkTheme               = true;
+		ChangeThemeToDarkCommand  = new DelegateCommand(ChangeThemeToDark);
+		ChangeThemeToLightCommand = new DelegateCommand(ChangeThemeToLight);
 	}
 
-	public DelegateCommand<object> ItemInvokedCommand { get; }
+	#region public DelegateCommand<object> ItemInvokedCommand
 
+	public DelegateCommand<object> ItemInvokedCommand { get; }
 	void OnItemInvoked(object parameter)
 	{
 	}
 
+	#endregion
 
 	#region public DelegateCommand ChangeThemeToDarkCommand
 
 	public DelegateCommand ChangeThemeToDarkCommand { get; }
-
 	void ChangeThemeToDark()
 	{
-		Text = "Light";
-		ThemeManager.Current.ChangeTheme(Application.Current, "Dark.Orange");
+		IsDarkTheme = true;
+		ThemeManager.Current.ChangeTheme(Application.Current, "Dark.Olive");
 	}
 
 	#endregion
@@ -52,11 +48,10 @@ public class MainWindowViewModel : BindableBase
 	#region public DelegateCommand ChangeThemeToLightCommand
 
 	public DelegateCommand ChangeThemeToLightCommand { get; }
-
 	void ChangeThemeToLight()
 	{
-		Text = "Dark";
-		ThemeManager.Current.ChangeTheme(Application.Current, "Light.Orange");
+		IsDarkTheme = false;
+		ThemeManager.Current.ChangeTheme(Application.Current, "Light.Olive");
 	}
 
 	#endregion
