@@ -23,14 +23,12 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="Resources\home.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
+    <Folder Include="EventAggregator\" />
+    <Folder Include="Styles\" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="EventAggregator\" />
-    <Folder Include="Styles\" />
+    <Resource Include="Resources\home.png" />
   </ItemGroup>
 
 </Project>
