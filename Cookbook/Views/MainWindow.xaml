@@ -70,9 +70,21 @@
                 <controls:HamburgerMenuItemCollection>
                     <!--<controls:HamburgerMenuIconItem Glyph="{icons:ForkAwesome Kind=Home}"/>-->
                     <controls:HamburgerMenuGlyphItem Glyph="\Resources\home.png" Label="Home"/>
-                    <controls:
+                    <controls:HamburgerMenuGlyphItem Glyph="\Resources\question.png" Label="Help"/>
+                    <controls:HamburgerMenuGlyphItem Glyph="\Resources\settings.png" Label="Settings"/>
                 </controls:HamburgerMenuItemCollection>
             </controls:HamburgerMenu.ItemsSource>
+
+            <controls:HamburgerMenu.OptionsItemsSource>
+                <controls:HamburgerMenuItemCollection>
+                    <controls:HamburgerMenuIconItem>
+                        <controls:HamburgerMenuIconItem.Icon>
+                            <icons:PackIconMaterial Kind="Help" Width="30" Height="30" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="{StaticResource Margin}"/>
+                        </controls:HamburgerMenuIconItem.Icon>
+                    </controls:HamburgerMenuIconItem>
+                </controls:HamburgerMenuItemCollection>
+            </controls:HamburgerMenu.OptionsItemsSource>
+
 
             <behaviors:Interaction.Triggers>
                 <behaviors:EventTrigger EventName="ItemInvoked">

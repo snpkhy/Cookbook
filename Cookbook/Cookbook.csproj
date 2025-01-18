@@ -10,6 +10,8 @@
 
   <ItemGroup>
     <None Remove="Resources\home.png" />
+    <None Remove="Resources\question.png" />
+    <None Remove="Resources\settings.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -28,7 +30,15 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="Resources\home.png" />
+    <Resource Include="Resources\home.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\question.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\settings.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
   </ItemGroup>
 
 </Project>
