@@ -15,12 +15,9 @@
 
     <controls:MetroWindow.Resources>
         <ResourceDictionary>
-             <!--This is the template for all menu items. In this sample we use the glyph items.--> 
-            <DataTemplate x:Key="HamburgerMenuItem" DataType="{x:Type controls:HamburgerMenuGlyphItem}">
+            <DataTemplate x:Key="HamburgerMenuItem" DataType="{x:Type controls:HamburgerMenuIconItem}">
                 <DockPanel Height="48" LastChildFill="True">
-                    <Grid x:Name="IconPart" Width="{Binding RelativeSource={RelativeSource AncestorType={x:Type controls:HamburgerMenu}}, Path=CompactPaneLength}" DockPanel.Dock="Left">
-                        <Image Margin="12" HorizontalAlignment="Center" VerticalAlignment="Center" Source="{Binding Glyph}"/>
-                    </Grid>
+                    <ContentControl x:Name="IconPart" Width="{Binding RelativeSource={RelativeSource AncestorType={x:Type controls:HamburgerMenu}}, Path=CompactPaneLength}" Content="{Binding Icon}" DockPanel.Dock="Left" Focusable="False" IsTabStop="False"/>
                     <TextBlock x:Name="TextPart" VerticalAlignment="Center" FontSize="16" Text="{Binding Label}"/>
                 </DockPanel>
                 <DataTemplate.Triggers>
@@ -31,7 +28,6 @@
                 </DataTemplate.Triggers>
             </DataTemplate>
 
-             <!--This is the template for the option menu item--> 
             <DataTemplate x:Key="HamburgerOptionsMenuItem" DataType="{x:Type controls:HamburgerMenuIconItem}">
                 <DockPanel Height="48" LastChildFill="True">
                     <ContentControl x:Name="IconPart" Width="{Binding RelativeSource={RelativeSource AncestorType={x:Type controls:HamburgerMenu}}, Path=CompactPaneLength}" Content="{Binding Icon}" DockPanel.Dock="Left" Focusable="False" IsTabStop="False"/>
@@ -54,24 +50,32 @@
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
-        
-        <Image/>
 
-        <controls:HamburgerMenu Grid.Column="0" DisplayMode="CompactOverlay" HamburgerWidth="48" ItemTemplate="{StaticResource HamburgerMenuItem}" OptionsItemTemplate="{StaticResource HamburgerOptionsMenuItem}">
-            <!-- Header -->
+        <controls:HamburgerMenu Grid.Column="0" DisplayMode="CompactOverlay" HamburgerWidth="48" ItemTemplate="{StaticResource HamburgerMenuItem}" OptionsItemTemplate="{StaticResource HamburgerOptionsMenuItem}" OpenPaneLength="300">
             <controls:HamburgerMenu.HamburgerMenuHeaderTemplate>
                 <DataTemplate>
-                    <!--<TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16" Foreground="White" Text="Main menu"/>-->
-                    <TextBox controls:TextBoxHelper.Watermark="Search" Style="{StaticResource MahApps.Styles.TextBox.Search}" VerticalAlignment="Center" Margin="5"/>
+                    <TextBox controls:TextBoxHelper.Watermark="Search" Style="{StaticResource MahApps.Styles.TextBox.Search}" VerticalAlignment="Center" Margin="5" FontSize="16" Height="30"/>
                 </DataTemplate>
             </controls:HamburgerMenu.HamburgerMenuHeaderTemplate>
-            <!-- Items -->
+
             <controls:HamburgerMenu.ItemsSource>
                 <controls:HamburgerMenuItemCollection>
-                    <!--<controls:HamburgerMenuIconItem Glyph="{icons:ForkAwesome Kind=Home}"/>-->
-                    <controls:HamburgerMenuGlyphItem Glyph="\Resources\home.png" Label="Home"/>
-                    <controls:HamburgerMenuGlyphItem Glyph="\Resources\question.png" Label="Help"/>
-                    <controls:HamburgerMenuGlyphItem Glyph="\Resources\settings.png" Label="Settings"/>
+                    <controls:HamburgerMenuIconItem>
+                        <controls:HamburgerMenuIconItem.Icon>
+                            <icons:PackIconMaterial Kind="Plus" Width="20" Height="20" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="{StaticResource Margin}"/>
+                        </controls:HamburgerMenuIconItem.Icon>
+                        <controls:HamburgerMenuIconItem.Label>
+                            New Recipe
+                        </controls:HamburgerMenuIconItem.Label>
+                    </controls:HamburgerMenuIconItem>
+                    <controls:HamburgerMenuIconItem>
+                        <controls:HamburgerMenuIconItem.Icon>
+                            <icons:PackIconMaterial Kind="Home" Width="20" Height="20" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="{StaticResource Margin}"/>
+                        </controls:HamburgerMenuIconItem.Icon>
+                        <controls:HamburgerMenuIconItem.Label>
+                            Home
+                        </controls:HamburgerMenuIconItem.Label>
+                    </controls:HamburgerMenuIconItem>
                 </controls:HamburgerMenuItemCollection>
             </controls:HamburgerMenu.ItemsSource>
 
@@ -79,12 +83,22 @@
                 <controls:HamburgerMenuItemCollection>
                     <controls:HamburgerMenuIconItem>
                         <controls:HamburgerMenuIconItem.Icon>
-                            <icons:PackIconMaterial Kind="Help" Width="30" Height="30" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="{StaticResource Margin}"/>
+                            <icons:PackIconMaterial Kind="Help" Width="20" Height="20" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="{StaticResource Margin}"/>
                         </controls:HamburgerMenuIconItem.Icon>
+                        <controls:HamburgerMenuIconItem.Label>
+                            Help
+                        </controls:HamburgerMenuIconItem.Label>
+                    </controls:HamburgerMenuIconItem>
+                    <controls:HamburgerMenuIconItem>
+                        <controls:HamburgerMenuIconItem.Icon>
+                            <icons:PackIconMaterial Kind="Cog" Width="20" Height="20" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="{StaticResource Margin}"/>
+                        </controls:HamburgerMenuIconItem.Icon>
+                        <controls:HamburgerMenuIconItem.Label>
+                            Settings
+                        </controls:HamburgerMenuIconItem.Label>
                     </controls:HamburgerMenuIconItem>
                 </controls:HamburgerMenuItemCollection>
             </controls:HamburgerMenu.OptionsItemsSource>
-
 
             <behaviors:Interaction.Triggers>
                 <behaviors:EventTrigger EventName="ItemInvoked">
@@ -93,10 +107,9 @@
             </behaviors:Interaction.Triggers>
         </controls:HamburgerMenu>
 
-         <!--APPLICATION'S THEME CHANGING--> 
         <Button Grid.Column="2"
                 Margin="{StaticResource Margin}"
-                Width="30"
+                Width="50"
                 Height="30"
                 Command="{Binding ChangeThemeToLightCommand}"
                 VerticalAlignment="Top"
@@ -106,7 +119,7 @@
         
         <Button Grid.Column="2" 
                 Margin="{StaticResource Margin}"
-                Width="30"
+                Width="50"
                 Height="30"
                 Command="{Binding ChangeThemeToDarkCommand}" 
                 VerticalAlignment="Top"
