@@ -54,7 +54,7 @@
         <controls:HamburgerMenu Grid.Column="0" DisplayMode="CompactOverlay" HamburgerWidth="48" ItemTemplate="{StaticResource HamburgerMenuItem}" OptionsItemTemplate="{StaticResource HamburgerOptionsMenuItem}" OpenPaneLength="300">
             <controls:HamburgerMenu.HamburgerMenuHeaderTemplate>
                 <DataTemplate>
-                    <TextBox controls:TextBoxHelper.Watermark="Search" Style="{StaticResource MahApps.Styles.TextBox.Search}" VerticalAlignment="Center" Margin="5" FontSize="16" Height="30"/>
+                    <TextBox controls:TextBoxHelper.Watermark="Search" Style="{StaticResource MahApps.Styles.TextBox.Search}" VerticalAlignment="Center" Margin="5" FontSize="14" Height="30"/>
                 </DataTemplate>
             </controls:HamburgerMenu.HamburgerMenuHeaderTemplate>
 
@@ -106,6 +106,8 @@
                 </behaviors:EventTrigger>
             </behaviors:Interaction.Triggers>
         </controls:HamburgerMenu>
+
+        <ContentControl Grid.Column="1" prism:RegionManager.RegionName="ContentRegion" Margin="{StaticResource Margin}"/>
 
         <Button Grid.Column="2"
                 Margin="{StaticResource Margin}"
