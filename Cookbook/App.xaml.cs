@@ -23,5 +23,9 @@ public partial class App
 	protected override void RegisterTypes(IContainerRegistry containerRegistry)
 	{
 		containerRegistry.RegisterSingleton<IDialogCoordinator, DialogCoordinator>();
+		containerRegistry.RegisterForNavigation<AddRecipeView>();
+		containerRegistry.RegisterForNavigation<HomeView>();
+		containerRegistry.RegisterForNavigation<HelpView>();
+		containerRegistry.RegisterForNavigation<SettingsView>();
 	}
 }

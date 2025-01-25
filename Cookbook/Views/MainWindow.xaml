@@ -13,6 +13,12 @@
                       prism:ViewModelLocator.AutoWireViewModel="True"
                       d:DataContext="{d:DesignInstance viewModels:MainWindowViewModel}">
 
+    <behaviors:Interaction.Triggers>
+        <behaviors:EventTrigger EventName="Loaded">
+            <behaviors:InvokeCommandAction Command="{Binding MainWindowLoadedCommand}"/>
+        </behaviors:EventTrigger>
+    </behaviors:Interaction.Triggers>
+
     <controls:MetroWindow.Resources>
         <ResourceDictionary>
             <DataTemplate x:Key="HamburgerMenuItem" DataType="{x:Type controls:HamburgerMenuIconItem}">
