@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
+    <OutputPath>D:\Programming\college_projects\cookbook\Cookbook\Cookbook\bin\Debug</OutputPath>
   </PropertyGroup>
 
   <ItemGroup>
@@ -21,6 +22,12 @@
   <ItemGroup>
     <Folder Include="EventAggregator\" />
     <Folder Include="Styles\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="LanguageTranslation">
+      <HintPath>bin\Debug\net8.0-windows\LanguageTranslation.dll</HintPath>
+    </Reference>
   </ItemGroup>
 
 </Project>

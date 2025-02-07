@@ -1,5 +1,6 @@
 ﻿using Cookbook.Views;
 using System.Windows;
+using Cookbook.DAO;
 using MahApps.Metro.Controls.Dialogs;
 using Cookbook.DataBase;
 using Microsoft.EntityFrameworkCore.Infrastructure;
@@ -22,6 +23,7 @@ public partial class App
 
 	protected override void RegisterTypes(IContainerRegistry containerRegistry)
 	{
+		containerRegistry.Register<ITranslationsDao, TranslationsDao>();
 		containerRegistry.RegisterSingleton<IDialogCoordinator, DialogCoordinator>();
 		containerRegistry.RegisterForNavigation<AddRecipeView>();
 		containerRegistry.RegisterForNavigation<HomeView>();
