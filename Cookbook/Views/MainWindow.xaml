@@ -63,8 +63,7 @@
                                 HamburgerWidth="48" 
                                 ItemTemplate="{StaticResource HamburgerMenuItem}" 
                                 OptionsItemTemplate="{StaticResource HamburgerOptionsMenuItem}"
-                                SelectedItem="{Binding SelectedItem}"
-                                OpenPaneLength="300">
+                                SelectedItem="{Binding SelectedItem}">
             <controls:HamburgerMenu.HamburgerMenuHeaderTemplate>
                 <DataTemplate>
                     <TextBox controls:TextBoxHelper.Watermark="Search" 
