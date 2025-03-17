@@ -1,5 +1,4 @@
-﻿using System.Collections;
-using ControlzEx.Theming;
+﻿using ControlzEx.Theming;
 using System.Windows;
 using MahApps.Metro.Controls;
 
@@ -13,7 +12,9 @@ public class MainWindowViewModel : BindableBase
 
 	#endregion
 
-	private HamburgerMenuIconItem _selectedItem;
+	#region public HamburgerMenuIconItem SelectedItem
+
+	private HamburgerMenuIconItem _selectedItem = null!;
 	public HamburgerMenuIconItem SelectedItem
 	{
 		get => _selectedItem;
@@ -25,6 +26,8 @@ public class MainWindowViewModel : BindableBase
 			}
 		}
 	}
+
+	#endregion
 
 	#region public bool IsDarkTheme
 
@@ -41,12 +44,10 @@ public class MainWindowViewModel : BindableBase
 	{
 		_regionManager            = regionManager;
 		ThemeManager.Current.ChangeTheme(Application.Current, "Dark", "Olive");
-		ItemInvokedCommand        = new DelegateCommand<object>(OnItemInvoked);
 		IsDarkTheme               = true;
 		ChangeThemeToDarkCommand  = new DelegateCommand(ChangeThemeToDark);
 		ChangeThemeToLightCommand = new DelegateCommand(ChangeThemeToLight);
 		MainWindowLoadedCommand   = new DelegateCommand(MainWindowLoaded);
-		ItemClickCommand          = new DelegateCommand<object>(ItemClick);
 	}
 
 	#region public DelegateCommand MainWindowLoadedCommand
@@ -55,29 +56,6 @@ public class MainWindowViewModel : BindableBase
 	private void MainWindowLoaded()
 	{
 		_regionManager.RequestNavigate("ContentRegion", "SettingsView");
-	}
-
-	#endregion
-
-	#region public DelegateCommand<object> ItemClickCommand
-
-	public DelegateCommand<object> ItemClickCommand { get; }
-	private void ItemClick(object parameter)
-	{
-		//var e = parameter as ItemClickEventArgs;
-		//var hamburgerMenu = e.OriginalSource as HamburgerMenu;
-		//var itemsSource = (IEnumerable)hamburgerMenu?.ItemsSource;
-		
-	}
-
-	#endregion
-
-	#region public DelegateCommand<object> ItemInvokedCommand
-
-	public DelegateCommand<object> ItemInvokedCommand { get; }
-	private void OnItemInvoked(object parameter)
-	{
-
 	}
 
 	#endregion

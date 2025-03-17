@@ -27,6 +27,7 @@ public partial class App
 		containerRegistry.RegisterSingleton<IDialogCoordinator, DialogCoordinator>();
 		containerRegistry.RegisterForNavigation<AddRecipeView>();
 		containerRegistry.RegisterForNavigation<HomeView>();
+		containerRegistry.RegisterForNavigation<AccountView>();
 		containerRegistry.RegisterForNavigation<HelpView>();
 		containerRegistry.RegisterForNavigation<SettingsView>();
 	}

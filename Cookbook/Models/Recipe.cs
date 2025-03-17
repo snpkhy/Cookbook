@@ -15,4 +15,5 @@ public class Recipe
 	public string?           TotalTime   { get; set; }
 	public int?              Rating      { get; set; } // from 0 to 5
 	public string?           Description { get; set; }
+	public string?           Photos      { get; set; }
 }

@@ -103,7 +103,20 @@
                             Home
                         </controls:HamburgerMenuIconItem.Label>
                     </controls:HamburgerMenuIconItem>
-                    <controls:HamburgerMenuIconItem Tag="Help">
+                    <controls:HamburgerMenuIconItem Tag="Account">
+                        <controls:HamburgerMenuIconItem.Icon>
+                            <icons:PackIconMaterial Kind="Account" 
+                                                    Width="20" 
+                                                    Height="20" 
+                                                    VerticalAlignment="Center" 
+                                                    HorizontalAlignment="Center" 
+                                                    Margin="{StaticResource Margin}"/>
+                        </controls:HamburgerMenuIconItem.Icon>
+                        <controls:HamburgerMenuIconItem.Label>
+                            Account
+                        </controls:HamburgerMenuIconItem.Label>
+                    </controls:HamburgerMenuIconItem>
+                        <controls:HamburgerMenuIconItem Tag="Help">
                         <controls:HamburgerMenuIconItem.Icon>
                             <icons:PackIconMaterial Kind="Help" 
                                                     Width="20" 
@@ -162,15 +175,6 @@
                     </controls:HamburgerMenuIconItem>
                 </controls:HamburgerMenuItemCollection>
             </controls:HamburgerMenu.OptionsItemsSource>-->
-
-            <behaviors:Interaction.Triggers>
-                <behaviors:EventTrigger EventName="ItemInvoked">
-                    <behaviors:InvokeCommandAction Command="{Binding ItemInvokedCommand}" PassEventArgsToCommand="True"/>
-                </behaviors:EventTrigger>
-                <behaviors:EventTrigger EventName="ItemClick">
-                    <behaviors:InvokeCommandAction Command="{Binding ItemClickCommand}" PassEventArgsToCommand="True"/>
-                </behaviors:EventTrigger>
-            </behaviors:Interaction.Triggers>
         </controls:HamburgerMenu>
 
         <ContentControl Grid.Column="1" prism:RegionManager.RegionName="ContentRegion" Margin="{StaticResource Margin}"/>
