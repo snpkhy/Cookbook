@@ -1,7 +1,7 @@
 ﻿using System.Xml.Linq;
 using Cookbook.Utils;
 
-namespace Cookbook.DAO;
+namespace Cookbook.Dao;
 
 internal class TranslationsDao : ITranslationsDao
 {

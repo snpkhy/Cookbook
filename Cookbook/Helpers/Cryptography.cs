@@ -1,6 +1,7 @@
 ﻿using System.IO;
 using System.Security.Cryptography;
 using System.Text;
+using Cookbook.Utils;
 
 namespace Cookbook.Helpers;
 
@@ -16,18 +17,26 @@ public static class Cryptography
 	}
 	public static byte[] Encrypt(byte[] key)
 	{
-		using (SymmetricAlgorithm symmetricAlgorithm = Aes.Create())
+		try
 		{
-			using (ICryptoTransform cryptoTransform = symmetricAlgorithm.CreateEncryptor(new PasswordDeriveBytes(CryptographyBase.Key, null).GetBytes(16), new byte[16]))
+			using (SymmetricAlgorithm symmetricAlgorithm = Aes.Create())
 			{
-				using (MemoryStream memoryStream = new MemoryStream())
-				using (CryptoStream cryptoStream = new CryptoStream(memoryStream, cryptoTransform, CryptoStreamMode.Write))
+				using (ICryptoTransform cryptoTransform = symmetricAlgorithm.CreateEncryptor(new PasswordDeriveBytes(CryptographyBase.Key, null).GetBytes(16), new byte[16]))
 				{
-					cryptoStream.Write(key, 0, key.Length);
-					cryptoStream.FlushFinalBlock();
-					return memoryStream.ToArray();
+					using (MemoryStream memoryStream = new MemoryStream())
+					using (CryptoStream cryptoStream = new CryptoStream(memoryStream, cryptoTransform, CryptoStreamMode.Write))
+					{
+						cryptoStream.Write(key, 0, key.Length);
+						cryptoStream.FlushFinalBlock();
+						return memoryStream.ToArray();
+					}
 				}
 			}
+		}
+		catch (Exception ex)
+		{
+			Logger.LogInfo(ex.Message);
+			return null!;
 		}
 	}
 	public static string Decrypt(string str)

@@ -12,23 +12,6 @@ public class MainWindowViewModel : BindableBase
 
 	#endregion
 
-	#region public HamburgerMenuIconItem SelectedItem
-
-	private HamburgerMenuIconItem _selectedItem = null!;
-	public HamburgerMenuIconItem SelectedItem
-	{
-		get => _selectedItem;
-		set
-		{
-			if (SetProperty(ref _selectedItem, value))
-			{
-				_regionManager.RequestNavigate("ContentRegion", _selectedItem.Tag + "View");
-			}
-		}
-	}
-
-	#endregion
-
 	#region public bool IsDarkTheme
 
 	private bool _isDarkTheme;
@@ -44,14 +27,21 @@ public class MainWindowViewModel : BindableBase
 	{
 		_regionManager            = regionManager;
 		ThemeManager.Current.ChangeTheme(Application.Current, "Dark", "Olive");
-		IsDarkTheme               = true;
-		ChangeThemeToDarkCommand  = new DelegateCommand(ChangeThemeToDark);
-		ChangeThemeToLightCommand = new DelegateCommand(ChangeThemeToLight);
+		//IsDarkTheme               = true;
+		//ChangeThemeToDarkCommand  = new DelegateCommand(ChangeThemeToDark);
+		//ChangeThemeToLightCommand = new DelegateCommand(ChangeThemeToLight);
 		MainWindowLoadedCommand   = new DelegateCommand(MainWindowLoaded);
+		NavigateCommand           = new DelegateCommand<string>(Navigate);
+	}
+
+	public DelegateCommand<string> NavigateCommand { get; }
+	private void Navigate(string viewName)
+	{
+		_regionManager.RequestNavigate("ContentRegion", viewName);
 	}
 
 	#region public DelegateCommand MainWindowLoadedCommand
-	
+
 	public DelegateCommand MainWindowLoadedCommand { get; }
 	private void MainWindowLoaded()
 	{
@@ -62,23 +52,23 @@ public class MainWindowViewModel : BindableBase
 
 	#region public DelegateCommand ChangeThemeToDarkCommand
 
-	public DelegateCommand ChangeThemeToDarkCommand { get; }
-	void ChangeThemeToDark()
-	{
-		IsDarkTheme = true;
-		ThemeManager.Current.ChangeTheme(Application.Current, "Dark.Olive");
-	}
+	//public DelegateCommand ChangeThemeToDarkCommand { get; }
+	//void ChangeThemeToDark()
+	//{
+	//	IsDarkTheme = true;
+	//	ThemeManager.Current.ChangeTheme(Application.Current, "Dark.Olive");
+	//}
 
 	#endregion
 
 	#region public DelegateCommand ChangeThemeToLightCommand
 
-	public DelegateCommand ChangeThemeToLightCommand { get; }
-	void ChangeThemeToLight()
-	{
-		IsDarkTheme = false;
-		ThemeManager.Current.ChangeTheme(Application.Current, "Light.Olive");
-	}
+	//public DelegateCommand ChangeThemeToLightCommand { get; }
+	//void ChangeThemeToLight()
+	//{
+	//	IsDarkTheme = false;
+	//	ThemeManager.Current.ChangeTheme(Application.Current, "Light.Olive");
+	//}
 
 	#endregion
 }

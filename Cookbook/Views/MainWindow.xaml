@@ -6,6 +6,7 @@
                       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
                       xmlns:viewModels="clr-namespace:Cookbook.ViewModels"
+                      xmlns:views="clr-namespace:Cookbook.Views"
                       xmlns:icons="http://metro.mahapps.com/winfx/xaml/iconpacks"
                       xmlns:behaviors="http://schemas.microsoft.com/xaml/behaviors"
                       mc:Ignorable="d"
@@ -46,30 +47,24 @@
                     </DataTrigger>
                 </DataTemplate.Triggers>
             </DataTemplate>
+
             <Thickness x:Key="Margin">5,5,5,5</Thickness>
         </ResourceDictionary>
     </controls:MetroWindow.Resources>
 
     <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto"/>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="Auto"/>
-        </Grid.ColumnDefinitions>
-
         <controls:HamburgerMenu x:Name="HamburgerMenu" 
-                                Grid.Column="0" 
-                                DisplayMode="CompactOverlay" 
-                                HamburgerWidth="48" 
+                                DisplayMode="CompactOverlay"
+                                CanResizeOpenPane="False"
+                                HamburgerWidth="48"
                                 ItemTemplate="{StaticResource HamburgerMenuItem}" 
                                 OptionsItemTemplate="{StaticResource HamburgerOptionsMenuItem}"
-                                SelectedItem="{Binding SelectedItem}">
-            <controls:HamburgerMenu.HamburgerMenuHeaderTemplate>
+                                prism:RegionManager.RegionName="ContentRegion" >
+            <controls:HamburgerMenu.HamburgerMenuHeaderTemplate>  
                 <DataTemplate>
                     <TextBox controls:TextBoxHelper.Watermark="Search" 
                              Style="{StaticResource MahApps.Styles.TextBox.Search}" 
-                             VerticalAlignment="Center" 
-                             Margin="5" 
+                             VerticalAlignment="Center" Margin="5" 
                              FontSize="14" 
                              Height="30"/>
                 </DataTemplate>
@@ -77,77 +72,59 @@
 
             <controls:HamburgerMenu.ItemsSource>
                 <controls:HamburgerMenuItemCollection>
-                    <controls:HamburgerMenuIconItem Tag="AddRecipe">
+                    <controls:HamburgerMenuIconItem Tag="AddRecipe"
+                                                    Command="{Binding NavigateCommand}"
+                                                    CommandParameter="AddRecipeView">
                         <controls:HamburgerMenuIconItem.Icon>
                             <icons:PackIconMaterial Kind="Plus" 
-                                                    Width="20" 
-                                                    Height="20" 
-                                                    VerticalAlignment="Center" 
-                                                    HorizontalAlignment="Center" 
-                                                    Margin="{StaticResource Margin}"/>
+                                        Width="20" 
+                                        Height="20" 
+                                        VerticalAlignment="Center" 
+                                        HorizontalAlignment="Center" 
+                                        Margin="{StaticResource Margin}"/>
                         </controls:HamburgerMenuIconItem.Icon>
                         <controls:HamburgerMenuIconItem.Label>
                             New Recipe
                         </controls:HamburgerMenuIconItem.Label>
                     </controls:HamburgerMenuIconItem>
-                    <controls:HamburgerMenuIconItem Tag="Home">
+                    <controls:HamburgerMenuIconItem Tag="Home"
+                                                    Command="{Binding NavigateCommand}"
+                                                    CommandParameter="HomeView">
                         <controls:HamburgerMenuIconItem.Icon>
                             <icons:PackIconMaterial Kind="Home" 
-                                                    Width="20"
-                                                    Height="20" 
-                                                    VerticalAlignment="Center" 
-                                                    HorizontalAlignment="Center" 
-                                                    Margin="{StaticResource Margin}"/>
+                                        Width="20"
+                                        Height="20" 
+                                        VerticalAlignment="Center" 
+                                        HorizontalAlignment="Center" 
+                                        Margin="{StaticResource Margin}"/>
                         </controls:HamburgerMenuIconItem.Icon>
                         <controls:HamburgerMenuIconItem.Label>
                             Home
                         </controls:HamburgerMenuIconItem.Label>
                     </controls:HamburgerMenuIconItem>
-                    <controls:HamburgerMenuIconItem Tag="Account">
+                    <controls:HamburgerMenuIconItem Tag="Account"
+                                                    Command="{Binding NavigateCommand}"
+                                                    CommandParameter="AccountView">
                         <controls:HamburgerMenuIconItem.Icon>
                             <icons:PackIconMaterial Kind="Account" 
-                                                    Width="20" 
-                                                    Height="20" 
-                                                    VerticalAlignment="Center" 
-                                                    HorizontalAlignment="Center" 
-                                                    Margin="{StaticResource Margin}"/>
+                                        Width="20" 
+                                        Height="20" 
+                                        VerticalAlignment="Center" 
+                                        HorizontalAlignment="Center" 
+                                        Margin="{StaticResource Margin}"/>
                         </controls:HamburgerMenuIconItem.Icon>
                         <controls:HamburgerMenuIconItem.Label>
                             Account
                         </controls:HamburgerMenuIconItem.Label>
                     </controls:HamburgerMenuIconItem>
-                        <controls:HamburgerMenuIconItem Tag="Help">
-                        <controls:HamburgerMenuIconItem.Icon>
-                            <icons:PackIconMaterial Kind="Help" 
-                                                    Width="20" 
-                                                    Height="20" 
-                                                    VerticalAlignment="Center" 
-                                                    HorizontalAlignment="Center" 
-                                                    Margin="{StaticResource Margin}"/>
-                        </controls:HamburgerMenuIconItem.Icon>
-                        <controls:HamburgerMenuIconItem.Label>
-                            Help
-                        </controls:HamburgerMenuIconItem.Label>
-                    </controls:HamburgerMenuIconItem>
-                    <controls:HamburgerMenuIconItem Tag="Settings">
-                        <controls:HamburgerMenuIconItem.Icon>
-                            <icons:PackIconMaterial Kind="Cog" 
-                                                    Width="20" 
-                                                    Height="20" 
-                                                    VerticalAlignment="Center" 
-                                                    HorizontalAlignment="Center" 
-                                                    Margin="{StaticResource Margin}"/>
-                        </controls:HamburgerMenuIconItem.Icon>
-                        <controls:HamburgerMenuIconItem.Label>
-                            Settings
-                        </controls:HamburgerMenuIconItem.Label>
-                    </controls:HamburgerMenuIconItem>
                 </controls:HamburgerMenuItemCollection>
             </controls:HamburgerMenu.ItemsSource>
 
-            <!--<controls:HamburgerMenu.OptionsItemsSource>
+            <controls:HamburgerMenu.OptionsItemsSource>
                 <controls:HamburgerMenuItemCollection>
-                    <controls:HamburgerMenuIconItem Tag="Help">
+                    <controls:HamburgerMenuIconItem Tag="Help"
+                                                    Command="{Binding NavigateCommand}"
+                                                    CommandParameter="HelpView">
                         <controls:HamburgerMenuIconItem.Icon>
                             <icons:PackIconMaterial Kind="Help" 
                                                     Width="20" 
@@ -160,7 +137,9 @@
                             Help
                         </controls:HamburgerMenuIconItem.Label>
                     </controls:HamburgerMenuIconItem>
-                    <controls:HamburgerMenuIconItem Tag="Settings">
+                    <controls:HamburgerMenuIconItem Tag="Settings"
+                                                    Command="{Binding NavigateCommand}"
+                                                    CommandParameter="SettingsView">
                         <controls:HamburgerMenuIconItem.Icon>
                             <icons:PackIconMaterial Kind="Cog" 
                                                     Width="20" 
@@ -174,12 +153,10 @@
                         </controls:HamburgerMenuIconItem.Label>
                     </controls:HamburgerMenuIconItem>
                 </controls:HamburgerMenuItemCollection>
-            </controls:HamburgerMenu.OptionsItemsSource>-->
+            </controls:HamburgerMenu.OptionsItemsSource>
         </controls:HamburgerMenu>
 
-        <ContentControl Grid.Column="1" prism:RegionManager.RegionName="ContentRegion" Margin="{StaticResource Margin}"/>
-
-        <Button Grid.Column="2"
+        <!--<Button Grid.Column="2"
                 Margin="{StaticResource Margin}"
                 Width="50"
                 Height="30"
@@ -197,7 +174,7 @@
                 VerticalAlignment="Top"
                 controls:VisibilityHelper.IsCollapsed="{Binding Path=IsDarkTheme}">
             <icons:Modern Kind="Moon"/>
-        </Button>
+        </Button>-->
 
     </Grid>
 </controls:MetroWindow>

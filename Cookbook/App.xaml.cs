@@ -1,6 +1,6 @@
 ﻿using Cookbook.Views;
 using System.Windows;
-using Cookbook.DAO;
+using Cookbook.Dao;
 using MahApps.Metro.Controls.Dialogs;
 using Cookbook.DataBase;
 using Microsoft.EntityFrameworkCore.Infrastructure;

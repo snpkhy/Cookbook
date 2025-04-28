@@ -1,4 +1,4 @@
-﻿namespace Cookbook.DAO;
+﻿namespace Cookbook.Dao;
 
 public interface ITranslationsDao
 {

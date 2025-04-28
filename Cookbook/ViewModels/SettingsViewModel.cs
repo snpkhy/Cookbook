@@ -1,12 +1,12 @@
 ﻿using System.Globalization;
-using Cookbook.DAO;
+using Cookbook.Dao;
 using LanguageTranslation;
 
 namespace Cookbook.ViewModels;
 
 public class SettingsViewModel : BindableBase
 {
-	private ITranslationsDao _translationsDao;
+	private readonly ITranslationsDao _translationsDao;
 
 	#region public List<string> AvailableLanguages
 
