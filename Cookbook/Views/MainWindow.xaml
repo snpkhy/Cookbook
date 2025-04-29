@@ -12,6 +12,8 @@
                       mc:Ignorable="d"
                       Height="450" Width="800"
                       prism:ViewModelLocator.AutoWireViewModel="True"
+                      WindowStartupLocation="CenterScreen"
+                      WindowState="Maximized"
                       d:DataContext="{d:DesignInstance viewModels:MainWindowViewModel}">
 
     <behaviors:Interaction.Triggers>

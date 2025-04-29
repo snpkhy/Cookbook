@@ -9,14 +9,25 @@
              xmlns:icons="http://metro.mahapps.com/winfx/xaml/iconpacks"
              xmlns:translations="clr-namespace:LanguageTranslation;assembly=LanguageTranslation"
              xmlns:controls="http://metro.mahapps.com/winfx/xaml/controls"
+             xmlns:converters="clr-namespace:Cookbook.Converters"
+             xmlns:enums="clr-namespace:Cookbook.Models.Enums"
              xmlns:viewModels="clr-namespace:Cookbook.ViewModels"
              prism:ViewModelLocator.AutoWireViewModel="True"
              d:DataContext="{d:DesignInstance viewModels:AddRecipeViewModel}"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="850" d:DesignWidth="1500">
 
     <UserControl.Resources>
-        <Thickness x:Key="Margin">5,5,5,5</Thickness>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Resources/TextBlockStyle.xaml"/>
+                <ResourceDictionary Source="../Resources/StackPanelStyle.xaml"/>
+                <ResourceDictionary Source="../Resources/ButtonStyle.xaml"/>
+                <ResourceDictionary Source="../Resources/TextBoxStyle.xaml"/>
+                <ResourceDictionary Source="../Resources/ComboBoxStyle.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <converters:EnumToItemsSourceConverter x:Key="EnumToItemsSourceConverter"/>
+        </ResourceDictionary>
     </UserControl.Resources>
 
     <Grid>
@@ -25,157 +36,307 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="Auto"/>
-            <ColumnDefinition Width="Auto"/>
-        </Grid.ColumnDefinitions>
-
-        <TextBlock Grid.Column="0" Grid.Row="0" 
-                   Text="New recipe" 
-                   TextAlignment="Center"
-                   FontSize="18" 
-                   Margin="{StaticResource Margin}" 
+        <TextBlock Grid.Row="0" 
+                   Text="New recipe"
                    HorizontalAlignment="Left"
-                   VerticalAlignment="Center"/>
-        
-        <Button Grid.Column="1" Grid.Row="0" 
-                Margin="{StaticResource Margin}" 
-                Content="Save"
-                VerticalAlignment="Center" 
-                HorizontalAlignment="Center"/>
+                   Margin="20,0,0,0"
+                   FontSize="24"
+                   Style="{StaticResource TextBlockStyle}"/>
 
-        <Button Grid.Column="2" Grid.Row="0"
-                Margin="{StaticResource Margin}"
-                Content="Cancel"
-                VerticalAlignment="Center"
-                HorizontalAlignment="Center"/>
+        <StackPanel Grid.Row="0" 
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal"
+                    Style="{StaticResource StackPanelStyle}" Grid.Column="1" Margin="197,5,0,5">
+            <Button Style="{StaticResource ButtonStyle}">
+                <StackPanel Orientation="Horizontal">
+                    <icons:PackIconMaterial Kind="ContentSave"
+                                            VerticalAlignment="Center"
+                                            Margin="5"/>
+                    <TextBlock Text="Save"
+                               Style="{StaticResource TextBlockStyle}"/>
+                </StackPanel>
+            </Button>
+            <Button Style="{StaticResource ButtonStyle}">
+                <StackPanel Orientation="Horizontal">
+                    <icons:PackIconMaterial Kind="Cancel"
+                                            VerticalAlignment="Center"
+                                            Margin="5"/>
+                    <TextBlock Text="Cancel"
+                               Style="{StaticResource TextBlockStyle}"/>
+                </StackPanel>
+            </Button>
+        </StackPanel>
 
-        <ScrollViewer Grid.Column="0" Grid.ColumnSpan="3" Grid.Row="1"
-                      Margin="{StaticResource Margin}" 
-                      HorizontalScrollBarVisibility="Visible" 
-                      VerticalScrollBarVisibility="Disabled"
-                      CanContentScroll="False">
-            <StackPanel Margin="{StaticResource Margin}" Orientation="Horizontal">
-                <StackPanel Orientation="Vertical" 
-                            Width="300"
-                            Margin="{StaticResource Margin}">
-                    <TextBlock Text="Title"
-                               Margin="{StaticResource Margin}"
-                               FontSize="18"/>
-                    <TextBox FontSize="18"
-                             Margin="{StaticResource Margin}"/>
-                    <TextBlock Text="Courses"
-                               FontSize="18"
-                               Margin="{StaticResource Margin}"/>
-                    <ComboBox Margin="{StaticResource Margin}" FontSize="18"/>
-                    <TextBlock Text="Categories"
-                               FontSize="18"
-                               Margin="{StaticResource Margin}"/>
-                    <ComboBox Margin="{StaticResource Margin}"
-                              FontSize="18"/>
-                    <TextBlock Text="Collections" 
-                               FontSize="18" 
-                               Margin="{StaticResource Margin}"/>
-                    <ComboBox Margin="{StaticResource Margin}"
-                              FontSize="18"/>
-                    <TextBlock Text="Source (book/magazine/website)"
-                               FontSize="18"
-                               Margin="{StaticResource Margin}"/>
-                    <TextBox FontSize="18" 
-                             Margin="{StaticResource Margin}"/>
-                    <TextBlock Text="Serving size"
-                               FontSize="18" 
-                               Margin="{StaticResource Margin}"/>
-                    <TextBox FontSize="18"
-                             Margin="{StaticResource Margin}"/>
-                    <!-- todo: prep time and cook time -->
-                </StackPanel>
-                <StackPanel Orientation="Vertical" 
-                            Margin="{StaticResource Margin}" 
-                            Width="300">
-                    <TextBlock FontSize="18" 
-                               Text="Ingredients"
-                               Margin="{StaticResource Margin}"/>
-                    <TextBox Margin="{StaticResource Margin}"
-                             FontSize="18"/>
-                </StackPanel>
-                <StackPanel Orientation="Vertical" 
-                            Margin="{StaticResource Margin}" 
-                            Width="300">
-                    <TextBlock FontSize="18" 
-                               Text="Directions"
-                               Margin="{StaticResource Margin}"/>
-                    <TextBox Margin="{StaticResource Margin}"
-                             FontSize="18"/>
-                </StackPanel>
-                <StackPanel Orientation="Vertical" 
-                            Margin="{StaticResource Margin}" 
-                            Width="300">
-                    <TextBlock FontSize="18" 
-                               Text="Notes"
-                               Margin="{StaticResource Margin}"/>
-                    <TextBox Margin="{StaticResource Margin}"
-                             FontSize="18"/>
-                </StackPanel>
-                <StackPanel Margin="{StaticResource Margin}" 
-                            Width="300">
-                    <TextBlock Text="Nutrition" 
-                               FontSize="18"
-                               Margin="{StaticResource Margin}"/>
-                    <TextBlock Text="Amount per serving"
-                               FontSize="18"
-                               Margin="{StaticResource Margin}"/>
-                    <DockPanel>
-                        <TextBlock HorizontalAlignment="Left"
-                                   Text="Serving size" 
-                                   FontSize="18"
-                                   Margin="{StaticResource Margin}"
-                                   VerticalAlignment="Center"/>
-                        <TextBox HorizontalAlignment="Right"
-                                 Margin="{StaticResource Margin}"
-                                 FontSize="18"
-                                 Width="135"/>
-                    </DockPanel>
-                    <DockPanel>
-                        <TextBlock Text="Calories"
-                                   FontSize="18"
-                                   Margin="{StaticResource Margin}"
-                                   HorizontalAlignment="Left"
-                                   VerticalAlignment="Center"/>
-                        <TextBox Margin="{StaticResource Margin}"
-                                 FontSize="18"
-                                 HorizontalAlignment="Right"
-                                 Width="135"/>
-                    </DockPanel>
-                    <DockPanel>
-                        <TextBlock Text="Total Fat (g)"
-                                   FontSize="18"
-                                   Margin="{StaticResource Margin}"
-                                   HorizontalAlignment="Left"
-                                   VerticalAlignment="Center"/>
-                        <TextBox Margin="{StaticResource Margin}"
-                                 FontSize="18"
-                                 HorizontalAlignment="Right"
-                                 Width="135"/>
-                    </DockPanel>
-                    <DockPanel>
-                        <TextBlock Text="Saturated Fat (g)"
-                                 FontSize="18"
-                                 Margin="{StaticResource Margin}"
-                                 VerticalAlignment="Center"
-                                 HorizontalAlignment="Left"/>
-                        <TextBox Margin="{StaticResource Margin}"
-                                 FontSize="18"
-                                 HorizontalAlignment="Right"
-                                 Width="135"/>
-                    </DockPanel>
-                    <DockPanel>
-                        <TextBlock />
-                    </DockPanel>
-                </StackPanel>
-            </StackPanel>
-        </ScrollViewer>
+        <Grid Grid.Row="1"
+              Margin="5"
+              Grid.ColumnSpan="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
 
+            <TextBlock Grid.Row="0" Grid.Column="0" 
+                       Text="Title"
+                       Style="{StaticResource TextBlockStyle}"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Bottom"/>
+            <TextBox Grid.Column="0"
+                     Grid.Row="1"
+                     Style="{StaticResource TextBoxStyle}"></TextBox>
+            <TextBlock Grid.Column="0"
+                       Grid.Row="2"
+                       Style="{StaticResource TextBlockStyle}"
+                       Text="Courses"
+                       HorizontalAlignment="Left"/>
+            <ComboBox Grid.Column="0"
+                      Grid.Row="3"
+                      Style="{StaticResource ComboBoxStyle}"
+                      ItemsSource="{Binding Source={x:Type enums:Courses}, Converter={StaticResource EnumToItemsSourceConverter}}"
+                      SelectedItem="{Binding SelectedCourse}"/>
+            <TextBlock Grid.Column="0"
+                       Grid.Row="4"
+                       Text="Categories"
+                       Style="{StaticResource TextBlockStyle}"
+                       HorizontalAlignment="Left"/>
+            <ComboBox Grid.Row="5" 
+                      Grid.Column="0"
+                      Style="{StaticResource ComboBoxStyle}"/>
+            <TextBlock Grid.Column="0"
+                       Grid.Row="6"
+                       Style="{StaticResource TextBlockStyle}"
+                       Text="Collections"
+                       HorizontalAlignment="Left"/>
+            <ComboBox Grid.Column="0"
+                      Grid.Row="7"
+                      Style="{StaticResource ComboBoxStyle}"/>
+            <TextBlock Grid.Column="0"
+                       Grid.Row="8"
+                       Style="{StaticResource TextBlockStyle}"
+                       Text="Source (book/magazine/website)"
+                       HorizontalAlignment="Left"/>
+            <TextBox Grid.Row="9"
+                     Grid.Column="0"
+                     Style="{StaticResource TextBoxStyle}"/>
+            <TextBlock Grid.Row="10"
+                       Grid.Column="0"
+                       Text="Serving size"
+                       Style="{StaticResource TextBlockStyle}"
+                       HorizontalAlignment="Left"/>
+            <TextBox Grid.Row="11"
+                     Grid.Column="0"
+                     Style="{StaticResource TextBoxStyle}"/>
+            <TextBlock Grid.Column="0"
+                       Grid.Row="12"
+                       Text="Preparation time"
+                       Style="{StaticResource TextBlockStyle}"
+                       HorizontalAlignment="Left"/>
+            <controls:TimePicker Grid.Column="0" 
+                                 Grid.Row="13"
+                                 Margin="5"></controls:TimePicker>
+            <TextBlock Grid.Column="0"
+                       Grid.Row="14"
+                       Text="Cooking time"
+                       Style="{StaticResource TextBlockStyle}"
+                       HorizontalAlignment="Left"/>
+            <controls:TimePicker Grid.Row="15"
+                                 Grid.Column="0"
+                                 Margin="5"></controls:TimePicker>
+            <!-- todo: add rating -->
+
+
+
+
+            <TextBlock Grid.Column="1"
+                       Grid.Row="0"
+                       Text="Ingredients"
+                       Style="{StaticResource TextBlockStyle}"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Bottom"/>
+            <TextBox Grid.Row="1"
+                     Grid.Column="1"
+                     Grid.RowSpan="15"
+                     Style="{StaticResource TextBoxStyle}"
+                     VerticalAlignment="Stretch"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto"
+                     HorizontalScrollBarVisibility="Disabled"
+                     Width="200"/>
+
+            <TextBlock Grid.Column="2"
+                       Grid.Row="0"
+                       Style="{StaticResource TextBlockStyle}"
+                       Text="Directions"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Bottom"/>
+            <TextBox Grid.Row="1"
+                     Grid.Column="2"
+                     Grid.RowSpan="15"
+                     Style="{StaticResource TextBoxStyle}"
+                     VerticalAlignment="Stretch"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto"
+                     HorizontalScrollBarVisibility="Disabled"
+                     Width="200"/>
+
+            <TextBlock Grid.Column="3"
+                       Grid.Row="0"
+                       Style="{StaticResource TextBlockStyle}"
+                       Text="Notes"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Bottom"/>
+            <TextBox Grid.Row="1"
+                     Grid.Column="3"
+                     Grid.RowSpan="15"
+                     Style="{StaticResource TextBoxStyle}"
+                     VerticalAlignment="Stretch"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto"
+                     HorizontalScrollBarVisibility="Disabled"
+                     Width="200"/>
+
+
+
+
+
+
+
+            <TextBlock Grid.Column="4"
+                       Grid.Row="0"
+                       Text="Nutrition"
+                       Style="{StaticResource TextBlockStyle}"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Bottom"/>
+            <TextBlock Grid.Column="4"
+                       Grid.Row="1"
+                       Text="Amount per serving"
+                       Style="{StaticResource TextBlockStyle}"
+                       HorizontalAlignment="Left"/>
+            <TextBlock Grid.Column="4"
+                       Grid.Row="2"
+                       Text="Serving size"
+                       Style="{StaticResource TextBlockStyle}"
+                       HorizontalAlignment="Left"/>
+            <TextBlock Grid.Column="4"
+                       Grid.Row="3"
+                       Text="Calories"
+                       Style="{StaticResource TextBlockStyle}"
+                       HorizontalAlignment="Left"/>
+            <TextBlock Grid.Column="4"
+                       Grid.Row="4"
+                       Text="Total Fat (g)"
+                       Style="{StaticResource TextBlockStyle}"
+                       HorizontalAlignment="Left"/>
+            <TextBlock Grid.Column="4"
+                       Grid.Row="5"
+                       Text="Saturated Fat (g)"
+                       Style="{StaticResource TextBlockStyle}"
+                       HorizontalAlignment="Left"/>
+            <TextBlock Grid.Column="4"
+                       Grid.Row="6"
+                       Text="Cholesterol (mg)"
+                       Style="{StaticResource TextBlockStyle}"
+                       HorizontalAlignment="Left"/>
+            <TextBlock Grid.Column="4"
+                       Grid.Row="7"
+                       Text="Sodium (g)"
+                       Style="{StaticResource TextBlockStyle}"
+                       HorizontalAlignment="Left"/>
+            <TextBlock Grid.Column="4"
+                       Grid.Row="8"
+                       Text="Total Carbohydrate (g)"
+                       Style="{StaticResource TextBlockStyle}"
+                       HorizontalAlignment="Left"/>
+            <TextBlock Grid.Column="4"
+                       Grid.Row="9"
+                       Text="Dietary Fiber (g)"
+                       Style="{StaticResource TextBlockStyle}"
+                       HorizontalAlignment="Left"/>
+            <TextBlock Grid.Column="4"
+                       Grid.Row="10"
+                       Text="Sugars (g)"
+                       Style="{StaticResource TextBlockStyle}"
+                       HorizontalAlignment="Left"/>
+            <TextBlock Grid.Column="4"
+                       Grid.Row="11"
+                       Text="Protein"
+                       Style="{StaticResource TextBlockStyle}"
+                       HorizontalAlignment="Left"/>
+
+
+
+
+
+            <TextBox Grid.Column="5"
+                       Grid.Row="1"
+                       Style="{StaticResource TextBoxStyle}"
+                       Width="100"/>
+            <TextBox Grid.Column="5"
+                     Grid.Row="2"
+                     Style="{StaticResource TextBoxStyle}"
+                     Width="100"/>
+            <TextBox Grid.Column="5"
+                     Grid.Row="3"
+                     Style="{StaticResource TextBoxStyle}"
+                     Width="100"/>
+            <TextBox Grid.Column="5"
+                     Grid.Row="4"
+                     Style="{StaticResource TextBoxStyle}"
+                     Width="100"/>
+            <TextBox Grid.Column="5"
+                     Grid.Row="5"
+                     Style="{StaticResource TextBoxStyle}"
+                     Width="100"/>
+            <TextBox Grid.Column="5"
+                     Grid.Row="6"
+                     Style="{StaticResource TextBoxStyle}"
+                     Width="100"/>
+            <TextBox Grid.Column="5"
+                     Grid.Row="7"
+                     Style="{StaticResource TextBoxStyle}"
+                     Width="100"/>
+            <TextBox Grid.Column="5"
+                     Grid.Row="8"
+                     Style="{StaticResource TextBoxStyle}"
+                     Width="100"/>
+            <TextBox Grid.Column="5"
+                     Grid.Row="9"
+                     Style="{StaticResource TextBoxStyle}"
+                     Width="100"/>
+            <TextBox Grid.Column="5"
+                     Grid.Row="10"
+                     Style="{StaticResource TextBoxStyle}"
+                     Width="100"/>
+            <TextBox Grid.Column="5"
+                     Grid.Row="11"
+                     Style="{StaticResource TextBoxStyle}"
+                     Width="100"/>
+        </Grid>
     </Grid>
 </UserControl>

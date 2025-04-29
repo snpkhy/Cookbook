@@ -1,6 +1,6 @@
 ﻿namespace Cookbook.Models.Enums;
 
-public enum Cources
+public enum Courses
 {
 	Appetizer,
 	Beverage,
