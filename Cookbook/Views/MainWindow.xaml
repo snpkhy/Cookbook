@@ -119,6 +119,21 @@
                             Account
                         </controls:HamburgerMenuIconItem.Label>
                     </controls:HamburgerMenuIconItem>
+                    <controls:HamburgerMenuIconItem Tag="Account"
+                                                    Command="{Binding NavigateCommand}"
+                                                    CommandParameter="CookbooksView">
+                        <controls:HamburgerMenuIconItem.Icon>
+                            <icons:PackIconMaterial Kind="BookOpen" 
+                                                    Width="20" 
+                                                    Height="20" 
+                                                    VerticalAlignment="Center" 
+                                                    HorizontalAlignment="Center" 
+                                                    Margin="{StaticResource Margin}"/>
+                        </controls:HamburgerMenuIconItem.Icon>
+                        <controls:HamburgerMenuIconItem.Label>
+                            Cookbooks
+                        </controls:HamburgerMenuIconItem.Label>
+                    </controls:HamburgerMenuIconItem>
                 </controls:HamburgerMenuItemCollection>
             </controls:HamburgerMenu.ItemsSource>
 

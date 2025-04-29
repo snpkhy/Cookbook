@@ -15,7 +15,14 @@
              d:DesignHeight="450" d:DesignWidth="800">
 
     <UserControl.Resources>
-        <Thickness x:Key="Margin">5,5,5,5</Thickness>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Resources/ComboBoxStyle.xaml"/>
+                <ResourceDictionary Source="../Resources/TextBlockStyle.xaml"/>
+                <ResourceDictionary Source="../Resources/StackPanelStyle.xaml"/>
+                <ResourceDictionary Source="../Resources/ButtonStyle.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
     </UserControl.Resources>
 
     <Grid>
@@ -24,11 +31,30 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         
-        <StackPanel Grid.Column="0" Margin="{StaticResource Margin}" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top">
-            <TextBlock Text="{translations:Txt lblLanguage}" FontSize="18" Margin="{StaticResource Margin}" TextAlignment="Center" VerticalAlignment="Center"/>
-            <ComboBox Width="200" Height="50" Margin="{StaticResource Margin}" ItemsSource="{Binding AvailableLanguages}" SelectedItem="{Binding SelectedLanguage}"/>
+        <StackPanel Grid.Row="0" 
+                    Orientation="Horizontal" 
+                    Style="{StaticResource StackPanelStyle}"
+                    HorizontalAlignment="Left" 
+                    VerticalAlignment="Top">
+            <TextBlock Text="{translations:Txt lblLanguage}"
+                       Style="{StaticResource TextBlockStyle}"/>
+            <ComboBox Style="{StaticResource ComboBoxStyle}"
+                      Width="200" 
+                      ItemsSource="{Binding AvailableLanguages}" 
+                      SelectedItem="{Binding SelectedLanguage}"/>
         </StackPanel>
 
-        <Button Grid.Row="1" Content="{translations:Txt lblSave}" Margin="{StaticResource Margin}"/>
+        <Button Grid.Row="1"
+                Style="{StaticResource ButtonStyle}"
+                HorizontalAlignment="Stretch">
+            <StackPanel Orientation="Horizontal"
+                        Style="{StaticResource StackPanelStyle}">
+                <icons:PackIconMaterial Kind="ContentSave"
+                                        VerticalAlignment="Center"
+                                        HorizontalAlignment="Center"/>
+                <TextBlock Style="{StaticResource TextBlockStyle}"
+                           Text="{translations:Txt lblSave}"/>
+            </StackPanel>
+        </Button>
     </Grid>
 </UserControl>

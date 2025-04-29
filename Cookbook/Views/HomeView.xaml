@@ -16,7 +16,6 @@
     <Grid>
         <TabControl>
             <TabItem Header="Courses">
-                <TextBlock Text="..." FontSize="24" VerticalAlignment="Center" HorizontalAlignment="Center"/>
             </TabItem>
             <TabItem Header="Categories">
 

@@ -30,5 +30,6 @@ public partial class App
 		containerRegistry.RegisterForNavigation<AccountView>();
 		containerRegistry.RegisterForNavigation<HelpView>();
 		containerRegistry.RegisterForNavigation<SettingsView>();
+		containerRegistry.RegisterForNavigation<CookbooksView>();
 	}
 }

@@ -21,7 +21,6 @@
 
   <ItemGroup>
     <Folder Include="EventAggregator\" />
-    <Folder Include="Styles\" />
   </ItemGroup>
 
   <ItemGroup>
