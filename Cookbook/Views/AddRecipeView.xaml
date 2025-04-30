@@ -39,7 +39,7 @@
         <TextBlock Grid.Row="0" 
                    Text="New recipe"
                    HorizontalAlignment="Left"
-                   Margin="20,0,0,0"
+                   Margin="20"
                    FontSize="24"
                    Style="{StaticResource TextBlockStyle}"/>
 

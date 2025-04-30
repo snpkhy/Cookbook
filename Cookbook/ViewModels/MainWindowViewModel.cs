@@ -45,7 +45,7 @@ public class MainWindowViewModel : BindableBase
 	public DelegateCommand MainWindowLoadedCommand { get; }
 	private void MainWindowLoaded()
 	{
-		_regionManager.RequestNavigate("ContentRegion", "SettingsView");
+		_regionManager.RequestNavigate("ContentRegion", "HomeView");
 	}
 
 	#endregion

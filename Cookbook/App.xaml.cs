@@ -31,5 +31,6 @@ public partial class App
 		containerRegistry.RegisterForNavigation<HelpView>();
 		containerRegistry.RegisterForNavigation<SettingsView>();
 		containerRegistry.RegisterForNavigation<CookbooksView>();
+		//todo: add service for dialogs
 	}
 }

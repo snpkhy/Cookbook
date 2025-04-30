@@ -46,7 +46,7 @@
         </StackPanel>
         <Button Grid.Row="2"
                 Style="{StaticResource ButtonStyle}"
-                HorizontalAlignment="Center">
+                Command="{Binding CreateCookbookCommand}">
             <TextBlock Style="{StaticResource TextBlockStyle}"
                        Text="Create cookbook"></TextBlock>
         </Button>
