@@ -29,6 +29,8 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         
         <StackPanel Grid.Row="0" 
@@ -44,7 +46,17 @@
                       SelectedItem="{Binding SelectedLanguage}"/>
         </StackPanel>
 
-        <Button Grid.Row="1"
+        <StackPanel Grid.Row="1"
+                    Style="{StaticResource StackPanelStyle}"
+                    Orientation="Horizontal">
+            <controls:ToggleSwitch Header="Dark mode"
+                                   OffContent="Off"
+                                   OnContent="On"
+                                   Margin="5">
+            </controls:ToggleSwitch>
+        </StackPanel>
+
+        <Button Grid.Row="3"
                 Style="{StaticResource ButtonStyle}"
                 HorizontalAlignment="Stretch">
             <StackPanel Orientation="Horizontal"
@@ -56,5 +68,26 @@
                            Text="{translations:Txt lblSave}"/>
             </StackPanel>
         </Button>
+
+        <!--<Button Grid.Column="2"
+                Margin="{StaticResource Margin}"
+                Width="50"
+                Height="30"
+                Command="{Binding ChangeThemeToLightCommand}"
+                VerticalAlignment="Top"
+                controls:VisibilityHelper.IsVisible="{Binding Path=IsDarkTheme}">
+            <icons:Modern Kind="WeatherSun"/>
+        </Button>
+        
+        <Button Grid.Column="2" 
+                Margin="{StaticResource Margin}"
+                Width="50"
+                Height="30"
+                Command="{Binding ChangeThemeToDarkCommand}" 
+                VerticalAlignment="Top"
+                controls:VisibilityHelper.IsCollapsed="{Binding Path=IsDarkTheme}">
+            <icons:Modern Kind="Moon"/>
+        </Button>-->
+
     </Grid>
 </UserControl>

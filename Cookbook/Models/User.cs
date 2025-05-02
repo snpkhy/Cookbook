@@ -6,10 +6,11 @@ namespace Cookbook.Models;
 public class User
 {
 	[Key]
-	public Guid      Id       { get; set; } = Guid.NewGuid(); // for identification purposes
-	public string?   Name     { get; set; }
-	public string?   Email    { get; set; }
-	public string?   Password { get; set; }
-	public UserRole? Role     { get; set; }
-	public string?   Photo    { get; set; }
+	public Guid                 Id             { get; set; } = Guid.NewGuid();
+	public string?              Name           { get; set; }
+	public string?              Email          { get; set; }
+	public string?              Password       { get; set; }
+	public UserRole?            Role           { get; set; }
+	public string?              Photo          { get; set; }
+	public ICollection<Recipe>? CreatedRecipes { get; set; }
 }
