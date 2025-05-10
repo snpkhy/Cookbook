@@ -1,5 +1,9 @@
 ﻿using System.Globalization;
+using System.Windows;
+using ControlzEx.Theming;
 using Cookbook.Dao;
+using Cookbook.Helpers;
+using Cookbook.Models;
 using LanguageTranslation;
 
 namespace Cookbook.ViewModels;
@@ -7,11 +11,13 @@ namespace Cookbook.ViewModels;
 public class SettingsViewModel : BindableBase
 {
 	private readonly ITranslationsDao _translationsDao;
+	private readonly ISettingsDao _settingsDao;
+	private readonly Settings? _settings;
 
 	#region public List<string> AvailableLanguages
 
-	private List<string> _availableLanguages = new List<string>();
-	public List<string> AvailableLanguages
+	private List<string>? _availableLanguages = new List<string>();
+	public List<string>? AvailableLanguages
 	{
 		get
 		{
@@ -49,13 +55,48 @@ public class SettingsViewModel : BindableBase
 
 	#endregion
 
-	public SettingsViewModel(ITranslationsDao translationsDao)
+	#region public bool IsDarkModeOn
+
+	private bool _isDarkModeOn = true;
+	public bool IsDarkModeOn
+	{
+		get => _isDarkModeOn;
+		set
+		{
+			if (SetProperty(ref _isDarkModeOn, value))
+			{
+				if (value)
+				{
+					AppThemeManager.EnableDarkMode();
+				}
+				else
+				{
+					AppThemeManager.DisableDarkMode();
+				}
+			}
+		}
+	}
+
+	#endregion
+
+	public SettingsViewModel(ITranslationsDao translationsDao, ISettingsDao settingsDao)
 	{
 		_translationsDao                                   = translationsDao;
+		_settingsDao                                       = settingsDao;
+		_settings = _settingsDao.Read();
+		IsDarkModeOn = _settings.IsDarkModeOn;
 		var culture                                  = _translationsDao.LoadLanguage();
 		AvailableLanguages                                 = Translations.Instance.AvailableLanguages.ToList();
 		Translations.Instance.CurrentLanguage = culture;
 		CultureInfo info                                   = new CultureInfo(culture);
 		_selectedLanguage                                  = info.NativeName;
+		SaveCommand = new DelegateCommand(Save);
+	}
+
+	public DelegateCommand SaveCommand { get; }
+	private void Save()
+	{
+		_settings!.IsDarkModeOn = IsDarkModeOn;
+		_settingsDao.Save(_settings!);
 	}
 }

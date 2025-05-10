@@ -52,13 +52,15 @@
             <controls:ToggleSwitch Header="Dark mode"
                                    OffContent="Off"
                                    OnContent="On"
-                                   Margin="5">
+                                   Margin="5"
+                                   IsOn="{Binding IsDarkModeOn}">
             </controls:ToggleSwitch>
         </StackPanel>
 
         <Button Grid.Row="3"
                 Style="{StaticResource ButtonStyle}"
-                HorizontalAlignment="Stretch">
+                HorizontalAlignment="Stretch"
+                Command="{Binding SaveCommand}">
             <StackPanel Orientation="Horizontal"
                         Style="{StaticResource StackPanelStyle}">
                 <icons:PackIconMaterial Kind="ContentSave"

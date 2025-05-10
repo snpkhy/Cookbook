@@ -23,6 +23,7 @@ public partial class App
 
 	protected override void RegisterTypes(IContainerRegistry containerRegistry)
 	{
+		containerRegistry.Register<ISettingsDao, SettingsDao>();
 		containerRegistry.Register<ITranslationsDao, TranslationsDao>();
 		containerRegistry.RegisterSingleton<IDialogCoordinator, DialogCoordinator>();
 		containerRegistry.RegisterForNavigation<AddRecipeView>();
