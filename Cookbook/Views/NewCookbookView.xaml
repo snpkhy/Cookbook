@@ -6,6 +6,8 @@
                       xmlns:controls="http://metro.mahapps.com/winfx/xaml/controls"
                       xmlns:viewModels="clr-namespace:Cookbook.ViewModels"
                       xmlns:prism="http://prismlibrary.com/"
+                      xmlns:converters="clr-namespace:Cookbook.Converters"
+                      xmlns:enums="clr-namespace:Cookbook.Models.Enums"
                       mc:Ignorable="d" 
                       MinHeight="450" 
                       MinWidth="1080"
@@ -25,6 +27,10 @@
                 <ResourceDictionary Source="../Resources/StackPanelStyle.xaml"/>
                 <ResourceDictionary Source="../Resources/ComboBoxStyle.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+            <converters:ContentsTableToItemsSourceConverter x:Key="ContentsTableToItemsSourceConverter"/>
+            <converters:PageNumbersToItemsSourceConverter x:Key="PageNumbersToItemsSourceConverter"/>
+            <converters:PageOrientationToItemsSourceConverter x:Key="PageOrientationToItemsSourceConverter"/>
+            <converters:PageMarginsToItemsSourceConverter x:Key="PageMarginsToItemsSourceConverter"/>
         </ResourceDictionary>
     </controls:MetroWindow.Resources>
 
@@ -159,7 +165,8 @@
                                HorizontalAlignment="Left"
                                Style="{StaticResource TextBlockStyle}"/>
                     <TextBox Grid.Row="1"
-                             Style="{StaticResource TextBoxStyle}"/>
+                             Style="{StaticResource TextBoxStyle}"
+                             Text="{Binding CookbookName}"/>
                     <Grid Grid.Row="2">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition/>
@@ -171,10 +178,11 @@
                             <TextBlock Style="{StaticResource TextBlockStyle}"
                                        Text="Cover page"/>
                             <Button Style="{StaticResource ButtonStyle}"
-                                    Padding="0">
+                                    Padding="0"
+                                    Command="{Binding ChangeCoverPageLayoutCommand}">
                                 <Border Background="#ADD8e6"
-                                        Height="150"
-                                        Width="100">
+                                        Height="250"
+                                        Width="200">
                                     <StackPanel Style="{StaticResource StackPanelStyle}">
                                         <TextBlock Text="Title"
                                                    Foreground="White"
@@ -190,7 +198,8 @@
                                 </Border>
                             </Button>
                             <Button Style="{StaticResource ButtonStyle}"
-                                    Content="Change layout"/>
+                                    Content="Change layout"
+                                    Command="{Binding ChangeCoverPageLayoutCommand}"/>
                         </StackPanel>
                         <!-- TODO: FINISH RECIPE'S PAGE -->
                         <StackPanel Grid.Column="1"
@@ -198,10 +207,11 @@
                             <TextBlock Style="{StaticResource TextBlockStyle}"
                                        Text="Recipe page"/>
                             <Button Style="{StaticResource ButtonStyle}"
-                                    Padding="0">
+                                    Padding="0"
+                                    Command="{Binding ChangeRecipePageLayoutCommand}">
                                 <Border Background="#FFA07A"
-                                        Height="150"
-                                        Width="100">
+                                        Height="250"
+                                        Width="200">
                                     <StackPanel Style="{StaticResource StackPanelStyle}">
                                         <StackPanel Style="{StaticResource StackPanelStyle}">
                                             <Ellipse Fill="White" 
@@ -218,7 +228,8 @@
                                 </Border>
                             </Button>
                             <Button Style="{StaticResource ButtonStyle}"
-                                    Content="Change layout"/>
+                                    Content="Change layout"
+                                    Command="{Binding ChangeRecipePageLayoutCommand}"/>
                         </StackPanel>
                     </Grid>
                     <TextBlock Grid.Row="3"
@@ -226,31 +237,41 @@
                                Text="Table of contents"
                                HorizontalAlignment="Left"/>
                     <ComboBox Grid.Row="4"
-                              Style="{StaticResource ComboBoxStyle}"/>
+                              Style="{StaticResource ComboBoxStyle}"
+                              ItemsSource="{Binding Source={x:Type enums:ContentsTable}, Converter={StaticResource ContentsTableToItemsSourceConverter}}"
+                              SelectedItem="{Binding SelectedTableContent}"/>
                     <TextBlock Grid.Row="5"
                                Style="{StaticResource TextBlockStyle}"
                                Text="Page numbers"
                                HorizontalAlignment="Left"/>
                     <ComboBox Grid.Row="6"
-                              Style="{StaticResource ComboBoxStyle}"/>
+                              Style="{StaticResource ComboBoxStyle}"
+                              ItemsSource="{Binding Source={x:Type enums:PageNumbers}, Converter={StaticResource PageNumbersToItemsSourceConverter}}"
+                              SelectedItem="{Binding SelectedPageNumber}"/>
                     <TextBlock Grid.Row="7"
                                Text="Page size"
                                HorizontalAlignment="Left"
                                Style="{StaticResource TextBlockStyle}"/>
                     <ComboBox Grid.Row="8"
-                              Style="{StaticResource ComboBoxStyle}"/>
+                              Style="{StaticResource ComboBoxStyle}"
+                              ItemsSource="{Binding PageSizes}"
+                              SelectedItem="{Binding SelectedPageSize}"/>
                     <TextBlock Grid.Row="9"
                                Text="Page orientation"
                                HorizontalAlignment="Left"
                                Style="{StaticResource TextBlockStyle}"/>
                     <ComboBox Grid.Row="10"
-                              Style="{StaticResource ComboBoxStyle}"/>
+                              Style="{StaticResource ComboBoxStyle}"
+                              ItemsSource="{Binding Source={x:Type enums:PageOrientation}, Converter={StaticResource PageOrientationToItemsSourceConverter}}"
+                              SelectedItem="{Binding SelectedPageOrientation}"/>
                     <TextBlock Grid.Row="11"
                                Text="Page margins"
                                HorizontalAlignment="Left"
                                Style="{StaticResource TextBlockStyle}"/>
                     <ComboBox Grid.Row="12"
-                              Style="{StaticResource ComboBoxStyle}"/>
+                              Style="{StaticResource ComboBoxStyle}"
+                              ItemsSource="{Binding Source={x:Type enums:PageMargins}, Converter={StaticResource PageMarginsToItemsSourceConverter}}"
+                              SelectedItem="{Binding SelectedPageMargin}"/>
                 </Grid>
             </ScrollViewer>
             <StackPanel Grid.Column="1" 

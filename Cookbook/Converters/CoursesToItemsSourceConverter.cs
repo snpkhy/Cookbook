@@ -4,7 +4,7 @@ using System.Windows.Data;
 
 namespace Cookbook.Converters;
 
-public class EnumToItemsSourceConverter : IValueConverter
+public class CoursesToItemsSourceConverter : IValueConverter
 {
 	public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
 	{

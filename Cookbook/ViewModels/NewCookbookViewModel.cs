@@ -3,16 +3,91 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Cookbook.Models.Enums;
 
 namespace Cookbook.ViewModels
 {
     public class NewCookbookViewModel : BindableBase
     {
-        public NewCookbookViewModel()
+		private string? _cookbookName;
+		public string? CookbookName
+		{
+			get => _cookbookName;
+			set => SetProperty(ref _cookbookName, value);
+		}
+
+		private ContentsTable _selectedTableContent;
+		public ContentsTable SelectedTableContent
+		{
+			get => _selectedTableContent;
+			set => SetProperty(ref _selectedTableContent, value);
+		}
+
+		private PageNumbers _selectedPageNumber;
+		public PageNumbers SelectedPageNumber
+		{
+			get => _selectedPageNumber;
+			set => SetProperty(ref _selectedPageNumber, value);
+		}
+
+		private List<string> _pageSizes =
+		[
+			"Letter 8.5\" x 11\"",
+			"A4 8.27\" x 11.69\"",
+			"HalfLetter 5.5\" x 8.5\"",
+			"A5 5.83\" x 8.27\"",
+			"10\" x 10\"",
+			"8\" x 8\"",
+			"6\" x 9\"",
+			"5\" x 7\"",
+			"4\" x 6\"",
+			"3\" x 5\""
+		];
+		public List<string> PageSizes
+		{
+			get => _pageSizes;
+			set => SetProperty(ref _pageSizes, value);
+		}
+
+		private string? _selectedPageSize;
+		public string? SelectedPageSize
+		{
+			get => _selectedPageSize;
+			set => SetProperty(ref _selectedPageSize, value);
+		}
+
+		private PageOrientation _selectedPageOrientation;
+		public PageOrientation SelectedPageOrientation
+		{
+			get => _selectedPageOrientation;
+			set => SetProperty(ref _selectedPageOrientation, value);
+		}
+
+		private PageMargins _selectedPageMargin;
+		public PageMargins SelectedPageMargin
+		{
+			get => _selectedPageMargin;
+			set => SetProperty(ref _selectedPageMargin, value);
+		}
+
+		public NewCookbookViewModel()
+		{
+			SelectedPageSize = PageSizes[1];
+
+			ChangeCoverPageLayoutCommand  = new DelegateCommand(ChangeCoverPageLayout);
+			ChangeRecipePageLayoutCommand = new DelegateCommand(ChangeRecipePageLayout);
+		}
+
+		public DelegateCommand ChangeCoverPageLayoutCommand { get; }
+		private void ChangeCoverPageLayout()
 		{
 
 		}
 
+		public DelegateCommand ChangeRecipePageLayoutCommand { get; }
+		private void ChangeRecipePageLayout()
+		{
 
+		}
 	}
 }
