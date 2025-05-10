@@ -1,6 +1,6 @@
-﻿using ControlzEx.Theming;
-using System.Windows;
-using MahApps.Metro.Controls;
+﻿using Cookbook.Dao;
+using Cookbook.Helpers;
+using Cookbook.Models;
 
 namespace Cookbook.ViewModels;
 
@@ -23,22 +23,31 @@ public class MainWindowViewModel : BindableBase
 
 	#endregion
 
-	public MainWindowViewModel(IRegionManager regionManager)
+	public MainWindowViewModel(IRegionManager regionManager, ISettingsDao settingsDao)
 	{
 		_regionManager            = regionManager;
-		ThemeManager.Current.ChangeTheme(Application.Current, "Dark", "Olive");
-		//IsDarkTheme               = true;
-		//ChangeThemeToDarkCommand  = new DelegateCommand(ChangeThemeToDark);
-		//ChangeThemeToLightCommand = new DelegateCommand(ChangeThemeToLight);
+		Settings settings = settingsDao.Read();
+		if (settings.IsDarkModeOn)
+		{
+			AppThemeManager.EnableDarkMode();
+		}
+		else
+		{
+			AppThemeManager.DisableDarkMode();
+		}
 		MainWindowLoadedCommand   = new DelegateCommand(MainWindowLoaded);
 		NavigateCommand           = new DelegateCommand<string>(Navigate);
 	}
+
+	#region public DelegateCommand<string> NavigateCommand
 
 	public DelegateCommand<string> NavigateCommand { get; }
 	private void Navigate(string viewName)
 	{
 		_regionManager.RequestNavigate("ContentRegion", viewName);
 	}
+
+	#endregion
 
 	#region public DelegateCommand MainWindowLoadedCommand
 
@@ -47,28 +56,6 @@ public class MainWindowViewModel : BindableBase
 	{
 		_regionManager.RequestNavigate("ContentRegion", "HomeView");
 	}
-
-	#endregion
-
-	#region public DelegateCommand ChangeThemeToDarkCommand
-
-	//public DelegateCommand ChangeThemeToDarkCommand { get; }
-	//void ChangeThemeToDark()
-	//{
-	//	IsDarkTheme = true;
-	//	ThemeManager.Current.ChangeTheme(Application.Current, "Dark.Olive");
-	//}
-
-	#endregion
-
-	#region public DelegateCommand ChangeThemeToLightCommand
-
-	//public DelegateCommand ChangeThemeToLightCommand { get; }
-	//void ChangeThemeToLight()
-	//{
-	//	IsDarkTheme = false;
-	//	ThemeManager.Current.ChangeTheme(Application.Current, "Light.Olive");
-	//}
 
 	#endregion
 }
