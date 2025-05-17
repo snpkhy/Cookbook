@@ -46,8 +46,9 @@
         <StackPanel Grid.Row="0" 
                     HorizontalAlignment="Right"
                     Orientation="Horizontal"
-                    Style="{StaticResource StackPanelStyle}" Grid.Column="1" Margin="197,5,0,5">
-            <Button Style="{StaticResource ButtonStyle}">
+                    Style="{StaticResource StackPanelStyle}">
+            <Button Style="{StaticResource ButtonStyle}"
+                    Command="{Binding SaveCommand}">
                 <StackPanel Orientation="Horizontal">
                     <icons:PackIconMaterial Kind="ContentSave"
                                             VerticalAlignment="Center"
@@ -56,7 +57,8 @@
                                Style="{StaticResource TextBlockStyle}"/>
                 </StackPanel>
             </Button>
-            <Button Style="{StaticResource ButtonStyle}">
+            <Button Style="{StaticResource ButtonStyle}"
+                    Command="{Binding CancelCommand}">
                 <StackPanel Orientation="Horizontal">
                     <icons:PackIconMaterial Kind="Cancel"
                                             VerticalAlignment="Center"
@@ -106,7 +108,8 @@
                        VerticalAlignment="Bottom"/>
             <TextBox Grid.Column="0"
                      Grid.Row="1"
-                     Style="{StaticResource TextBoxStyle}"></TextBox>
+                     Style="{StaticResource TextBoxStyle}"
+                     Text="{Binding Title}"/>
             <TextBlock Grid.Column="0"
                        Grid.Row="2"
                        Style="{StaticResource TextBlockStyle}"
@@ -140,7 +143,8 @@
                        HorizontalAlignment="Left"/>
             <TextBox Grid.Row="9"
                      Grid.Column="0"
-                     Style="{StaticResource TextBoxStyle}"/>
+                     Style="{StaticResource TextBoxStyle}"
+                     Text="{Binding Source}"/>
             <TextBlock Grid.Row="10"
                        Grid.Column="0"
                        Text="Serving size"
@@ -148,7 +152,8 @@
                        HorizontalAlignment="Left"/>
             <TextBox Grid.Row="11"
                      Grid.Column="0"
-                     Style="{StaticResource TextBoxStyle}"/>
+                     Style="{StaticResource TextBoxStyle}"
+                     Text="{Binding ServingSize}"/>
             <TextBlock Grid.Column="0"
                        Grid.Row="12"
                        Text="Preparation time"
@@ -156,7 +161,8 @@
                        HorizontalAlignment="Left"/>
             <controls:TimePicker Grid.Column="0" 
                                  Grid.Row="13"
-                                 Margin="5"></controls:TimePicker>
+                                 Margin="5"
+                                 SelectedDateTime="{Binding PreparationTime}"/>
             <TextBlock Grid.Column="0"
                        Grid.Row="14"
                        Text="Cooking time"
@@ -164,7 +170,7 @@
                        HorizontalAlignment="Left"/>
             <controls:TimePicker Grid.Row="15"
                                  Grid.Column="0"
-                                 Margin="5"></controls:TimePicker>
+                                 Margin="5"/>
             <!-- todo: add rating -->
 
 
@@ -185,7 +191,8 @@
                      TextWrapping="Wrap"
                      VerticalScrollBarVisibility="Auto"
                      HorizontalScrollBarVisibility="Disabled"
-                     Width="200"/>
+                     Width="200"
+                     Text="{Binding Ingredients}"/>
 
             <TextBlock Grid.Column="2"
                        Grid.Row="0"
@@ -202,7 +209,8 @@
                      TextWrapping="Wrap"
                      VerticalScrollBarVisibility="Auto"
                      HorizontalScrollBarVisibility="Disabled"
-                     Width="200"/>
+                     Width="200"
+                     Text="{Binding Directions}"/>
 
             <TextBlock Grid.Column="3"
                        Grid.Row="0"
@@ -219,7 +227,8 @@
                      TextWrapping="Wrap"
                      VerticalScrollBarVisibility="Auto"
                      HorizontalScrollBarVisibility="Disabled"
-                     Width="200"/>
+                     Width="200"
+                     Text="{Binding Notes}"/>
 
 
 
@@ -296,23 +305,28 @@
             <TextBox Grid.Column="5"
                        Grid.Row="1"
                        Style="{StaticResource TextBoxStyle}"
-                       Width="100"/>
+                       Width="100"
+                       Text="{Binding AmountPerServing}"/>
             <TextBox Grid.Column="5"
                      Grid.Row="2"
                      Style="{StaticResource TextBoxStyle}"
-                     Width="100"/>
+                     Width="100"
+                     Text="{Binding ServingSize}"/>
             <TextBox Grid.Column="5"
                      Grid.Row="3"
                      Style="{StaticResource TextBoxStyle}"
-                     Width="100"/>
+                     Width="100"
+                     Text="{Binding Calories}"/>
             <TextBox Grid.Column="5"
                      Grid.Row="4"
                      Style="{StaticResource TextBoxStyle}"
-                     Width="100"/>
+                     Width="100"
+                     Text="{Binding TotalFat}"/>
             <TextBox Grid.Column="5"
                      Grid.Row="5"
                      Style="{StaticResource TextBoxStyle}"
-                     Width="100"/>
+                     Width="100"
+                     Text="{Binding SaturatedFat}"/>
             <TextBox Grid.Column="5"
                      Grid.Row="6"
                      Style="{StaticResource TextBoxStyle}"

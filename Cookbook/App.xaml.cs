@@ -3,6 +3,7 @@ using System.Windows;
 using Cookbook.Dao;
 using MahApps.Metro.Controls.Dialogs;
 using Cookbook.DataBase;
+using Cookbook.ViewModels;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 
 namespace Cookbook;
@@ -32,6 +33,9 @@ public partial class App
 		containerRegistry.RegisterForNavigation<HelpView>();
 		containerRegistry.RegisterForNavigation<SettingsView>();
 		containerRegistry.RegisterForNavigation<CookbooksView>();
-		//todo: add service for dialogs
+		containerRegistry.RegisterDialogWindow<CustomDialogWindow>();
+		containerRegistry.RegisterDialog<LoginView, LoginViewModel>();
+		containerRegistry.RegisterDialog<NewCookbookView, NewCookbookViewModel>();
+		containerRegistry.RegisterDialog<RegistrationView, RegistrationViewModel>();
 	}
 }

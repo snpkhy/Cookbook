@@ -43,7 +43,7 @@
         <TextBlock Grid.Row="0" 
                    Text="New cookbook"
                    HorizontalAlignment="Left"
-                   Margin="20"
+                   Margin="24"
                    FontSize="24"
                    Style="{StaticResource TextBlockStyle}"/>
         
@@ -61,75 +61,81 @@
             </Grid.ColumnDefinitions>
 
             <Button Grid.Column="0"
-                    Style="{StaticResource ButtonStyle}">
+                    Style="{StaticResource ButtonStyle}"
+                    Command="{Binding PreviewCommand}">
                 <StackPanel Orientation="Horizontal"
                             Style="{StaticResource StackPanelStyle}">
                     <icons:PackIconMaterial Kind="FileFind"
                                             VerticalAlignment="Center"
                                             HorizontalAlignment="Center"
                                             Margin="5"/>
-                    <TextBlock Style="{StaticResource TextBlockStyle}"
-                               Text="Preview"/>
+                    <!--<TextBlock Style="{StaticResource TextBlockStyle}"
+                               Text="Preview"/>-->
                 </StackPanel>
             </Button>
             <Button Grid.Column="1"
-                    Style="{StaticResource ButtonStyle}">
+                    Style="{StaticResource ButtonStyle}"
+                    Command="{Binding PrintCommand}">
                 <StackPanel Style="{StaticResource StackPanelStyle}"
                             Orientation="Horizontal">
                     <icons:PackIconMaterial Kind="Printer"
                                             VerticalAlignment="Center"
                                             HorizontalAlignment="Center"
                                             Margin="5"/>
-                    <TextBlock Text="Print"
-                               Style="{StaticResource TextBlockStyle}"/>
+                    <!--<TextBlock Text="Print"
+                               Style="{StaticResource TextBlockStyle}"/>-->
                 </StackPanel>
             </Button>
             <Button Grid.Column="2"
-                    Style="{StaticResource ButtonStyle}">
+                    Style="{StaticResource ButtonStyle}"
+                    Command="{Binding CreatePdfCommand}">
                 <StackPanel Style="{StaticResource StackPanelStyle}"
                             Orientation="Horizontal">
                     <icons:PackIconMaterial Kind="File"
                                             VerticalAlignment="Center"
                                             HorizontalAlignment="Center"
                                             Margin="5"/>
-                    <TextBlock Style="{StaticResource TextBlockStyle}"
-                               Text="Create PDF"/>
+                    <!--<TextBlock Style="{StaticResource TextBlockStyle}"
+                               Text="Create PDF"/>-->
                 </StackPanel>
             </Button>
             <Button Grid.Column="3"
-                    Style="{StaticResource ButtonStyle}">
+                    Style="{StaticResource ButtonStyle}"
+                    Command="{Binding ExportRecipesCommand}">
                 <StackPanel Style="{StaticResource StackPanelStyle}"
                             Orientation="Horizontal">
                     <icons:PackIconMaterial Kind="DownloadBox"
                                             VerticalAlignment="Center"
                                             HorizontalAlignment="Center"
                                             Margin="5"/>
-                    <TextBlock Style="{StaticResource TextBlockStyle}"
-                               Text="Export recipes"/>
+                    <!--<TextBlock Style="{StaticResource TextBlockStyle}"
+                               Text="Export recipes"/>-->
                 </StackPanel>
             </Button>
             <Button Grid.Column="4"
-                    Style="{StaticResource ButtonStyle}">
+                    Style="{StaticResource ButtonStyle}"
+                    Command="{Binding SaveCommand}">
                 <StackPanel Style="{StaticResource StackPanelStyle}"
                             Orientation="Horizontal">
                     <icons:PackIconMaterial Kind="ContentSave"
                                             VerticalAlignment="Center"
                                             HorizontalAlignment="Center"
                                             Margin="5"/>
-                    <TextBlock Style="{StaticResource TextBlockStyle}"
-                               Text="Save"/>
+                    <!--<TextBlock Style="{StaticResource TextBlockStyle}"
+                               Text="Save"/>-->
                 </StackPanel>
             </Button>
             <Button Grid.Column="5"
-                    Style="{StaticResource ButtonStyle}">
+                    Style="{StaticResource ButtonStyle}"
+                    Command="{Binding CancelCommand}">
                 <StackPanel Style="{StaticResource StackPanelStyle}"
                             Orientation="Horizontal">
                     <icons:PackIconMaterial Kind="Cancel"
                                             VerticalAlignment="Center"
                                             HorizontalAlignment="Center"
                                             Margin="5"/>
-                    <TextBlock Style="{StaticResource TextBlockStyle}"
-                               Text="Cancel"/>
+                    <!--<TextBlock Style="{StaticResource TextBlockStyle}"
+                               Text="Cancel"/>-->
                 </StackPanel>
             </Button>
         </Grid>
@@ -223,7 +229,8 @@
                                                        Foreground="White"/>
                                         </StackPanel>
                                         <TextBlock Style="{StaticResource TextBlockStyle}"
-                                                   Text="Ingredients"/>
+                                                   Text="Ingredients"
+                                                   Foreground="White"/>
                                     </StackPanel>
                                 </Border>
                             </Button>
@@ -283,7 +290,8 @@
                            Text="Recipes"/>
                 <Button Grid.Column="2"
                         Style="{StaticResource ButtonStyle}"
-                        VerticalAlignment="Top">
+                        VerticalAlignment="Top"
+                        Command="{Binding AddRecipesCommand}">
                     <StackPanel Style="{StaticResource StackPanelStyle}"
                                 Orientation="Horizontal">
                         <icons:PackIconMaterial Kind="Plus" 
@@ -296,7 +304,8 @@
                 </Button>
                 <Button Grid.Column="2"
                         Style="{StaticResource ButtonStyle}"
-                        VerticalAlignment="Top">
+                        VerticalAlignment="Top"
+                        Command="{Binding AddChapterCommand}">
                     <StackPanel Style="{StaticResource StackPanelStyle}"
                                 Orientation="Horizontal">
                         <icons:PackIconMaterial Kind="Plus" 
@@ -309,7 +318,8 @@
                 </Button>
                 <Button Grid.Column="2"
                         Style="{StaticResource ButtonStyle}"
-                        VerticalAlignment="Top">
+                        VerticalAlignment="Top"
+                        Command="{Binding AddTextPageCommand}">
                     <StackPanel Style="{StaticResource StackPanelStyle}"
                                 Orientation="Horizontal">
                         <icons:PackIconMaterial Kind="Plus" 

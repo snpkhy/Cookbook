@@ -1,13 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Cookbook.Models.Enums;
+﻿using Cookbook.Models.Enums;
 
 namespace Cookbook.ViewModels
 {
-    public class NewCookbookViewModel : BindableBase
+    public class NewCookbookViewModel : BindableBase, IDialogAware
     {
 		private string? _cookbookName;
 		public string? CookbookName
@@ -76,6 +71,62 @@ namespace Cookbook.ViewModels
 
 			ChangeCoverPageLayoutCommand  = new DelegateCommand(ChangeCoverPageLayout);
 			ChangeRecipePageLayoutCommand = new DelegateCommand(ChangeRecipePageLayout);
+			AddRecipesCommand             = new DelegateCommand(AddRecipes);
+			AddChapterCommand             = new DelegateCommand(AddChapter);
+			AddTextPageCommand            = new DelegateCommand(AddTextPage);
+			PreviewCommand                = new DelegateCommand(Preview);
+			PrintCommand                  = new DelegateCommand(Print);
+			CreatePdfCommand              = new DelegateCommand(CreatePdf);
+			ExportRecipesCommand          = new DelegateCommand(ExportRecipes);
+			SaveCommand                   = new DelegateCommand(Save);
+			CancelCommand                 = new DelegateCommand(Cancel);
+		}
+
+		public DelegateCommand CancelCommand { get; }
+		private void Cancel()
+		{
+		}
+
+		public DelegateCommand SaveCommand { get; }
+		private void Save()
+		{
+		}
+
+		public DelegateCommand ExportRecipesCommand { get; }
+		private void ExportRecipes()
+		{
+		}
+
+		public DelegateCommand CreatePdfCommand { get; }
+		private void CreatePdf()
+		{
+
+		}
+
+		public DelegateCommand PrintCommand { get; }
+		private void Print()
+		{
+		}
+
+		public DelegateCommand PreviewCommand { get; }
+		private void Preview()
+		{
+
+		}
+
+		public DelegateCommand AddTextPageCommand { get; }
+		private void AddTextPage()
+		{
+		}
+
+		public DelegateCommand AddChapterCommand { get; }
+		private void AddChapter()
+		{
+		}
+
+		public DelegateCommand AddRecipesCommand { get; }
+		private void AddRecipes()
+		{
 		}
 
 		public DelegateCommand ChangeCoverPageLayoutCommand { get; }
@@ -89,5 +140,22 @@ namespace Cookbook.ViewModels
 		{
 
 		}
-	}
+
+		public bool CanCloseDialog()
+		{
+			throw new NotImplementedException();
+		}
+
+		public void OnDialogClosed()
+		{
+			throw new NotImplementedException();
+		}
+
+		public void OnDialogOpened(IDialogParameters parameters)
+		{
+			throw new NotImplementedException();
+		}
+
+		public DialogCloseListener RequestClose { get; }
+    }
 }
