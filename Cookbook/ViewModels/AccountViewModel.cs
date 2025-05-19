@@ -9,32 +9,29 @@ public class AccountViewModel : BindableBase
 	public AccountViewModel(IDialogService dialogService)
 	{
 		_dialogService = dialogService;
+		OpenMediaFileCommand = new DelegateCommand(OpenMediaFile);
 		SignUpCommand = new DelegateCommand(SignUp);
 	}
 
-	public DelegateCommand SignUpCommand { get; set; }
+	public DelegateCommand OpenMediaFileCommand { get; }
+	private void OpenMediaFile()
+	{
+		//todo
+	}
+
+	public DelegateCommand SignUpCommand { get; }
 	private void SignUp()
 	{
 		_dialogService.ShowDialog("LoginView", null, r =>
 		{
 			if (r.Result == ButtonResult.OK)
 			{
-				// Handle successful registration
+				//todo
 			}
 			else
 			{
-
+				//todo
 			}
 		});
-
-
-
-
-
-
-		//RegistrationView registrationView = new RegistrationView();
-		//RegistrationViewModel registrationViewModel = new RegistrationViewModel();
-		//registrationView.DataContext = registrationViewModel;
-		//var result = registrationView.ShowDialog();
 	}
 }

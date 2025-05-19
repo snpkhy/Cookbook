@@ -22,6 +22,8 @@ public class Recipe
 	public string?                       Notes             { get; set; }
 	public string?                       Description       { get; set; }
 	public string?                       Source            { get; set; }
+	public Courses                       Course            { get; set; }
+	public RecipePhoto?                  Photo { get; set; }
 
 	[ForeignKey("CreatedByUser")]
 	public Guid?                         CreatedByUserId   { get; set; }

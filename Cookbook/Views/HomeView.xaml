@@ -16,6 +16,7 @@
     <Grid>
         <TabControl>
             <TabItem Header="Courses">
+                <local:CoursesView/>
             </TabItem>
             <TabItem Header="Categories">
 

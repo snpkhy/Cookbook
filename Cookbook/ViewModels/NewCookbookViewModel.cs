@@ -4,6 +4,20 @@ namespace Cookbook.ViewModels
 {
     public class NewCookbookViewModel : BindableBase, IDialogAware
     {
+	    private string? _selectedButtonMode;
+		public string? SelectedButtonMode
+		{
+			get => _selectedButtonMode;
+			set => SetProperty(ref _selectedButtonMode, value);
+		}
+
+		private List<string> _buttonModes = new List<string>();
+		public List<string> ButtonModes
+		{
+			get => _buttonModes;
+			set => SetProperty(ref _buttonModes, value);
+		}
+
 		private string? _cookbookName;
 		public string? CookbookName
 		{

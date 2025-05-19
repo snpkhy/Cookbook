@@ -25,10 +25,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="EventAggregator\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <Reference Include="LanguageTranslation">
       <HintPath>bin\Debug\net8.0-windows\LanguageTranslation.dll</HintPath>
     </Reference>

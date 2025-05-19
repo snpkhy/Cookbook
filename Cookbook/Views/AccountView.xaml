@@ -13,7 +13,7 @@
              xmlns:views="clr-namespace:Cookbook.Views"
              d:DataContext="{d:DesignInstance viewModels:AccountViewModel}"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="850" d:DesignWidth="800">
     
     <UserControl.Resources>
         <ResourceDictionary>
@@ -23,12 +23,121 @@
                 <ResourceDictionary Source="../Resources/StackPanelStyle.xaml"/>
                 <ResourceDictionary Source="../Resources/TextBoxStyle.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+            <Thickness x:Key="Margin">5,5,5,5</Thickness>
         </ResourceDictionary>
     </UserControl.Resources>
 
     <Grid>
-        <Button Style="{StaticResource ButtonStyle}"
-                Content="Sign up"
-                Command="{Binding SignUpCommand}"/>
+
+        <!--<Button Style="{StaticResource ButtonStyle}"
+                Command="{Binding SignUpCommand}">Sign In</Button>-->
+
+
+
+
+        <!--<Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <Button Grid.Row="0"
+                Grid.Column="0"
+                Margin="20"
+                Command="{Binding OpenMediaFileCommand}">
+            <Button.Resources>
+                <Style TargetType="Button" 
+                       BasedOn="{StaticResource MahApps.Styles.Button.Flat}">
+                    <Style.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Cursor" Value="Hand"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </Button.Resources>
+            <icons:PackIconBootstrapIcons Kind="Upload" 
+                                          Width="300" 
+                                          Height="300" 
+                                          VerticalAlignment="Center" 
+                                          HorizontalAlignment="Center"/>
+        </Button>
+
+        <Border Grid.Row="0"
+                Grid.RowSpan="2"
+                Grid.Column="1"
+                Background="#8A9F83"
+                CornerRadius="12"
+                Margin="20">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0"
+                           Style="{StaticResource TextBlockStyle}"
+                           FontSize="24"
+                           Text="User"/>
+
+                <Border Grid.Row="1"
+                        Background="White"
+                        Height="3"
+                        Margin="{StaticResource Margin}"></Border>
+
+
+
+                <StackPanel Grid.Row="3"
+                            Style="{StaticResource StackPanelStyle}"
+                            Orientation="Vertical">
+                    <TextBlock Text="First name"
+                               Style="{StaticResource TextBlockStyle}"
+                               HorizontalAlignment="Left"/>
+                    <TextBox Style="{StaticResource TextBoxStyle}"/>
+                </StackPanel>
+                <StackPanel Grid.Row="4"
+                            Style="{StaticResource StackPanelStyle}"
+                            Orientation="Vertical">
+                    <TextBlock Text="Last name"
+                               Style="{StaticResource TextBlockStyle}"
+                               HorizontalAlignment="Left"/>
+                    <TextBox Style="{StaticResource TextBoxStyle}"/>
+                </StackPanel>
+                <StackPanel Grid.Row="5"
+                            Style="{StaticResource StackPanelStyle}"
+                            Orientation="Vertical">
+                    <TextBlock Text="Email address"
+                               Style="{StaticResource TextBlockStyle}"
+                               HorizontalAlignment="Left"/>
+                    <TextBox Style="{StaticResource TextBoxStyle}"/>
+                </StackPanel>
+                <StackPanel Grid.Row="5"
+                            Style="{StaticResource StackPanelStyle}"
+                            Orientation="Vertical">
+                    <TextBlock Text="Email address"
+                               Style="{StaticResource TextBlockStyle}"
+                               HorizontalAlignment="Left"/>
+                    <TextBox Style="{StaticResource TextBoxStyle}"/>
+                </StackPanel>
+                <StackPanel Grid.Row="6"
+                            Style="{StaticResource StackPanelStyle}"
+                            Orientation="Vertical">
+                    <TextBlock Text="Password"
+                               Style="{StaticResource TextBlockStyle}"
+                               HorizontalAlignment="Left"/>
+                    <TextBox Style="{StaticResource TextBoxStyle}"/>
+                </StackPanel>
+            </Grid>
+        </Border>-->
     </Grid>
 </UserControl>

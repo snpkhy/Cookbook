@@ -1,10 +1,13 @@
-﻿using Microsoft.Xaml.Behaviors.Media;
+﻿using Cookbook.EventAggregator;
+using Cookbook.Models;
+using Cookbook.Models.Enums;
+using Microsoft.Xaml.Behaviors.Media;
 
 namespace Cookbook.ViewModels;
 
 public class AddRecipeViewModel : BindableBase
 {
-
+	private readonly IEventAggregator _eventAggregator;
 
 
 	private string? _saturatedFat;
@@ -92,15 +95,17 @@ public class AddRecipeViewModel : BindableBase
 		set => SetProperty(ref _title, value);
 	}
 
-	private string? _selectedCourse;
-	public string? SelectedCourse
+	private Courses _selectedCourse;
+	public Courses SelectedCourse
 	{
 		get => _selectedCourse;
 		set => SetProperty(ref _selectedCourse, value);
 	}
 
-	public AddRecipeViewModel()
+	public AddRecipeViewModel(IEventAggregator eventAggregator)
 	{
+		_eventAggregator = eventAggregator;
+
 		PreparationTime = DateTime.Now;
 		CookingTime     = DateTime.Now;
 
@@ -116,6 +121,29 @@ public class AddRecipeViewModel : BindableBase
 	public DelegateCommand SaveCommand { get; }
 	private void Save()
 	{
+		//todo
 
+
+		//Recipe recipe = new Recipe
+		//{
+		//	Name = Title,
+		//	PrepTime = PreparationTime.ToString("hh\\:mm"),
+		//	CookTime = CookingTime.ToString("hh\\:mm"),
+		//	Servings = int.TryParse(ServingSize, out int servings) ? servings : 0,
+		//	TotalTime = (CookingTime - PreparationTime).ToString("hh\\:mm"),
+		//	Source = Source,
+		//	Notes = Notes,
+		//	Description = Directions,
+		//	RecipeIngredients = new List<RecipeIngredient>(),
+		//	InstructionSteps = new List<InstructionStep>(),
+		//	RecipeCategories = new List<RecipeCategory>(),
+		//	Course = SelectedCourse,
+		//	Photo = new RecipePhoto
+		//	{
+		//		FilePath = "C:\\Users\\Acer\\Downloads\\photo_2025-02-13_15-57-51.jpg"
+		//	},
+		//};
+
+		//_eventAggregator.GetEvent<RecipeSendEvent>().Publish(recipe);
 	}
 }
