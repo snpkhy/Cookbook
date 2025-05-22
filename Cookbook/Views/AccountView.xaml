@@ -4,6 +4,8 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:Cookbook.Views"
+             xmlns:converters="clr-namespace:Cookbook.Converters"
+             xmlns:enums="clr-namespace:Cookbook.Models.Enums"
              xmlns:prism="http://prismlibrary.com/"
              xmlns:behaviors="http://schemas.microsoft.com/xaml/behaviors"
              xmlns:icons="http://metro.mahapps.com/winfx/xaml/iconpacks"
@@ -13,7 +15,7 @@
              xmlns:views="clr-namespace:Cookbook.Views"
              d:DataContext="{d:DesignInstance viewModels:AccountViewModel}"
              mc:Ignorable="d" 
-             d:DesignHeight="850" d:DesignWidth="800">
+             d:DesignHeight="850" d:DesignWidth="1200">
     
     <UserControl.Resources>
         <ResourceDictionary>
@@ -24,30 +26,91 @@
                 <ResourceDictionary Source="../Resources/TextBoxStyle.xaml"/>
             </ResourceDictionary.MergedDictionaries>
             <Thickness x:Key="Margin">5,5,5,5</Thickness>
+            <converters:GenderToItemsSourceConverter x:Key="GenderToItemsSourceConverter"/> 
         </ResourceDictionary>
     </UserControl.Resources>
 
-    <Grid>
-
-        <!--<Button Style="{StaticResource ButtonStyle}"
-                Command="{Binding SignUpCommand}">Sign In</Button>-->
-
-
-
-
-        <!--<Grid.ColumnDefinitions>
+    <Grid ShowGridLines="False">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="350"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
             <ColumnDefinition/>
             <ColumnDefinition/>
         </Grid.ColumnDefinitions>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition/>
-        </Grid.RowDefinitions>
 
-        <Button Grid.Row="0"
+        <Grid Grid.Row="0" 
+              Grid.Column="0"
+              VerticalAlignment="Top"
+              Margin="{StaticResource Margin}">
+            <Ellipse Width="80"
+                             Height="80"
+                             Margin="{StaticResource Margin}"
+                             Stretch="UniformToFill">
+                <Ellipse.Fill>
+                    <ImageBrush ImageSource="{Binding ProfileImageSource}"></ImageBrush>
+                </Ellipse.Fill>
+            </Ellipse>
+            <icons:PackIconMaterial Kind="Account" 
+                            Width="50" 
+                            Height="50"
+                            VerticalAlignment="Center" 
+                            HorizontalAlignment="Center"
+                            Margin="{StaticResource Margin}"
+                            controls:VisibilityHelper.IsCollapsed="{Binding HasProfileImage}"/>
+            <Button Style="{DynamicResource MahApps.Styles.Button.Circle}"
+                    Command="{Binding ChangeAccountCommand}"
+                    Width="25" Height="25"
+                    Background="#E0FF3B30"
+                    BorderBrush="#88000000"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom"
+                    Margin="0,0,5,5"
+                    Cursor="Hand">
+                <icons:PackIconMaterial Kind="SwapHorizontal" 
+                                        Width="12" 
+                                        Height="12"
+                                        Foreground="White"/>
+                <Button.Resources>
+                    <Style TargetType="Button" BasedOn="{StaticResource MahApps.Styles.Button.Flat}">
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Cursor" Value="Hand"/>
+                                <Setter Property="Background" Value="#FFFF5147"/>
+                                <Setter Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect ShadowDepth="1" BlurRadius="3" Opacity="0.3"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#FFDD2D22"/>
+                                <Setter Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect ShadowDepth="0" BlurRadius="1" Opacity="0.2"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Resources>
+            </Button>
+        </Grid>
+
+        <!-- THERE -->
+
+        <Button Grid.Row="1"
                 Grid.Column="0"
+                Grid.ColumnSpan="2"
                 Margin="20"
-                Command="{Binding OpenMediaFileCommand}">
+                Command="{Binding OpenMediaFileCommand}"
+                Width="300" Height="300"
+                Style="{DynamicResource MahApps.Styles.Button.Circle}"
+                Cursor="Hand">
             <Button.Resources>
                 <Style TargetType="Button" 
                        BasedOn="{StaticResource MahApps.Styles.Button.Flat}">
@@ -58,24 +121,125 @@
                     </Style.Triggers>
                 </Style>
             </Button.Resources>
-            <icons:PackIconBootstrapIcons Kind="Upload" 
-                                          Width="300" 
-                                          Height="300" 
-                                          VerticalAlignment="Center" 
-                                          HorizontalAlignment="Center"/>
+            <Grid Width="300"
+                  Height="300">
+                    <icons:PackIconBootstrapIcons Kind="Upload" 
+                                                  Width="170" 
+                                                  Height="170" 
+                                                  VerticalAlignment="Center" 
+                                                  HorizontalAlignment="Center"
+                                                  controls:VisibilityHelper.IsCollapsed="{Binding HasProfileImage}"/>
+                    <Ellipse Width="280"
+                             Height="280"
+                             Stretch="UniformToFill"
+                             controls:VisibilityHelper.IsVisible="{Binding HasProfileImage}">
+                        <Ellipse.Fill>
+                        <ImageBrush ImageSource="{Binding ProfileImageSource}"
+                                    Stretch="UniformToFill"/>
+                    </Ellipse.Fill>
+                    </Ellipse>
+                    <Button Style="{DynamicResource MahApps.Styles.Button.Circle}"
+                            Command="{Binding RemoveProfileImageCommand}"
+                            Width="40" Height="40"
+                            Background="#E0FF3B30"
+                            BorderBrush="#88000000"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Bottom"
+                            Margin="0,0,25,25"
+                            Visibility="{Binding HasProfileImage, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <icons:PackIconMaterial Kind="Close" 
+                                                Width="20" 
+                                                Height="20"
+                                                Foreground="White"/>
+                        <Button.Resources>
+                            <Style TargetType="Button" BasedOn="{StaticResource MahApps.Styles.Button.Flat}">
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Cursor" Value="Hand"/>
+                                        <Setter Property="Background" Value="#FFFF5147"/>
+                                        <Setter Property="Effect">
+                                            <Setter.Value>
+                                                <DropShadowEffect ShadowDepth="1" BlurRadius="3" Opacity="0.3"/>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Trigger>
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter Property="Background" Value="#FFDD2D22"/>
+                                        <Setter Property="Effect">
+                                            <Setter.Value>
+                                                <DropShadowEffect ShadowDepth="0" BlurRadius="1" Opacity="0.2"/>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+            </Grid>
         </Button>
 
+        <TextBox Grid.Row="2"
+                 Grid.Column="0"
+                 Grid.ColumnSpan="2"
+                 controls:TextBoxHelper.Watermark="Tell us a little about yourself: your interests, skills, or what you do."
+                 Style="{StaticResource TextBoxStyle}"
+                 VerticalAlignment="Stretch"
+                 AcceptsReturn="True"
+                 TextWrapping="Wrap"
+                 VerticalScrollBarVisibility="Auto"
+                 HorizontalScrollBarVisibility="Disabled"/>
+
+        <Grid Grid.Row="3"
+              Grid.Column="0"
+              Grid.ColumnSpan="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Button Grid.Column="0"
+                    Style="{StaticResource ButtonStyle}"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    Command="{Binding LogOutCommand}">
+                <StackPanel Style="{StaticResource StackPanelStyle}"
+                            Orientation="Horizontal">
+                    <icons:PackIconMaterial Kind="Door"
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Center"
+                                            Margin="{StaticResource Margin}"/>
+                    <TextBlock Style="{StaticResource TextBlockStyle}"
+                               Text="Log out"/>
+                </StackPanel>
+            </Button>
+            <Button Grid.Column="1" 
+                    Style="{StaticResource ButtonStyle}"
+                    Background="Red"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    Command="{Binding DeleteAccountCommand}">
+                <StackPanel Style="{StaticResource StackPanelStyle}"
+                            Orientation="Horizontal">
+                    <icons:PackIconMaterial Kind="Delete"
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Center"/>
+                    <TextBlock Style="{StaticResource TextBlockStyle}"
+                               Text="Delete account"/>
+                </StackPanel>
+            </Button>
+        </Grid>
+
         <Border Grid.Row="0"
-                Grid.RowSpan="2"
-                Grid.Column="1"
+                Grid.RowSpan="4"
+                Grid.Column="2" 
                 Background="#8A9F83"
                 CornerRadius="12"
-                Margin="20">
+                Margin="{StaticResource Margin}">
             <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
@@ -85,59 +249,81 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
-                <TextBlock Grid.Row="0"
-                           Style="{StaticResource TextBlockStyle}"
-                           FontSize="24"
-                           Text="User"/>
-
-                <Border Grid.Row="1"
-                        Background="White"
-                        Height="3"
-                        Margin="{StaticResource Margin}"></Border>
-
-
-
-                <StackPanel Grid.Row="3"
-                            Style="{StaticResource StackPanelStyle}"
-                            Orientation="Vertical">
-                    <TextBlock Text="First name"
-                               Style="{StaticResource TextBlockStyle}"
-                               HorizontalAlignment="Left"/>
+                <StackPanel Grid.Row="0"
+                    Grid.Column="0"
+                    Style="{StaticResource StackPanelStyle}"
+                    Orientation="Vertical">
+                    <TextBlock Style="{StaticResource TextBlockStyle}"
+                       Text="First name"
+                       HorizontalAlignment="Left"/>
                     <TextBox Style="{StaticResource TextBoxStyle}"/>
+                </StackPanel>
+                <StackPanel Grid.Row="0"
+                    Grid.Column="1"
+                    Style="{StaticResource StackPanelStyle}"
+                    Orientation="Vertical">
+                    <TextBlock Style="{StaticResource TextBlockStyle}"
+                       Text="Last name"
+                       HorizontalAlignment="Left"/>
+                    <TextBox Style="{StaticResource TextBoxStyle}"/>
+                </StackPanel>
+                <StackPanel Grid.Row="1"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    Style="{StaticResource StackPanelStyle}"
+                    Orientation="Vertical">
+                    <TextBlock Style="{StaticResource TextBlockStyle}"
+                       Text="Email address"
+                       HorizontalAlignment="Left"/>
+                    <TextBox Style="{StaticResource TextBoxStyle}"/>
+                </StackPanel>
+                <StackPanel Grid.Row="2"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    Style="{StaticResource StackPanelStyle}"
+                    Orientation="Vertical">
+                    <TextBlock Style="{StaticResource TextBlockStyle}"
+                       HorizontalAlignment="Left"
+                       Text="Date of birth"/>
+                    <DatePicker FontSize="16"
+                        Margin="{StaticResource Margin}"/>
+                </StackPanel>
+                <StackPanel Grid.Row="3"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    Orientation="Vertical"
+                    Style="{StaticResource StackPanelStyle}">
+                    <TextBlock Style="{StaticResource TextBlockStyle}"
+                       Text="Gender"
+                       HorizontalAlignment="Left"/>
+                    <ItemsControl ItemsSource="{Binding Source={x:Type enums:Gender}, Converter={StaticResource GenderToItemsSourceConverter}}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal"
+                                    VerticalAlignment="Center"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <RadioButton Style="{StaticResource MahApps.Styles.ToggleButton.Flat}"
+                                     GroupName="Gender"
+                                     Margin="{StaticResource Margin}"
+                                     Content="{Binding}"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
                 </StackPanel>
                 <StackPanel Grid.Row="4"
-                            Style="{StaticResource StackPanelStyle}"
-                            Orientation="Vertical">
-                    <TextBlock Text="Last name"
-                               Style="{StaticResource TextBlockStyle}"
-                               HorizontalAlignment="Left"/>
-                    <TextBox Style="{StaticResource TextBoxStyle}"/>
-                </StackPanel>
-                <StackPanel Grid.Row="5"
-                            Style="{StaticResource StackPanelStyle}"
-                            Orientation="Vertical">
-                    <TextBlock Text="Email address"
-                               Style="{StaticResource TextBlockStyle}"
-                               HorizontalAlignment="Left"/>
-                    <TextBox Style="{StaticResource TextBoxStyle}"/>
-                </StackPanel>
-                <StackPanel Grid.Row="5"
-                            Style="{StaticResource StackPanelStyle}"
-                            Orientation="Vertical">
-                    <TextBlock Text="Email address"
-                               Style="{StaticResource TextBlockStyle}"
-                               HorizontalAlignment="Left"/>
-                    <TextBox Style="{StaticResource TextBoxStyle}"/>
-                </StackPanel>
-                <StackPanel Grid.Row="6"
-                            Style="{StaticResource StackPanelStyle}"
-                            Orientation="Vertical">
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    Orientation="Vertical"
+                    Style="{StaticResource StackPanelStyle}">
                     <TextBlock Text="Password"
-                               Style="{StaticResource TextBlockStyle}"
-                               HorizontalAlignment="Left"/>
+                       Style="{StaticResource TextBlockStyle}"
+                       HorizontalAlignment="Left"/>
                     <TextBox Style="{StaticResource TextBoxStyle}"/>
                 </StackPanel>
             </Grid>
-        </Border>-->
+        </Border>
     </Grid>
 </UserControl>
