@@ -15,5 +15,8 @@ public class User
 	public string               Password       { get; set; }
 	public UserRole?            Role           { get; set; }
 	public string?              Photo          { get; set; }
+	public DateTime             CreatedAt      { get; set; } = DateTime.Now;
+	public DateTime?            LastLoginAt    { get; set; }
+	public bool                 IsActive       { get; set; } = true;
 	public ICollection<Recipe>? CreatedRecipes { get; set; }
 }

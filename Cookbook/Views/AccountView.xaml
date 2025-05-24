@@ -15,7 +15,10 @@
              xmlns:views="clr-namespace:Cookbook.Views"
              d:DataContext="{d:DesignInstance viewModels:AccountViewModel}"
              mc:Ignorable="d" 
-             d:DesignHeight="850" d:DesignWidth="1200">
+             d:DesignHeight="850" d:DesignWidth="1200"
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+             xmlns:dialog="clr-namespace:MahApps.Metro.Controls.Dialogs;assembly=MahApps.Metro"
+             dialog:DialogParticipation.Register="{Binding}">
     
     <UserControl.Resources>
         <ResourceDictionary>
@@ -187,7 +190,8 @@
                  AcceptsReturn="True"
                  TextWrapping="Wrap"
                  VerticalScrollBarVisibility="Auto"
-                 HorizontalScrollBarVisibility="Disabled"/>
+                 HorizontalScrollBarVisibility="Disabled"
+                 Text="{Binding Bio}"/>
 
         <Grid Grid.Row="3"
               Grid.Column="0"
@@ -256,7 +260,8 @@
                     <TextBlock Style="{StaticResource TextBlockStyle}"
                        Text="First name"
                        HorizontalAlignment="Left"/>
-                    <TextBox Style="{StaticResource TextBoxStyle}"/>
+                    <TextBox Style="{StaticResource TextBoxStyle}"
+                             Text="{Binding FirstName}"/>
                 </StackPanel>
                 <StackPanel Grid.Row="0"
                     Grid.Column="1"
@@ -265,50 +270,59 @@
                     <TextBlock Style="{StaticResource TextBlockStyle}"
                        Text="Last name"
                        HorizontalAlignment="Left"/>
-                    <TextBox Style="{StaticResource TextBoxStyle}"/>
+                    <TextBox Style="{StaticResource TextBoxStyle}"
+                             Text="{Binding LastName}"/>
                 </StackPanel>
                 <StackPanel Grid.Row="1"
-                    Grid.Column="0"
-                    Grid.ColumnSpan="2"
-                    Style="{StaticResource StackPanelStyle}"
-                    Orientation="Vertical">
+                            Grid.Column="0"
+                            Grid.ColumnSpan="2"
+                            Style="{StaticResource StackPanelStyle}"
+                            Orientation="Vertical">
                     <TextBlock Style="{StaticResource TextBlockStyle}"
-                       Text="Email address"
-                       HorizontalAlignment="Left"/>
-                    <TextBox Style="{StaticResource TextBoxStyle}"/>
+                               Text="Email address"
+                               HorizontalAlignment="Left"/>
+                    <TextBox Style="{StaticResource TextBoxStyle}"
+                             Text="{Binding Email}"/>
                 </StackPanel>
                 <StackPanel Grid.Row="2"
-                    Grid.Column="0"
-                    Grid.ColumnSpan="2"
-                    Style="{StaticResource StackPanelStyle}"
-                    Orientation="Vertical">
+                            Grid.Column="0"
+                            Grid.ColumnSpan="2"
+                            Style="{StaticResource StackPanelStyle}"
+                            Orientation="Vertical">
                     <TextBlock Style="{StaticResource TextBlockStyle}"
-                       HorizontalAlignment="Left"
-                       Text="Date of birth"/>
+                               HorizontalAlignment="Left"
+                               Text="Date of birth"/>
                     <DatePicker FontSize="16"
-                        Margin="{StaticResource Margin}"/>
+                                Margin="{StaticResource Margin}"
+                                SelectedDate="{Binding Birthday}"/>
                 </StackPanel>
                 <StackPanel Grid.Row="3"
-                    Grid.Column="0"
-                    Grid.ColumnSpan="2"
-                    Orientation="Vertical"
-                    Style="{StaticResource StackPanelStyle}">
+                            Grid.Column="0"
+                            Grid.ColumnSpan="2"
+                            Orientation="Vertical"
+                            Style="{StaticResource StackPanelStyle}">
                     <TextBlock Style="{StaticResource TextBlockStyle}"
-                       Text="Gender"
-                       HorizontalAlignment="Left"/>
+                               Text="Gender"
+                               HorizontalAlignment="Left"/>
                     <ItemsControl ItemsSource="{Binding Source={x:Type enums:Gender}, Converter={StaticResource GenderToItemsSourceConverter}}">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
                                 <StackPanel Orientation="Horizontal"
-                                    VerticalAlignment="Center"/>
+                                            VerticalAlignment="Center"/>
                             </ItemsPanelTemplate>
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
                                 <RadioButton Style="{StaticResource MahApps.Styles.ToggleButton.Flat}"
-                                     GroupName="Gender"
-                                     Margin="{StaticResource Margin}"
-                                     Content="{Binding}"/>
+                                             GroupName="Gender"
+                                             Margin="{StaticResource Margin}"
+                                             Content="{Binding}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="Checked">
+                                            <i:InvokeCommandAction Command="{Binding DataContext.ChangeGenderCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"/>
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </RadioButton>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
@@ -321,7 +335,8 @@
                     <TextBlock Text="Password"
                        Style="{StaticResource TextBlockStyle}"
                        HorizontalAlignment="Left"/>
-                    <TextBox Style="{StaticResource TextBoxStyle}"/>
+                    <TextBox Style="{StaticResource TextBoxStyle}"
+                             Text="{Binding Password}"/>
                 </StackPanel>
             </Grid>
         </Border>

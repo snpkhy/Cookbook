@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Cookbook.DataBase
 {
-	class UserDataContext : DbContext
+	public class UserDataContext : DbContext
 	{
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 		{
@@ -35,9 +35,9 @@ namespace Cookbook.DataBase
 			modelBuilder.Entity<CollectionRecipe>()
 				.HasKey(cr => new { cr.CollectionId, cr.RecipeId });
 
-			modelBuilder.Entity<Recipe>() // Для сутності Recipe...
-				.HasOne(r => r.Photo)     // ...вона має ОДНЕ Photo (властивість Photo)
-				.WithOne()                // ...з яким RecipePhoto пов'язана один-до-одного
+			modelBuilder.Entity<Recipe>()
+				.HasOne(r => r.Photo)
+				.WithOne()
 				.HasForeignKey<RecipePhoto>(rp => rp.RecipeId);
 
 			base.OnModelCreating(modelBuilder);

@@ -10,7 +10,8 @@
              d:DesignHeight="600" d:DesignWidth="450"
              d:DataContext="{d:DesignInstance viewModels:LoginViewModel}"
              prism:ViewModelLocator.AutoWireViewModel="True"
-             xmlns:behaviors="http://schemas.microsoft.com/xaml/behaviors">
+             xmlns:dialog="clr-namespace:MahApps.Metro.Controls.Dialogs;assembly=MahApps.Metro"
+             dialog:DialogParticipation.Register="{Binding}">
 
     <UserControl.Resources>
         <ResourceDictionary>
@@ -63,7 +64,8 @@
                     <TextBlock Text="Email address"
                                Style="{StaticResource TextBlockStyle}"
                                HorizontalAlignment="Left"/>
-                    <TextBox Style="{StaticResource TextBoxStyle}"/>
+                    <TextBox Style="{StaticResource TextBoxStyle}"
+                             Text="{Binding Email}"/>
                 </StackPanel>
                 <StackPanel Grid.Row="2"
                             Style="{StaticResource StackPanelStyle}"
@@ -71,12 +73,14 @@
                     <TextBlock Text="Password"
                                Style="{StaticResource TextBlockStyle}"
                                HorizontalAlignment="Left"/>
-                    <TextBox Style="{StaticResource TextBoxStyle}"/>
+                    <TextBox Style="{StaticResource TextBoxStyle}"
+                             Text="{Binding Password}"/>
                 </StackPanel>
                 <CheckBox Grid.Row="3"
                           Margin="10"
                           FontSize="18"
-                          FontWeight="DemiBold">
+                          FontWeight="DemiBold"
+                          IsChecked="{Binding RememberMe}">
                     <TextBlock Style="{StaticResource TextBlockStyle}"
                                Text="Remember me"
                                Foreground="Black"/>
@@ -114,11 +118,6 @@
                             <MouseBinding Command="{Binding OpenSignUpDialogCommand}" 
                                           MouseAction="LeftClick"/>
                         </TextBlock.InputBindings>
-                        <!--<behaviors:Interaction.Triggers>
-                            <behaviors:EventTrigger EventName="MouseLeftButtonDown">
-                                <behaviors:InvokeCommandAction Command="{Binding OpenSignUpDialogCommand}"/>
-                            </behaviors:EventTrigger>
-                        </behaviors:Interaction.Triggers>-->
                     </TextBlock>
                 </StackPanel>
             </Grid>
