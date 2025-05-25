@@ -134,7 +134,6 @@ namespace Cookbook.ViewModels
 				}
 				else
 				{
-					// Дефолтне зображення
 					var defaultBitmap = new BitmapImage();
 					defaultBitmap.BeginInit();
 					defaultBitmap.UriSource = new Uri("pack://application:,,,/Resources/default-avatar.png");
@@ -146,7 +145,6 @@ namespace Cookbook.ViewModels
 			}
 			catch
 			{
-				// У випадку помилки повертаємо дефолтне зображення
 				var defaultBitmap = new BitmapImage();
 				defaultBitmap.BeginInit();
 				defaultBitmap.UriSource = new Uri("pack://application:,,,/Resources/default-avatar.png");

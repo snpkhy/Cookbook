@@ -3,6 +3,7 @@ using System.Windows;
 using Cookbook.Dao;
 using MahApps.Metro.Controls.Dialogs;
 using Cookbook.DataBase;
+using Cookbook.Models;
 using Cookbook.Services;
 using Cookbook.ViewModels;
 using Microsoft.EntityFrameworkCore.Infrastructure;
@@ -25,6 +26,9 @@ public partial class App
 
 	protected override void RegisterTypes(IContainerRegistry containerRegistry)
 	{
+		containerRegistry.RegisterSingleton<IPdfService, PdfService>();
+		containerRegistry.RegisterSingleton<INavigationService, NavigationService>();
+		containerRegistry.RegisterSingleton<IRecipeService, RecipeService>();
 		containerRegistry.RegisterSingleton<IUserService, UserService>();
 		containerRegistry.RegisterSingleton<ISettingsDao, SettingsDao>();
 		containerRegistry.RegisterSingleton<ITranslationsDao, TranslationsDao>();

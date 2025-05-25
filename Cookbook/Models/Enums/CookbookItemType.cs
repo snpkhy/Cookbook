@@ -3,11 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Cookbook.Models;
 
-namespace Cookbook.EventAggregator
+namespace Cookbook.Models.Enums
 {
-    public class RecipeSendEvent : PubSubEvent<Recipe>
+	public enum CookbookItemType
 	{
+		Recipe,
+		Chapter,
+		TextPage
 	}
 }

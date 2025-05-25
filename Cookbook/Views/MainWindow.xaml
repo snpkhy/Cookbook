@@ -62,15 +62,6 @@
                                 ItemTemplate="{StaticResource HamburgerMenuItem}" 
                                 OptionsItemTemplate="{StaticResource HamburgerOptionsMenuItem}"
                                 prism:RegionManager.RegionName="ContentRegion" >
-            <controls:HamburgerMenu.HamburgerMenuHeaderTemplate>  
-                <DataTemplate>
-                    <TextBox controls:TextBoxHelper.Watermark="Search" 
-                             Style="{StaticResource MahApps.Styles.TextBox.Search}" 
-                             VerticalAlignment="Center" Margin="5" 
-                             FontSize="14" 
-                             Height="30"/>
-                </DataTemplate>
-            </controls:HamburgerMenu.HamburgerMenuHeaderTemplate>
 
             <controls:HamburgerMenu.ItemsSource>
                 <controls:HamburgerMenuItemCollection>

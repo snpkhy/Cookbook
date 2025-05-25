@@ -15,14 +15,14 @@
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
         <TabControl>
-            <TabItem Header="Courses">
+            <TabItem Header="Курси">
                 <local:CoursesView/>
             </TabItem>
-            <TabItem Header="Categories">
-
+            <TabItem Header="Категорії">
+                <local:CategoriesView/>
             </TabItem>
-            <TabItem Header="Favorites">
-
+            <TabItem Header="Улюблене">
+                <local:FavoritesView/>
             </TabItem>
         </TabControl>
     </Grid>

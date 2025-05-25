@@ -104,7 +104,6 @@ public class AccountViewModel : BindableBase
 	private bool CanDeleteAccount()
 	{
 		return true;
-		//return _currentUser != null;
 	}
 	private async void DeleteAccount()
 	{

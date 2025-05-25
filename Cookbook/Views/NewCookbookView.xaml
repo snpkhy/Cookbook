@@ -10,7 +10,7 @@
                       xmlns:enums="clr-namespace:Cookbook.Models.Enums"
                       mc:Ignorable="d" 
                       MinHeight="450" 
-                      MinWidth="1080"
+                      MinWidth="1200"
                       WindowStartupLocation="CenterScreen"
                       WindowState="Maximized"
                       prism:ViewModelLocator.AutoWireViewModel="True"
@@ -40,297 +40,298 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Grid.Row="0" 
-                   Text="New cookbook"
-                   HorizontalAlignment="Left"
-                   Margin="24"
-                   FontSize="24"
-                   Style="{StaticResource TextBlockStyle}"/>
-        
-        <Grid Grid.Row="0"
-              HorizontalAlignment="Right"
-              VerticalAlignment="Center">
+        <!-- Header with title and buttons -->
+        <Grid Grid.Row="0" Margin="24,12">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
-            <Button Grid.Column="0"
-                    Style="{StaticResource ButtonStyle}"
-                    Command="{Binding PreviewCommand}">
-                <StackPanel Orientation="Horizontal"
-                            Style="{StaticResource StackPanelStyle}">
-                    <icons:PackIconMaterial Kind="FileFind"
-                                            VerticalAlignment="Center"
-                                            HorizontalAlignment="Center"
-                                            Margin="5"/>
-                    <!--<TextBlock Style="{StaticResource TextBlockStyle}"
-                               Text="Preview"/>-->
-                </StackPanel>
-            </Button>
-            <Button Grid.Column="1"
-                    Style="{StaticResource ButtonStyle}"
-                    Command="{Binding PrintCommand}">
-                <StackPanel Style="{StaticResource StackPanelStyle}"
-                            Orientation="Horizontal">
-                    <icons:PackIconMaterial Kind="Printer"
-                                            VerticalAlignment="Center"
-                                            HorizontalAlignment="Center"
-                                            Margin="5"/>
-                    <!--<TextBlock Text="Print"
-                               Style="{StaticResource TextBlockStyle}"/>-->
-                </StackPanel>
-            </Button>
-            <Button Grid.Column="2"
-                    Style="{StaticResource ButtonStyle}"
-                    Command="{Binding CreatePdfCommand}">
-                <StackPanel Style="{StaticResource StackPanelStyle}"
-                            Orientation="Horizontal">
-                    <icons:PackIconMaterial Kind="File"
-                                            VerticalAlignment="Center"
-                                            HorizontalAlignment="Center"
-                                            Margin="5"/>
-                    <!--<TextBlock Style="{StaticResource TextBlockStyle}"
-                               Text="Create PDF"/>-->
-                </StackPanel>
-            </Button>
-            <Button Grid.Column="3"
-                    Style="{StaticResource ButtonStyle}"
-                    Command="{Binding ExportRecipesCommand}">
-                <StackPanel Style="{StaticResource StackPanelStyle}"
-                            Orientation="Horizontal">
-                    <icons:PackIconMaterial Kind="DownloadBox"
-                                            VerticalAlignment="Center"
-                                            HorizontalAlignment="Center"
-                                            Margin="5"/>
-                    <!--<TextBlock Style="{StaticResource TextBlockStyle}"
-                               Text="Export recipes"/>-->
-                </StackPanel>
-            </Button>
-            <Button Grid.Column="4"
-                    Style="{StaticResource ButtonStyle}"
-                    Command="{Binding SaveCommand}">
-                <StackPanel Style="{StaticResource StackPanelStyle}"
-                            Orientation="Horizontal">
-                    <icons:PackIconMaterial Kind="ContentSave"
-                                            VerticalAlignment="Center"
-                                            HorizontalAlignment="Center"
-                                            Margin="5"/>
-                    <!--<TextBlock Style="{StaticResource TextBlockStyle}"
-                               Text="Save"/>-->
-                </StackPanel>
-            </Button>
-            <Button Grid.Column="5"
-                    Style="{StaticResource ButtonStyle}"
-                    Command="{Binding CancelCommand}">
-                <StackPanel Style="{StaticResource StackPanelStyle}"
-                            Orientation="Horizontal">
-                    <icons:PackIconMaterial Kind="Cancel"
-                                            VerticalAlignment="Center"
-                                            HorizontalAlignment="Center"
-                                            Margin="5"/>
-                    <!--<TextBlock Style="{StaticResource TextBlockStyle}"
-                               Text="Cancel"/>-->
-                </StackPanel>
-            </Button>
-        </Grid>
+            <TextBlock Grid.Column="0"
+                       Text="Створення нової книги рецептів"
+                       FontSize="24"
+                       VerticalAlignment="Center"
+                       Style="{StaticResource TextBlockStyle}"/>
 
-        <Grid Grid.Row="1"
-              Margin="5">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-
-            <ScrollViewer Grid.Column="0"
-                          Margin="5">
-                <Grid Margin="5">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                    </Grid.RowDefinitions>
-
-                    <TextBlock Grid.Row="0"
-                               Text="Name"
-                               HorizontalAlignment="Left"
-                               Style="{StaticResource TextBlockStyle}"/>
-                    <TextBox Grid.Row="1"
-                             Style="{StaticResource TextBoxStyle}"
-                             Text="{Binding CookbookName}"/>
-                    <Grid Grid.Row="2">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition/>
-                            <ColumnDefinition/>
-                        </Grid.ColumnDefinitions>
-
-                        <StackPanel Grid.Column="0"
-                                    Style="{StaticResource StackPanelStyle}">
-                            <TextBlock Style="{StaticResource TextBlockStyle}"
-                                       Text="Cover page"/>
-                            <Button Style="{StaticResource ButtonStyle}"
-                                    Padding="0"
-                                    Command="{Binding ChangeCoverPageLayoutCommand}">
-                                <Border Background="#ADD8e6"
-                                        Height="250"
-                                        Width="200">
-                                    <StackPanel Style="{StaticResource StackPanelStyle}">
-                                        <TextBlock Text="Title"
-                                                   Foreground="White"
-                                                   FontSize="20"
-                                                   Style="{StaticResource TextBlockStyle}"
-                                                   VerticalAlignment="Top"
-                                                   Margin="0,20,0,0"/>
-                                        <TextBlock Text="Subtitle"
-                                                   Foreground="White"
-                                                   Style="{StaticResource TextBlockStyle}"
-                                                   VerticalAlignment="Bottom"/>
-                                    </StackPanel>
-                                </Border>
-                            </Button>
-                            <Button Style="{StaticResource ButtonStyle}"
-                                    Content="Change layout"
-                                    Command="{Binding ChangeCoverPageLayoutCommand}"/>
-                        </StackPanel>
-                        <!-- TODO: FINISH RECIPE'S PAGE -->
-                        <StackPanel Grid.Column="1"
-                                    Style="{StaticResource StackPanelStyle}">
-                            <TextBlock Style="{StaticResource TextBlockStyle}"
-                                       Text="Recipe page"/>
-                            <Button Style="{StaticResource ButtonStyle}"
-                                    Padding="0"
-                                    Command="{Binding ChangeRecipePageLayoutCommand}">
-                                <Border Background="#FFA07A"
-                                        Height="250"
-                                        Width="200">
-                                    <StackPanel Style="{StaticResource StackPanelStyle}">
-                                        <StackPanel Style="{StaticResource StackPanelStyle}">
-                                            <Ellipse Fill="White" 
-                                                     Width="30" 
-                                                     Height="30"
-                                                     Margin="5"/>
-                                            <TextBlock Text="Recipe"
-                                                       Style="{StaticResource TextBlockStyle}"
-                                                       Foreground="White"/>
-                                        </StackPanel>
-                                        <TextBlock Style="{StaticResource TextBlockStyle}"
-                                                   Text="Ingredients"
-                                                   Foreground="White"/>
-                                    </StackPanel>
-                                </Border>
-                            </Button>
-                            <Button Style="{StaticResource ButtonStyle}"
-                                    Content="Change layout"
-                                    Command="{Binding ChangeRecipePageLayoutCommand}"/>
-                        </StackPanel>
-                    </Grid>
-                    <TextBlock Grid.Row="3"
-                               Style="{StaticResource TextBlockStyle}"
-                               Text="Table of contents"
-                               HorizontalAlignment="Left"/>
-                    <ComboBox Grid.Row="4"
-                              Style="{StaticResource ComboBoxStyle}"
-                              ItemsSource="{Binding Source={x:Type enums:ContentsTable}, Converter={StaticResource ContentsTableToItemsSourceConverter}}"
-                              SelectedItem="{Binding SelectedTableContent}"/>
-                    <TextBlock Grid.Row="5"
-                               Style="{StaticResource TextBlockStyle}"
-                               Text="Page numbers"
-                               HorizontalAlignment="Left"/>
-                    <ComboBox Grid.Row="6"
-                              Style="{StaticResource ComboBoxStyle}"
-                              ItemsSource="{Binding Source={x:Type enums:PageNumbers}, Converter={StaticResource PageNumbersToItemsSourceConverter}}"
-                              SelectedItem="{Binding SelectedPageNumber}"/>
-                    <TextBlock Grid.Row="7"
-                               Text="Page size"
-                               HorizontalAlignment="Left"
-                               Style="{StaticResource TextBlockStyle}"/>
-                    <ComboBox Grid.Row="8"
-                              Style="{StaticResource ComboBoxStyle}"
-                              ItemsSource="{Binding PageSizes}"
-                              SelectedItem="{Binding SelectedPageSize}"/>
-                    <TextBlock Grid.Row="9"
-                               Text="Page orientation"
-                               HorizontalAlignment="Left"
-                               Style="{StaticResource TextBlockStyle}"/>
-                    <ComboBox Grid.Row="10"
-                              Style="{StaticResource ComboBoxStyle}"
-                              ItemsSource="{Binding Source={x:Type enums:PageOrientation}, Converter={StaticResource PageOrientationToItemsSourceConverter}}"
-                              SelectedItem="{Binding SelectedPageOrientation}"/>
-                    <TextBlock Grid.Row="11"
-                               Text="Page margins"
-                               HorizontalAlignment="Left"
-                               Style="{StaticResource TextBlockStyle}"/>
-                    <ComboBox Grid.Row="12"
-                              Style="{StaticResource ComboBoxStyle}"
-                              ItemsSource="{Binding Source={x:Type enums:PageMargins}, Converter={StaticResource PageMarginsToItemsSourceConverter}}"
-                              SelectedItem="{Binding SelectedPageMargin}"/>
-                </Grid>
-            </ScrollViewer>
             <StackPanel Grid.Column="1" 
-                        Style="{StaticResource StackPanelStyle}"
-                        Orientation="Horizontal"
-                        VerticalAlignment="Top">
-                <TextBlock Grid.Column="1"
-                           Style="{StaticResource TextBlockStyle}"
-                           Text="Recipes"/>
-                <Button Grid.Column="2"
-                        Style="{StaticResource ButtonStyle}"
-                        VerticalAlignment="Top"
-                        Command="{Binding AddRecipesCommand}">
-                    <StackPanel Style="{StaticResource StackPanelStyle}"
-                                Orientation="Horizontal">
-                        <icons:PackIconMaterial Kind="Plus" 
-                                                Margin="5"
-                                                VerticalAlignment="Center"
-                                                HorizontalAlignment="Center"/>
-                        <TextBlock Text="Add recipes"
-                                   Style="{StaticResource TextBlockStyle}"/>
+                       Orientation="Horizontal"
+                       HorizontalAlignment="Right">
+
+                <Button Style="{StaticResource ButtonStyle}"
+                        Command="{Binding PreviewCommand}"
+                        ToolTip="Попередній перегляд">
+                    <StackPanel Orientation="Horizontal" Style="{StaticResource StackPanelStyle}">
+                        <icons:PackIconMaterial Kind="FileFind" Margin="5" VerticalAlignment="Center"/>
+                        <TextBlock Text="Попередній перегляд" Style="{StaticResource TextBlockStyle}" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Button>
-                <Button Grid.Column="2"
-                        Style="{StaticResource ButtonStyle}"
-                        VerticalAlignment="Top"
-                        Command="{Binding AddChapterCommand}">
-                    <StackPanel Style="{StaticResource StackPanelStyle}"
-                                Orientation="Horizontal">
-                        <icons:PackIconMaterial Kind="Plus" 
-                                                Margin="5"
-                                                VerticalAlignment="Center"
-                                                HorizontalAlignment="Center"/>
-                        <TextBlock Text="Add chapter"
-                                   Style="{StaticResource TextBlockStyle}"/>
+
+                <Button Style="{StaticResource ButtonStyle}"
+                        Command="{Binding PrintCommand}"
+                        ToolTip="Друк">
+                    <StackPanel Style="{StaticResource StackPanelStyle}" Orientation="Horizontal">
+                        <icons:PackIconMaterial Kind="Printer" Margin="5" VerticalAlignment="Center"/>
+                        <TextBlock Text="Друк" Style="{StaticResource TextBlockStyle}" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Button>
-                <Button Grid.Column="2"
-                        Style="{StaticResource ButtonStyle}"
-                        VerticalAlignment="Top"
-                        Command="{Binding AddTextPageCommand}">
-                    <StackPanel Style="{StaticResource StackPanelStyle}"
-                                Orientation="Horizontal">
-                        <icons:PackIconMaterial Kind="Plus" 
-                                                Margin="5"
-                                                VerticalAlignment="Center"
-                                                HorizontalAlignment="Center"/>
-                        <TextBlock Text="Add text page"
-                                   Style="{StaticResource TextBlockStyle}"/>
+
+                <Button Style="{StaticResource ButtonStyle}"
+                        Command="{Binding CreatePdfCommand}"
+                        ToolTip="Створити PDF">
+                    <StackPanel Style="{StaticResource StackPanelStyle}" Orientation="Horizontal">
+                        <icons:PackIconMaterial Kind="File" Margin="5" VerticalAlignment="Center"/>
+                        <TextBlock Text="Створити PDF" Style="{StaticResource TextBlockStyle}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Style="{StaticResource ButtonStyle}"
+                        Command="{Binding SaveCommand}"
+                        ToolTip="Зберегти">
+                    <StackPanel Style="{StaticResource StackPanelStyle}" Orientation="Horizontal">
+                        <icons:PackIconMaterial Kind="ContentSave" Margin="5" VerticalAlignment="Center"/>
+                        <TextBlock Text="Зберегти" Style="{StaticResource TextBlockStyle}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Style="{StaticResource ButtonStyle}"
+                        Command="{Binding CancelCommand}"
+                        ToolTip="Скасувати">
+                    <StackPanel Style="{StaticResource StackPanelStyle}" Orientation="Horizontal">
+                        <icons:PackIconMaterial Kind="Cancel" Margin="5" VerticalAlignment="Center"/>
+                        <TextBlock Text="Скасувати" Style="{StaticResource TextBlockStyle}" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Button>
             </StackPanel>
+        </Grid>
+
+        <!-- Main content -->
+        <Grid Grid.Row="1" Margin="24,0,24,24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="450"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left panel - Settings -->
+            <Border Grid.Column="0" 
+                    Background="#F8F9FA" 
+                    BorderBrush="#DEE2E6" 
+                    BorderThickness="1" 
+                    CornerRadius="8"
+                    Margin="0,0,12,0">
+                <ScrollViewer Margin="16">
+                    <StackPanel Style="{StaticResource StackPanelStyle}">
+
+                        <!-- Book Name -->
+                        <TextBlock Text="Назва книги" Style="{StaticResource TextBlockStyle}" FontWeight="Bold"/>
+                        <TextBox Style="{StaticResource TextBoxStyle}" 
+                                 Text="{Binding CookbookName}" 
+                                 Margin="0,0,0,16"/>
+
+                        <!-- Cover and Recipe Page Preview -->
+                        <Grid Margin="0,0,0,16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Style="{StaticResource StackPanelStyle}" Margin="0,0,8,0">
+                                <TextBlock Style="{StaticResource TextBlockStyle}" Text="Обкладинка" FontWeight="Bold"/>
+                                <Button Style="{StaticResource ButtonStyle}"
+                                        Padding="0"
+                                        Command="{Binding ChangeCoverPageLayoutCommand}">
+                                    <Border Background="#4A90E2" Height="120" Width="90" CornerRadius="4">
+                                        <StackPanel Style="{StaticResource StackPanelStyle}">
+                                            <TextBlock Text="Заголовок" Foreground="White" FontSize="10" 
+                                                      Style="{StaticResource TextBlockStyle}" Margin="0,8,0,0"/>
+                                            <TextBlock Text="Підзаголовок" Foreground="White" FontSize="8" 
+                                                      Style="{StaticResource TextBlockStyle}"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Button>
+                                <Button Style="{StaticResource ButtonStyle}" Content="Змінити макет" 
+                                        Command="{Binding ChangeCoverPageLayoutCommand}" FontSize="10"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Style="{StaticResource StackPanelStyle}" Margin="8,0,0,0">
+                                <TextBlock Style="{StaticResource TextBlockStyle}" Text="Сторінка рецепту" FontWeight="Bold"/>
+                                <Button Style="{StaticResource ButtonStyle}"
+                                        Padding="0"
+                                        Command="{Binding ChangeRecipePageLayoutCommand}">
+                                    <Border Background="#F39C12" Height="120" Width="90" CornerRadius="4">
+                                        <StackPanel Style="{StaticResource StackPanelStyle}">
+                                            <Ellipse Fill="White" Width="16" Height="16" Margin="2"/>
+                                            <TextBlock Text="Рецепт" Style="{StaticResource TextBlockStyle}"
+                                                      Foreground="White" FontSize="8"/>
+                                            <TextBlock Style="{StaticResource TextBlockStyle}"
+                                                       Text="Інгредієнти" Foreground="White" FontSize="6"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Button>
+                                <Button Style="{StaticResource ButtonStyle}" Content="Змінити макет" 
+                                        Command="{Binding ChangeRecipePageLayoutCommand}" FontSize="10"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Settings -->
+                        <TextBlock Style="{StaticResource TextBlockStyle}" Text="Зміст" FontWeight="Bold"/>
+                        <ComboBox Style="{StaticResource ComboBoxStyle}"
+                                  ItemsSource="{Binding Source={x:Type enums:ContentsTable}, Converter={StaticResource ContentsTableToItemsSourceConverter}}"
+                                  SelectedItem="{Binding SelectedTableContent}"
+                                  Margin="0,0,0,12"/>
+
+                        <TextBlock Style="{StaticResource TextBlockStyle}" Text="Нумерація сторінок" FontWeight="Bold"/>
+                        <ComboBox Style="{StaticResource ComboBoxStyle}"
+                                  ItemsSource="{Binding Source={x:Type enums:PageNumbers}, Converter={StaticResource PageNumbersToItemsSourceConverter}}"
+                                  SelectedItem="{Binding SelectedPageNumber}"
+                                  Margin="0,0,0,12"/>
+
+                        <TextBlock Text="Розмір сторінки" Style="{StaticResource TextBlockStyle}" FontWeight="Bold"/>
+                        <ComboBox Style="{StaticResource ComboBoxStyle}"
+                                  ItemsSource="{Binding PageSizes}"
+                                  SelectedItem="{Binding SelectedPageSize}"
+                                  Margin="0,0,0,12"/>
+
+                        <TextBlock Text="Орієнтація сторінки" Style="{StaticResource TextBlockStyle}" FontWeight="Bold"/>
+                        <ComboBox Style="{StaticResource ComboBoxStyle}"
+                                  ItemsSource="{Binding Source={x:Type enums:PageOrientation}, Converter={StaticResource PageOrientationToItemsSourceConverter}}"
+                                  SelectedItem="{Binding SelectedPageOrientation}"
+                                  Margin="0,0,0,12"/>
+
+                        <TextBlock Text="Поля сторінки" Style="{StaticResource TextBlockStyle}" FontWeight="Bold"/>
+                        <ComboBox Style="{StaticResource ComboBoxStyle}"
+                                  ItemsSource="{Binding Source={x:Type enums:PageMargins}, Converter={StaticResource PageMarginsToItemsSourceConverter}}"
+                                  SelectedItem="{Binding SelectedPageMargins}"
+                                  Margin="0,0,0,16"/>
+
+                        <!-- Additional Settings -->
+                        <TextBlock Text="Додаткові налаштування" Style="{StaticResource TextBlockStyle}" FontWeight="Bold"/>
+
+                        <CheckBox Content="Включити титульну сторінку" 
+                                  IsChecked="{Binding IncludeTitlePage}"
+                                  Margin="0,8,0,8"/>
+
+                        <CheckBox Content="Включити зміст" 
+                                  IsChecked="{Binding IncludeTableOfContents}"
+                                  Margin="0,0,0,8"/>
+
+                        <CheckBox Content="Включити сторінку для нотаток" 
+                                  IsChecked="{Binding IncludeNotesPage}"
+                                  Margin="0,0,0,16"/>
+
+                        <!-- Color Scheme -->
+                        <TextBlock Text="Колірна схема" Style="{StaticResource TextBlockStyle}" FontWeight="Bold"/>
+                        <ComboBox Style="{StaticResource ComboBoxStyle}"
+                                  ItemsSource="{Binding ColorSchemes}"
+                                  SelectedItem="{Binding SelectedColorScheme}"
+                                  Margin="0,0,0,16"/>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Right panel - Recipe selection -->
+            <Border Grid.Column="1" 
+                    Background="#FFFFFF" 
+                    BorderBrush="#DEE2E6" 
+                    BorderThickness="1" 
+                    CornerRadius="8"
+                    Margin="12,0,0,0">
+                <Grid Margin="16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Search and filter -->
+                    <Grid Grid.Row="0" Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBox Grid.Column="0" 
+                                 Style="{StaticResource TextBoxStyle}"
+                                 Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                                 controls:TextBoxHelper.Watermark="Пошук рецептів..."
+                                 Margin="0,0,12,0"/>
+
+                        <ComboBox Grid.Column="1"
+                                  Style="{StaticResource ComboBoxStyle}"
+                                  ItemsSource="{Binding Categories}"
+                                  SelectedItem="{Binding SelectedCategory}"
+                                  MinWidth="150"/>
+                    </Grid>
+
+                    <!-- Selection info -->
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,16">
+                        <TextBlock Text="Обрано рецептів: " Style="{StaticResource TextBlockStyle}"/>
+                        <TextBlock Text="{Binding SelectedRecipesCount}" Style="{StaticResource TextBlockStyle}" FontWeight="Bold"/>
+                        <TextBlock Text=" з " Style="{StaticResource TextBlockStyle}" Margin="4,0"/>
+                        <TextBlock Text="{Binding TotalRecipesCount}" Style="{StaticResource TextBlockStyle}" FontWeight="Bold"/>
+
+                        <Button Style="{StaticResource ButtonStyle}" 
+                                Content="Обрати всі" 
+                                Command="{Binding SelectAllCommand}"
+                                Margin="20,0,8,0"
+                                FontSize="12"/>
+
+                        <Button Style="{StaticResource ButtonStyle}" 
+                                Content="Скасувати вибір" 
+                                Command="{Binding DeselectAllCommand}"
+                                FontSize="12"/>
+                    </StackPanel>
+
+                    <!-- Recipe list -->
+                    <DataGrid Grid.Row="2"
+                              ItemsSource="{Binding FilteredRecipes}"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              CanUserResizeRows="False"
+                              GridLinesVisibility="Horizontal"
+                              HeadersVisibility="Column"
+                              SelectionMode="Extended">
+
+                        <DataGrid.Columns>
+                            <DataGridCheckBoxColumn Header="Обрати" 
+                                                   Binding="{Binding IsSelected}"
+                                                   Width="60"/>
+
+                            <DataGridTextColumn Header="Назва рецепту" 
+                                               Binding="{Binding Name}"
+                                               Width="*"
+                                               IsReadOnly="True"/>
+
+                            <DataGridTextColumn Header="Категорія" 
+                                               Binding="{Binding Category}"
+                                               Width="150"
+                                               IsReadOnly="True"/>
+
+                            <DataGridTextColumn Header="Час приготування" 
+                                               Binding="{Binding CookingTime}"
+                                               Width="120"
+                                               IsReadOnly="True"/>
+
+                            <DataGridTextColumn Header="Складність" 
+                                               Binding="{Binding Difficulty}"
+                                               Width="100"
+                                               IsReadOnly="True"/>
+                        </DataGrid.Columns>
+
+                        <DataGrid.RowStyle>
+                            <Style TargetType="DataGridRow">
+                                <Setter Property="Cursor" Value="Hand"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#F8F9FA"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.RowStyle>
+                    </DataGrid>
+                </Grid>
+            </Border>
         </Grid>
     </Grid>
 </controls:MetroWindow>

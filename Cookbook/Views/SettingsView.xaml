@@ -70,26 +70,5 @@
                            Text="{translations:Txt lblSave}"/>
             </StackPanel>
         </Button>
-
-        <!--<Button Grid.Column="2"
-                Margin="{StaticResource Margin}"
-                Width="50"
-                Height="30"
-                Command="{Binding ChangeThemeToLightCommand}"
-                VerticalAlignment="Top"
-                controls:VisibilityHelper.IsVisible="{Binding Path=IsDarkTheme}">
-            <icons:Modern Kind="WeatherSun"/>
-        </Button>
-        
-        <Button Grid.Column="2" 
-                Margin="{StaticResource Margin}"
-                Width="50"
-                Height="30"
-                Command="{Binding ChangeThemeToDarkCommand}" 
-                VerticalAlignment="Top"
-                controls:VisibilityHelper.IsCollapsed="{Binding Path=IsDarkTheme}">
-            <icons:Modern Kind="Moon"/>
-        </Button>-->
-
     </Grid>
 </UserControl>
