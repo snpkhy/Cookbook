@@ -7,6 +7,7 @@ using Microsoft.Win32;
 using System.IO;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using Cookbook.Dao;
 
 namespace Cookbook.ViewModels;
 
@@ -15,6 +16,8 @@ public class AccountViewModel : BindableBase
 	private readonly IDialogService _dialogService;
 	private readonly IUserService _userService;
 	private readonly IDialogCoordinator _dialogCoordinator;
+	private readonly IUserDao _userDao;
+
 	private User _currentUser;
 	private string _originalImagePath;
 
@@ -81,11 +84,18 @@ public class AccountViewModel : BindableBase
 		set => SetProperty(ref _bio, value);
 	}
 
-	public AccountViewModel(IDialogService dialogService, IUserService userService, IDialogCoordinator dialogCoordinator)
+	public AccountViewModel(IDialogService dialogService, IUserService userService, IDialogCoordinator dialogCoordinator, IUserDao userDao)
 	{
 		_dialogService = dialogService;
 		_userService = userService;
 		_dialogCoordinator = dialogCoordinator;
+		_userDao = userDao;
+
+		var currentUserId = _userDao.GetCurrentUserId();
+		if (currentUserId != Guid.Empty) _currentUser = _userService.GetUserByIdAsync(currentUserId).Result!;
+	    
+		if (_currentUser != null) LoadUser(_currentUser);
+
 		DeleteAccountCommand = new DelegateCommand(DeleteAccount, CanDeleteAccount);
 		LogOutCommand = new DelegateCommand(LogOut);
 		ChangeAccountCommand = new DelegateCommand(ChangeAccount);

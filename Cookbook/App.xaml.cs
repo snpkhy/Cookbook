@@ -26,6 +26,7 @@ public partial class App
 
 	protected override void RegisterTypes(IContainerRegistry containerRegistry)
 	{
+		containerRegistry.RegisterSingleton<IUserDao, UserDao>();
 		containerRegistry.RegisterSingleton<IPdfService, PdfService>();
 		containerRegistry.RegisterSingleton<INavigationService, NavigationService>();
 		containerRegistry.RegisterSingleton<IRecipeService, RecipeService>();
@@ -44,6 +45,6 @@ public partial class App
 		containerRegistry.RegisterDialog<NewCookbookView, NewCookbookViewModel>();
 		containerRegistry.RegisterDialog<RegistrationView, RegistrationViewModel>();
 		containerRegistry.RegisterDialog<ChangeAccountsView, ChangeAccountsViewModel>();
-
+		containerRegistry.RegisterDialog<RecipeView>();
 	}
 }

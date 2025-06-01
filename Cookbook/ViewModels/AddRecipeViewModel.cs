@@ -1,9 +1,13 @@
-﻿using Cookbook.Models;
+﻿using System.Collections.ObjectModel;
+using Cookbook.Models;
 using Cookbook.Models.Enums;
 using Cookbook.Services;
 using System.Globalization;
+using System.IO;
 using System.Text.RegularExpressions;
+using Cookbook.Dao;
 using Cookbook.EventAggregator;
+using Microsoft.Win32;
 
 namespace Cookbook.ViewModels;
 
@@ -12,6 +16,10 @@ public class AddRecipeViewModel : BindableBase
 	private readonly IEventAggregator _eventAggregator;
 	private readonly IRecipeService _recipeService;
 	private readonly INavigationService _navigationService;
+	private readonly IUserDao _userDao;
+	private readonly IUserService _userService;
+
+	private User _currentUser;
 
 	private string? _saturatedFat;
 	public string? SaturatedFat
@@ -147,18 +155,112 @@ public class AddRecipeViewModel : BindableBase
 		set => SetProperty(ref _protein, value);
 	}
 
-	public AddRecipeViewModel(IEventAggregator eventAggregator, IRecipeService recipeService, INavigationService navigationService)
+	private ObservableCollection<RecipePhotoViewModel> _photos = new();
+	public ObservableCollection<RecipePhotoViewModel> Photos
 	{
+		get => _photos;
+		set => SetProperty(ref _photos, value);
+	}
+
+	private RecipePhotoViewModel _selectedPhoto;
+	public RecipePhotoViewModel SelectedPhoto
+	{
+		get => _selectedPhoto;
+		set => SetProperty(ref _selectedPhoto, value);
+	}
+
+	public AddRecipeViewModel(IEventAggregator eventAggregator, IRecipeService recipeService, INavigationService navigationService, IUserDao userDao)
+	{
+		_userDao = userDao;
 		_eventAggregator = eventAggregator;
 		_recipeService = recipeService;
 		_navigationService = navigationService;
 
-		InitializeDefaults();
-
 		CancelCommand = new DelegateCommand(Cancel);
 		SaveCommand   = new DelegateCommand(Save);
+		AddPhotoCommand = new DelegateCommand(AddPhoto);
+		RemovePhotoCommand = new DelegateCommand<RecipePhotoViewModel>(RemovePhoto);
+		MovePhotoUpCommand = new DelegateCommand<RecipePhotoViewModel>(MovePhotoUp);
+		MovePhotoDownCommand = new DelegateCommand<RecipePhotoViewModel>(MovePhotoDown);
 	}
 
+	public DelegateCommand<RecipePhotoViewModel> MovePhotoDownCommand { get; }
+	private void MovePhotoDown(RecipePhotoViewModel photo)
+	{
+		if (photo != null)
+		{
+			var index = Photos.IndexOf(photo);
+			if (index < Photos.Count - 1)
+			{
+				Photos.Move(index, index + 1);
+				ReorderPhotos();
+			}
+		}
+	}
+
+	public DelegateCommand<RecipePhotoViewModel> MovePhotoUpCommand { get; }
+	private void MovePhotoUp(RecipePhotoViewModel photo)
+	{
+		if (photo != null)
+		{
+			var index = Photos.IndexOf(photo);
+			if (index > 0)
+			{
+				Photos.Move(index, index - 1);
+				ReorderPhotos();
+			}
+		}
+	}
+
+	public DelegateCommand<RecipePhotoViewModel> RemovePhotoCommand { get; }
+	private void RemovePhoto(RecipePhotoViewModel photo)
+	{
+		if (photo != null && Photos.Contains(photo))
+		{
+			Photos.Remove(photo);
+			ReorderPhotos();
+		}
+	}
+	private void ReorderPhotos()
+	{
+		for (int i = 0; i < Photos.Count; i++)
+		{
+			Photos[i].Order = i + 1;
+		}
+	}
+
+	public DelegateCommand AddPhotoCommand { get; }
+	private void AddPhoto()
+	{
+		var openFileDialog = new OpenFileDialog
+		{
+			Title = "Select Recipe Photo",
+			Filter = "Image files (*.jpg;*.jpeg;*.png;*.bmp;*.gif)|*.jpg;*.jpeg;*.png;*.bmp;*.gif|All files (*.*)|*.*",
+			Multiselect = true
+		};
+
+		if (openFileDialog.ShowDialog() == true)
+		{
+			foreach (var fileName in openFileDialog.FileNames)
+			{
+				try
+				{
+					var photoViewModel = new RecipePhotoViewModel
+					{
+						FilePath = fileName,
+						Caption = Path.GetFileNameWithoutExtension(fileName),
+						Order = Photos.Count + 1
+					};
+
+					Photos.Add(photoViewModel);
+				}
+				catch (Exception ex)
+				{
+					System.Diagnostics.Debug.WriteLine($"Error adding photo {fileName}: {ex.Message}");
+				}
+			}
+		}
+	}
 
 	public DelegateCommand CancelCommand { get; }
 	private void Cancel()
@@ -197,7 +299,7 @@ public class AddRecipeViewModel : BindableBase
 			Description = Directions?.Trim(),
 			PrepTime = FormatTime(PreparationTime),
 			CookTime = FormatTime(CookingTime),
-			CreatedByUserId = GetCurrentUserId() //todo: Потрібно реалізувати отримання ID поточного користувача
+			CreatedByUserId = GetCurrentUserId()
 		};
 
 		recipe.TotalTime = CalculateTotalTime(PreparationTime, CookingTime);
@@ -218,6 +320,16 @@ public class AddRecipeViewModel : BindableBase
 		}
 
 		recipe.NutritionInfo = CreateNutritionInfo(recipe.Id);
+
+		if (Photos.Any())
+		{
+			recipe.Photos = await CreateRecipePhotosAsync(recipe.Id);
+
+			if (recipe.Photos.Any())
+			{
+				recipe.Photo = recipe.Photos.First();
+			}
+		}
 
 		return recipe;
 	}
@@ -254,7 +366,7 @@ public class AddRecipeViewModel : BindableBase
 				continue;
 
 			var ingredient = await ParseIngredientLineAsync(line);
-			if (ingredient != null)
+			if (ingredient != null!)
 			{
 				var recipeIngredient = new RecipeIngredient
 				{
@@ -275,12 +387,7 @@ public class AddRecipeViewModel : BindableBase
 
 	private async Task<Ingredient> ParseIngredientLineAsync(string line)
 	{
-		var ingredientName = Regex.Replace(line, @"^\d+[\.\d]*\s*\w*\s*", "").Trim();
-
-		if (string.IsNullOrWhiteSpace(ingredientName))
-			ingredientName = line.Trim();
-
-		return await _recipeService.GetOrCreateIngredientAsync(ingredientName);
+		return await _recipeService.GetOrCreateIngredientAsync(line);
 	}
 
 	private List<InstructionStep> ParseInstructions(Guid recipeId, string instructionsText)
@@ -345,13 +452,6 @@ public class AddRecipeViewModel : BindableBase
 		return nutritionInfo;
 	}
 
-	private void InitializeDefaults()
-	{
-		PreparationTime = DateTime.Today.AddHours(0);
-		CookingTime = DateTime.Today.AddHours(0);
-		SelectedCourse = Courses.MainDish;
-	}
-
 	private void ClearAllFields()
 	{
 		Title = string.Empty;
@@ -374,9 +474,55 @@ public class AddRecipeViewModel : BindableBase
 		CookingTime = DateTime.Today.AddHours(0);
 		SelectedCourse = Courses.MainDish;
 	}
-	private Guid? GetCurrentUserId()
+	private Guid GetCurrentUserId()
 	{
-		//todo: Реалізувати отримання ID поточного користувача
-		return null;
+		var currentUserId = _userDao.GetCurrentUserId();
+		if (currentUserId == Guid.Empty)
+		{
+			return Guid.Empty;
+		}
+		return currentUserId;
+	}
+
+	private async Task<List<RecipePhoto>> CreateRecipePhotosAsync(Guid recipeId)
+	{
+		var recipePhotos = new List<RecipePhoto>();
+		var photosDirectory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Cookbook", "Photos");
+
+		// Створюємо папку, якщо її немає
+		if (!Directory.Exists(photosDirectory))
+		{
+			Directory.CreateDirectory(photosDirectory);
+		}
+
+		foreach (var photoViewModel in Photos)
+		{
+			try
+			{
+				// Генеруємо унікальне ім'я файлу
+				var fileExtension = Path.GetExtension(photoViewModel.FilePath);
+				var newFileName = $"{recipeId}_{Guid.NewGuid()}{fileExtension}";
+				var destinationPath = Path.Combine(photosDirectory, newFileName);
+
+				// Копіюємо файл
+				File.Copy(photoViewModel.FilePath, destinationPath, true);
+
+				var recipePhoto = new RecipePhoto
+				{
+					RecipeId = recipeId,
+					FilePath = destinationPath,
+					Caption = photoViewModel.Caption,
+					Order = photoViewModel.Order
+				};
+
+				recipePhotos.Add(recipePhoto);
+			}
+			catch (Exception ex)
+			{
+				System.Diagnostics.Debug.WriteLine($"Error copying photo {photoViewModel.FilePath}: {ex.Message}");
+			}
+		}
+
+		return recipePhotos;
 	}
 }

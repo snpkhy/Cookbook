@@ -6,6 +6,7 @@ using Prism.Mvvm;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
+using Cookbook.Dao;
 
 namespace Cookbook.ViewModels
 {
@@ -14,8 +15,10 @@ namespace Cookbook.ViewModels
 		private readonly IDialogService _dialogService;
 		private readonly IUserService _userService;
 		private readonly IPdfService _pdfService;
-		private User _currentUser;
 		private readonly IRecipeService _recipeService;
+		private readonly IUserDao _userDao;
+
+		private User _currentUser;
 
 		private string? _cookbookName;
 		public string? CookbookName
@@ -78,7 +81,6 @@ namespace Cookbook.ViewModels
 			set => SetProperty(ref _selectedPageMargins, value);
 		}
 
-		// Додаткові налаштування
 		private bool _includeTitlePage = true;
 		public bool IncludeTitlePage
 		{
@@ -100,7 +102,6 @@ namespace Cookbook.ViewModels
 			set => SetProperty(ref _includeNotesPage, value);
 		}
 
-		// Колірні схеми
 		private List<ColorScheme> _colorSchemes = new List<ColorScheme>
 		{
 			new ColorScheme { Name = "Класична", Primary = "#4A90E2", Secondary = "#F39C12" },
@@ -122,7 +123,6 @@ namespace Cookbook.ViewModels
 			set => SetProperty(ref _selectedColorScheme, value);
 		}
 
-		// Пошук та фільтрація рецептів
 		private string _searchText = string.Empty;
 		public string SearchText
 		{
@@ -152,7 +152,6 @@ namespace Cookbook.ViewModels
 			}
 		}
 
-		// Рецепти для відображення
 		private ObservableCollection<SelectableRecipe> _filteredRecipes = new();
 		public ObservableCollection<SelectableRecipe> FilteredRecipes
 		{
@@ -171,11 +170,9 @@ namespace Cookbook.ViewModels
 			}
 		}
 
-		// Статистика вибору
 		public int SelectedRecipesCount => FilteredRecipes?.Count(r => r.IsSelected) ?? 0;
 		public int TotalRecipesCount => FilteredRecipes?.Count ?? 0;
 
-		// Колекція для відображення елементів книги
 		private ObservableCollection<CookbookItemViewModel> _cookbookItems = new();
 		public ObservableCollection<CookbookItemViewModel> CookbookItems
 		{
@@ -183,7 +180,6 @@ namespace Cookbook.ViewModels
 			set => SetProperty(ref _cookbookItems, value);
 		}
 
-		// Колекція рецептів користувача для вибору
 		private ObservableCollection<Recipe> _userRecipes = new();
 		public ObservableCollection<Recipe> UserRecipes
 		{
@@ -191,7 +187,6 @@ namespace Cookbook.ViewModels
 			set => SetProperty(ref _userRecipes, value);
 		}
 
-		// Вибраний елемент для редагування/видалення
 		private CookbookItemViewModel? _selectedCookbookItem;
 		private DialogCloseListener _requestClose;
 
@@ -201,10 +196,14 @@ namespace Cookbook.ViewModels
 			set => SetProperty(ref _selectedCookbookItem, value);
 		}
 
-		public NewCookbookViewModel(IUserService userService, IPdfService pdfService, IRecipeService recipeService)
+		public NewCookbookViewModel(IUserService userService, IPdfService pdfService, IRecipeService recipeService, IUserDao userDao)
 		{
 			_userService = userService;
 			_pdfService = pdfService;
+			_userDao = userDao;
+
+			var currentUserId = _userDao.GetCurrentUserId();
+			if (currentUserId != Guid.Empty) _currentUser = _userService.GetUserByIdAsync(currentUserId).Result!;
 
 			SelectedPageSize = PageSizes[1];
 			SelectedColorScheme = ColorSchemes[0];
@@ -236,11 +235,9 @@ namespace Cookbook.ViewModels
 			MoveItemUpCommand = new DelegateCommand(MoveItemUp, CanMoveItemUp);
 			MoveItemDownCommand = new DelegateCommand(MoveItemDown, CanMoveItemDown);
 
-			// Нові команди для роботи з рецептами
 			SelectAllCommand = new DelegateCommand(SelectAll);
 			DeselectAllCommand = new DelegateCommand(DeselectAll);
 
-			// Підписка на зміни для оновлення команд
 			PropertyChanged += (s, e) =>
 			{
 				if (e.PropertyName == nameof(CookbookName) || e.PropertyName == nameof(CookbookItems))
@@ -265,13 +262,13 @@ namespace Cookbook.ViewModels
 		public DelegateCommand ChangeCoverPageLayoutCommand { get; private set; }
 		private void ChangeCoverPageLayout()
 		{
-			// TODO: Відкрити діалог вибору макету обкладинки
+			//todo: Відкрити діалог вибору макету обкладинки
 		}
 
 		public DelegateCommand ChangeRecipePageLayoutCommand { get; private set; }
 		private void ChangeRecipePageLayout()
 		{
-			// TODO: Відкрити діалог вибору макету сторінки рецепту
+			//todo: Відкрити діалог вибору макету сторінки рецепту
 		}
 
 		public DelegateCommand AddRecipesCommand { get; private set; }
@@ -279,14 +276,12 @@ namespace Cookbook.ViewModels
 		{
 			try
 			{
-				// Додаємо обрані рецепти до книги
 				var selectedRecipes = FilteredRecipes.Where(r => r.IsSelected).Select(r => r.Recipe).ToList();
 				foreach (var recipe in selectedRecipes)
 				{
 					AddRecipeToBook(recipe);
 				}
 
-				// Скидаємо вибір
 				foreach (var recipe in FilteredRecipes)
 				{
 					recipe.IsSelected = false;
@@ -306,7 +301,9 @@ namespace Cookbook.ViewModels
 			foreach (var recipe in FilteredRecipes)
 			{
 				recipe.IsSelected = true;
+				AddRecipeToBook(recipe.Recipe);
 			}
+
 			RefreshRecipeCounters();
 		}
 
@@ -356,7 +353,6 @@ namespace Cookbook.ViewModels
 				var cookbook = CreateCookbookModel();
 				var pdfPath = await _pdfService.GenerateCookbookPdfAsync(cookbook);
 
-				// Відкрити PDF для попереднього перегляду
 				System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
 				{
 					FileName = pdfPath,
@@ -391,7 +387,6 @@ namespace Cookbook.ViewModels
 				var cookbook = CreateCookbookModel();
 				var pdfPath = await _pdfService.GenerateCookbookPdfAsync(cookbook);
 
-				// Показати повідомлення про успішне створення
 				System.Windows.MessageBox.Show($"PDF створено: {pdfPath}", "Успішно",
 					System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
 			}
@@ -495,10 +490,9 @@ namespace Cookbook.ViewModels
 
 		private void AddRecipeToBook(Recipe recipe)
 		{
-			// Перевіряємо, чи рецепт вже не додано
 			if (CookbookItems.Any(item => item.Item is RecipeCookbookItem recipeItem && recipeItem.Recipe?.Id == recipe.Id))
 			{
-				return; // Рецепт вже в книзі
+				return;
 			}
 
 			var recipeItem = new RecipeCookbookItem
@@ -527,7 +521,6 @@ namespace Cookbook.ViewModels
 
 			var query = AllRecipes.AsEnumerable();
 
-			// Фільтрація за текстом пошуку
 			if (!string.IsNullOrWhiteSpace(SearchText))
 			{
 				query = query.Where(r => r.Name?.Contains(SearchText, StringComparison.OrdinalIgnoreCase) == true ||
@@ -535,14 +528,12 @@ namespace Cookbook.ViewModels
 										 r.Summary?.Contains(SearchText, StringComparison.OrdinalIgnoreCase) == true);
 			}
 
-			// Фільтрація за категорією
 			if (!string.IsNullOrWhiteSpace(SelectedCategory) && SelectedCategory != "Всі категорії")
 			{
 				query = query.Where(r => r.RecipeCategories != null &&
 					r.RecipeCategories.Any(rc => rc.Category?.Name?.Equals(SelectedCategory, StringComparison.OrdinalIgnoreCase) == true));
 			}
 
-			// Створюємо нову колекцію SelectableRecipe
 			var filteredList = query.Select(recipe => new SelectableRecipe(recipe)).ToList();
 
 			FilteredRecipes.Clear();
@@ -573,7 +564,6 @@ namespace Cookbook.ViewModels
 				}
 			}
 
-			// Завантажуємо категорії
 			LoadCategories();
 			RefreshRecipeCounters();
 		}
@@ -618,10 +608,10 @@ namespace Cookbook.ViewModels
 				PageOrientation = SelectedPageOrientation,
 				PageMargin = SelectedPageMargins,
 				Items = CookbookItems.Select(vm => vm.Item).ToList(),
-				//IncludeTitlePage = IncludeTitlePage,
-				//IncludeTableOfContents = IncludeTableOfContents,
-				//IncludeNotesPage = IncludeNotesPage,
-				//ColorScheme = SelectedColorScheme
+				IncludeTitlePage = IncludeTitlePage,
+				IncludeTableOfContents = IncludeTableOfContents,
+				IncludeNotesPage = IncludeNotesPage,
+				ColorScheme = SelectedColorScheme
 			};
 		}
 
@@ -629,10 +619,12 @@ namespace Cookbook.ViewModels
 		{
 			try
 			{
-				// Якщо користувач має рецепти, завантажуємо їх
-				//var userRecipes = await _userService.GetUserRecipesAsync(_currentUser.Id);
+				var userRecipes = await _userService.GetUserRecipesAsync(_currentUser.Id);
 
-				var userRecipes = await _recipeService.GetAllRecipesAsync();
+				if (!userRecipes.Any())
+				{
+					//todo
+				}
 
 				UserRecipes.Clear();
 				AllRecipes.Clear();
@@ -675,134 +667,5 @@ namespace Cookbook.ViewModels
 		public string Title => "Створення нової книги рецептів";
 
 		#endregion
-	}
-
-	// Допоміжні класи
-	public class SelectableRecipe : BindableBase
-	{
-		public Recipe Recipe { get; }
-
-		private bool _isSelected;
-		public bool IsSelected
-		{
-			get => _isSelected;
-			set => SetProperty(ref _isSelected, value);
-		}
-
-		public SelectableRecipe(Recipe recipe)
-		{
-			Recipe = recipe;
-		}
-
-		// Властивості для відображення в DataGrid
-		public string Name => Recipe?.Name ?? "Без назви";
-
-		public string Categories => Recipe?.RecipeCategories != null && Recipe.RecipeCategories.Any()
-			? string.Join(", ", Recipe.RecipeCategories.Where(rc => rc.Category != null).Select(rc => rc.Category!.Name))
-			: "Без категорії";
-
-		public string PrepTime => Recipe?.PrepTime ?? "Не вказано";
-		public string CookTime => Recipe?.CookTime ?? "Не вказано";
-		public string TotalTime => Recipe?.TotalTime ?? "Не вказано";
-		public string Difficulty => Recipe?.Difficulty?.ToString() ?? "Не вказано";
-		public string Course => Recipe?.Course.ToString() ?? "Не вказано";
-		public int? Servings => Recipe?.Servings;
-		public int? Rating => Recipe?.Rating;
-
-		// Додаткові властивості для відображення
-		public bool HasPhoto => Recipe?.Photo != null || (Recipe?.Photos != null && Recipe.Photos.Any());
-		public bool HasNutritionInfo => Recipe?.NutritionInfo != null;
-		public int IngredientsCount => Recipe?.RecipeIngredients?.Count ?? 0;
-		public int InstructionsCount => Recipe?.InstructionSteps?.Count ?? 0;
-	}
-
-	public class ColorScheme
-	{
-		public string Name { get; set; } = string.Empty;
-		public string Primary { get; set; } = string.Empty;
-		public string Secondary { get; set; } = string.Empty;
-
-		public override string ToString() => Name;
-	}
-
-	// Допоміжний клас для відображення елементів книги
-	public class CookbookItemViewModel : BindableBase
-	{
-		public CookbookItem Item { get; }
-
-		public CookbookItemViewModel(CookbookItem item)
-		{
-			Item = item;
-		}
-
-		public string Title
-		{
-			get => Item.Title;
-			set
-			{
-				Item.Title = value;
-				RaisePropertyChanged();
-			}
-		}
-
-		public string ItemTypeDisplay
-		{
-			get
-			{
-				return Item.ItemType switch
-				{
-					CookbookItemType.Recipe => "Рецепт",
-					CookbookItemType.Chapter => "Розділ",
-					CookbookItemType.TextPage => "Текстова сторінка",
-					_ => "Невідомо"
-				};
-			}
-		}
-
-		public string Description
-		{
-			get
-			{
-				return Item switch
-				{
-					RecipeCookbookItem recipe => GetRecipeDescription(recipe),
-					ChapterCookbookItem chapter => $"Розділ: {chapter.Description}",
-					TextPageCookbookItem textPage => GetTextPageDescription(textPage),
-					_ => "Елемент книги"
-				};
-			}
-		}
-
-		private string GetRecipeDescription(RecipeCookbookItem recipeItem)
-		{
-			if (recipeItem.Recipe == null)
-				return "Рецепт: Без назви";
-
-			var recipe = recipeItem.Recipe;
-			var parts = new List<string> { $"Рецепт: {recipe.Name}" };
-
-			if (recipe.Difficulty.HasValue)
-				parts.Add($"Складність: {recipe.Difficulty}");
-
-			if (recipe.Servings.HasValue)
-				parts.Add($"Порцій: {recipe.Servings}");
-
-			if (!string.IsNullOrEmpty(recipe.TotalTime))
-				parts.Add($"Час: {recipe.TotalTime}");
-
-			return string.Join(" | ", parts);
-		}
-
-		private string GetTextPageDescription(TextPageCookbookItem textPageItem)
-		{
-			if (string.IsNullOrEmpty(textPageItem.Content))
-				return "Текстова сторінка: Порожня";
-
-			var preview = textPageItem.Content.Length > 50
-				? textPageItem.Content.Substring(0, 50) + "..."
-				: textPageItem.Content;
-
-			return $"Текст: {preview}";
-		}
 	}
 }

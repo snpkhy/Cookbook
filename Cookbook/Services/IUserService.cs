@@ -18,5 +18,6 @@ namespace Cookbook.Services
 	    Task<bool> ValidateUserCredentialsAsync(string email, string password);
 	    Task<bool> IsEmailExistsAsync(string email);
 	    Task<User?> AuthenticateAsync(string email, string password);
-	}
+	    Task<IEnumerable<Recipe>> GetUserRecipesAsync(Guid userId);
+    }
 }

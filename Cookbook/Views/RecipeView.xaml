@@ -275,24 +275,24 @@
                                                     <!-- Режим перегляду -->
                                                     <StackPanel Orientation="Horizontal" 
                                                               Visibility="{Binding DataContext.IsEditMode, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
-                                                        <TextBlock Text="{Binding Quantity}" 
+                                                        <!--<TextBlock Text="{Binding Quantity}" 
                                                                  FontWeight="Bold" 
                                                                  FontSize="14" 
                                                                  Foreground="#FF6B6B" 
-                                                                 VerticalAlignment="Center"/>
-                                                        <TextBlock Text="{Binding Unit}" 
-                                                                 FontSize="14" 
+                                                                 VerticalAlignment="Center"/>-->
+                                                        <!--<TextBlock Text="{Binding Unit}" 
+                                                                 FontSize="14"
                                                                  Margin="3,0,0,0" 
-                                                                 VerticalAlignment="Center"/>
+                                                                 VerticalAlignment="Center"/>-->
                                                     </StackPanel>
 
                                                     <!-- Режим редагування -->
                                                     <StackPanel Orientation="Horizontal" 
                                                               Visibility="{Binding DataContext.IsEditMode, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                                        <controls:NumericUpDown Value="{Binding Quantity}" 
+                                                        <!--<controls:NumericUpDown Value="{Binding Quantity}" 
                                                                               Width="60" Height="25" 
                                                                               Minimum="0.1" Maximum="999"
-                                                                              Interval="0.1"/>
+                                                                              Interval="0.1"/>-->
                                                         <TextBlock Text="{Binding Unit}" 
                                                                  FontSize="14" 
                                                                  Margin="3,0,0,0" 

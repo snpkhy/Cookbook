@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Cookbook.Dao;
 using Cookbook.Helpers;
 using Cookbook.Models;
 using Cookbook.Services;
@@ -15,6 +16,7 @@ public class LoginViewModel : BindableBase, IDialogAware
 	private readonly IDialogService _dialogService;
 	private readonly IUserService _userService;
 	private readonly IDialogCoordinator _dialogCoordinator;
+	private readonly IUserDao _userDao;
 
 	private string _email;
 	public string Email
@@ -37,11 +39,12 @@ public class LoginViewModel : BindableBase, IDialogAware
 		set => SetProperty(ref _rememberMe, value);
 	}
 
-	public LoginViewModel(IDialogService dialogService, IUserService userService, IDialogCoordinator dialogCoordinator)
+	public LoginViewModel(IDialogService dialogService, IUserService userService, IDialogCoordinator dialogCoordinator, IUserDao userDao)
 	{
 		_dialogService = dialogService;
 		_userService = userService;
 		_dialogCoordinator = dialogCoordinator;
+		_userDao = userDao;
 
 		OpenSignUpDialogCommand = new DelegateCommand(OpenSignUpDialog);
 		LoginCommand = new DelegateCommand(async () => await LoginAsync(), CanLogin);
@@ -106,13 +109,18 @@ public class LoginViewModel : BindableBase, IDialogAware
 
 			await _dialogCoordinator.ShowMessageAsync(this, "Успіх", $"Ласкаво просимо, {GetDisplayName(user)}!");
 
-			var parameters = new DialogParameters
-			{
-				{ "LoggedInUser", user },
-				{ "RememberMe", RememberMe }
-			};
+			//var parameters = new DialogParameters
+			//{
+			//	{ "LoggedInUser", user },
+			//	{ "RememberMe", RememberMe }
+			//};
 
-			RequestClose.Invoke(parameters, ButtonResult.OK);
+			if (RememberMe)
+			{
+				_userDao.RememberUser(user.Id);
+			}
+
+			RequestClose.Invoke(ButtonResult.OK);
 		}
 		catch (Exception ex)
 		{

@@ -16,5 +16,9 @@ namespace Cookbook.Models
 		public PageOrientation PageOrientation { get; set; }
 		public PageMargins PageMargin { get; set; }
 		public List<CookbookItem> Items { get; set; } = new List<CookbookItem>();
+		public bool IncludeTitlePage { get; set; }
+		public bool IncludeTableOfContents { get; set; }
+		public bool IncludeNotesPage { get; set; }
+		public ColorScheme ColorScheme { get; set; }
 	}
 }

@@ -153,7 +153,7 @@
                         Content="Sign up"
                         Width="200"
                         Command="{Binding SignUpCommand}"/>
-                <StackPanel Grid.Row="6"
+                <!--<StackPanel Grid.Row="6"
                             Grid.Column="0"
                             Grid.ColumnSpan="2"
                             Orientation="Horizontal"
@@ -183,7 +183,7 @@
                                           MouseAction="LeftClick"/>
                         </TextBlock.InputBindings>
                     </TextBlock>
-                </StackPanel>
+                </StackPanel>-->
             </Grid>
         </Border>
     </Grid>

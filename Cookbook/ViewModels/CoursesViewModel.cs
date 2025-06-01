@@ -13,6 +13,7 @@ namespace Cookbook.ViewModels
 		private readonly IRecipeService _recipeService;
 		private readonly INavigationService _navigationService;
 		private readonly IDialogCoordinator _dialogCoordinator;
+		private readonly IDialogService _dialogService;
 
 		private List<Recipe> _recipes = new List<Recipe>();
 		public List<Recipe> Recipes
@@ -126,7 +127,7 @@ namespace Cookbook.ViewModels
 				{
 					DataContext = new RecipeViewModel(recipe, _dialogCoordinator, _recipeService)
 				};
-				recipeView.ShowDialog();
+				var result = recipeView.ShowDialog();
 				//_navigationService.NavigateToRecipeDetailView(recipe.Id);
 			}
 		}

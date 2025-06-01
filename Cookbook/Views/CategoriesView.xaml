@@ -290,8 +290,23 @@
             </ScrollViewer>
 
             <StackPanel HorizontalAlignment="Center" 
-                        VerticalAlignment="Center"
-                        Visibility="{Binding Recipes.Count, Converter={StaticResource ZeroToVisibilityConverter}}">
+                        VerticalAlignment="Center">
+                <StackPanel.Style>
+                    <Style TargetType="StackPanel">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding Recipes.Count}" Value="0"/>
+                                    <Condition Binding="{Binding IsLoading}" Value="False"/>
+                                    <Condition Binding="{Binding IsDeletingRecipe}" Value="False"/>
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </MultiDataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </StackPanel.Style>
+
                 <icons:PackIconMaterial Kind="ChefHat" 
                                         Width="64" 
                                         Height="64" 

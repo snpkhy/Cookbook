@@ -90,7 +90,7 @@
                         Content="Sign in"
                         Width="200"
                         Command="{Binding LoginCommand}"/>
-                <StackPanel Grid.Row="5"
+                <!--<StackPanel Grid.Row="5"
                             Grid.Column="0"
                             Orientation="Horizontal"
                             HorizontalAlignment="Center"
@@ -119,7 +119,7 @@
                                           MouseAction="LeftClick"/>
                         </TextBlock.InputBindings>
                     </TextBlock>
-                </StackPanel>
+                </StackPanel>-->
             </Grid>
         </Border>
     </Grid>

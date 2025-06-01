@@ -5,7 +5,7 @@ using MahApps.Metro.IconPacks;
 
 namespace Cookbook.ViewModels
 {
-	public class RecipeViewModel : BindableBase
+	public class RecipeViewModel : BindableBase, IDialogAware
 	{
 		private Recipe _recipe;
 		private Recipe _originalRecipe;
@@ -15,10 +15,9 @@ namespace Cookbook.ViewModels
 
 		public RecipeViewModel(Recipe recipe, IDialogCoordinator dialogCoordinator, IRecipeService recipeService)
 		{
-			_recipeService = recipeService;
-
-			_recipe = recipe ?? throw new ArgumentNullException(nameof(recipe));
-			_dialogCoordinator = dialogCoordinator ?? throw new ArgumentNullException(nameof(dialogCoordinator));
+			_recipeService     = recipeService;
+			_recipe            = recipe;
+			_dialogCoordinator = dialogCoordinator;
 
 			_originalRecipe = CreateRecipeCopy(recipe);
 
@@ -54,9 +53,9 @@ namespace Cookbook.ViewModels
 
 		#region Commands
 
-		public DelegateCommand ToggleEditModeCommand { get; private set; }
-		public DelegateCommand SaveRecipeCommand { get; private set; }
-		public DelegateCommand DeleteRecipeCommand { get; private set; }
+		public DelegateCommand? ToggleEditModeCommand { get; private set; }
+		public DelegateCommand? SaveRecipeCommand { get; private set; }
+		public DelegateCommand? DeleteRecipeCommand { get; private set; }
 
 		private void InitializeCommands()
 		{
@@ -144,6 +143,8 @@ namespace Cookbook.ViewModels
 					await _dialogCoordinator.ShowMessageAsync(this, "Успіх",
 						"Рецепт успішно видалено!");
 				}
+
+				//RequestClose.Invoke(); //todo: closing
 			}
 			catch (Exception ex)
 			{
@@ -212,14 +213,14 @@ namespace Cookbook.ViewModels
 					Quantity = ri.Quantity,
 					Unit = ri.Unit,
 					Ingredient = ri.Ingredient
-				}).ToList(),
+				}).ToList()!,
 				InstructionSteps = original.InstructionSteps?.Select(step => new InstructionStep
 				{
 					Id = step.Id,
 					RecipeId = step.RecipeId,
 					StepNumber = step.StepNumber,
 					Description = step.Description
-				}).ToList(),
+				}).ToList()!,
 				RecipeCategories = original.RecipeCategories,
 				Photos = original.Photos,
 				Photo = original.Photo,
@@ -228,5 +229,22 @@ namespace Cookbook.ViewModels
 		}
 
 		#endregion
+
+		public bool CanCloseDialog()
+		{
+			return true;
+		}
+
+		public void OnDialogClosed()
+		{
+
+		}
+
+		public void OnDialogOpened(IDialogParameters parameters)
+		{
+
+		}
+
+		public DialogCloseListener RequestClose { get; }
 	}
 }

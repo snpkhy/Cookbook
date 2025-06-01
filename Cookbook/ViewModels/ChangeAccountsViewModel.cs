@@ -43,14 +43,27 @@ namespace Cookbook.ViewModels
 		{
 			if (accountItem?.User != null)
 			{
-				SelectedAccount = accountItem;
-
-				var parameters = new DialogParameters
+				
+				_dialogService.ShowDialog("LoginView", result =>
 				{
-					{ "SelectedUser", accountItem.User }
-				};
+					if (result.Result == ButtonResult.OK)
+					{
+						SelectedAccount = accountItem;
 
-				RequestClose.Invoke(parameters, ButtonResult.OK);
+						var parameters = new DialogParameters
+						{
+							{ "SelectedUser", accountItem.User }
+						};
+
+						RequestClose.Invoke(parameters, ButtonResult.OK);
+
+						//todo
+					}
+					else
+					{
+						//todo: add dialogCoordinator
+					}
+				});
 			}
 		}
 

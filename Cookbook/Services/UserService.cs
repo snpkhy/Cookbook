@@ -1,24 +1,19 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Security.Cryptography;
-using System.Text;
-using System.Threading.Tasks;
-using Cookbook.DataBase;
+﻿using Cookbook.DataBase;
 using Cookbook.Helpers;
 using Cookbook.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace Cookbook.Services
 {
-    public class UserService : IUserService
+	public class UserService : IUserService
 	{
-        private readonly UserDataContext _context;
+		private readonly UserDataContext _context;
 
-        public UserService(UserDataContext context)
-        {
-            _context = context;
+		public UserService(UserDataContext context)
+		{
+			_context = context;
 		}
+
 		public async Task<IEnumerable<User>> GetAllUsersAsync()
 		{
 			try
@@ -192,7 +187,6 @@ namespace Cookbook.Services
 				}
 				catch
 				{
-					// Якщо не вдалося розшифрувати пароль
 					return false;
 				}
 			}
@@ -251,5 +245,27 @@ namespace Cookbook.Services
 			}
 		}
 
+		public async Task<IEnumerable<Recipe>> GetUserRecipesAsync(Guid userId)
+		{
+			try
+			{
+				return await _context.Recipes
+					.Include(r => r.RecipeIngredients)
+					.ThenInclude(ri => ri.Ingredient)
+					.Include(r => r.InstructionSteps)
+					.Include(r => r.RecipeCategories)
+					.ThenInclude(rc => rc.Category)
+					.Include(r => r.Photos)
+					.Include(r => r.NutritionInfo)
+					.Where(r => r.CreatedByUserId == userId)
+					.OrderByDescending(r => r.Id)
+					.ToListAsync();
+			}
+			catch (Exception ex)
+			{
+				System.Diagnostics.Debug.WriteLine($"Помилка отримання рецептів користувача: {ex.Message}");
+				throw;
+			}
+		}
 	}
 }

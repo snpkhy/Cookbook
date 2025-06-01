@@ -1,9 +1,8 @@
-﻿using QuestPDF.Fluent;
+﻿using Cookbook.Models;
+using Cookbook.Models.Enums;
+using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
-using Cookbook.Models;
-using Cookbook.Models.Enums;
-using System.Drawing;
 using System.IO;
 
 namespace Cookbook.Services
@@ -30,16 +29,13 @@ namespace Cookbook.Services
 			{
 				SetupDocument(container, cookbook);
 
-				// Створення обкладинки
 				CreateCoverPage(container, cookbook);
 
-				// Створення змісту (якщо потрібно)
 				if (cookbook.TableOfContent != ContentsTable.None)
 				{
 					CreateTableOfContents(container, cookbook);
 				}
 
-				// Додавання контенту
 				CreateContent(container, cookbook);
 
 			}).GeneratePdf(filePath);
@@ -63,19 +59,15 @@ namespace Cookbook.Services
 		{
 			container.Page(page =>
 			{
-				// Налаштування розміру сторінки
 				SetPageSize(page, cookbook.PageSize);
 
-				// Налаштування орієнтації
 				if (cookbook.PageOrientation == PageOrientation.Landscape)
 				{
-					// QuestPDF автоматично обробляє landscape, коли ширина > висоти
+
 				}
 
-				// Налаштування полів
 				SetPageMargins(page, cookbook.PageMargin);
 
-				// Налаштування нумерації сторінок
 				if (cookbook.PageNumber != PageNumbers.None)
 				{
 					SetupPageNumbers(page, cookbook.PageNumber);
@@ -109,19 +101,19 @@ namespace Cookbook.Services
 			switch (margins)
 			{
 				case PageMargins.Small:
-					marginValue = 0.5f * 72; // 0.5 дюйма в пунктах
+					marginValue = 0.5f * 72;
 					break;
 				case PageMargins.Medium:
-					marginValue = 0.75f * 72; // 0.75 дюйма
+					marginValue = 0.75f * 72;
 					break;
 				case PageMargins.Large:
-					marginValue = 1.0f * 72; // 1.0 дюйм
+					marginValue = 1.0f * 72;
 					break;
 				case PageMargins.ExtraLarge:
-					marginValue = 1.5f * 72; // 1.5 дюйма
+					marginValue = 1.5f * 72;
 					break;
 				default:
-					marginValue = 1.0f * 72; // За замовчуванням 1 дюйм
+					marginValue = 1.0f * 72;
 					break;
 			}
 
@@ -151,19 +143,15 @@ namespace Cookbook.Services
 
 				page.Content().PaddingTop(100).Column(column =>
 				{
-					// Заголовок
 					column.Item().AlignCenter().Text(cookbook.Name)
 						.FontSize(36).Bold().FontColor(Colors.Blue.Darken2);
 
-					// Підзаголовок
 					column.Item().PaddingTop(20).AlignCenter().Text("Збірник Рецептів")
 						.FontSize(18).FontColor(Colors.Grey.Medium);
 
-					// Дата створення
 					column.Item().PaddingTop(40).AlignCenter().Text($"Створено {DateTime.Now:MMMM dd, yyyy}")
 						.FontSize(12);
 
-					// Декоративний елемент
 					column.Item().PaddingTop(60).AlignCenter().Text("🍳")
 						.FontSize(72).FontColor(Colors.Grey.Lighten2);
 				});
@@ -182,7 +170,7 @@ namespace Cookbook.Services
 					column.Item().Text("Зміст").FontSize(24).Bold();
 					column.Item().PaddingTop(20);
 
-					var pageNumber = 3; // Починаємо з 3-ї сторінки
+					var pageNumber = 3;
 					foreach (var item in cookbook.Items.OrderBy(x => x.Order))
 					{
 						column.Item().Row(row =>
@@ -196,7 +184,7 @@ namespace Cookbook.Services
 
 						pageNumber++;
 						if (item is RecipeCookbookItem)
-							pageNumber++; // Рецепти можуть займати більше місця
+							pageNumber++;
 					}
 				});
 			});
@@ -232,11 +220,9 @@ namespace Cookbook.Services
 
 				page.Content().Column(column =>
 				{
-					// Заголовок розділу
 					column.Item().Text(chapter.Title)
 						.FontSize(28).Bold().FontColor(Colors.Blue.Darken2);
 
-					// Опис розділу
 					if (!string.IsNullOrWhiteSpace(chapter.Description))
 					{
 						column.Item().PaddingTop(20).Text(chapter.Description)
@@ -257,21 +243,17 @@ namespace Cookbook.Services
 
 				page.Content().Column(column =>
 				{
-					// Заголовок рецепту
 					column.Item().Text(recipe.Name)
 						.FontSize(24).Bold().FontColor(Colors.Green.Darken2);
 
-					// Основна інформація
 					CreateRecipeInfoTable(column.Item(), recipe);
 
-					// Опис
 					if (!string.IsNullOrWhiteSpace(recipe.Description))
 					{
 						column.Item().PaddingTop(10).Text(recipe.Description)
 							.FontSize(12);
 					}
 
-					// Інгредієнти
 					if (recipe.RecipeIngredients?.Any() == true)
 					{
 						column.Item().PaddingTop(20).Text("Інгредієнти:")
@@ -288,7 +270,6 @@ namespace Cookbook.Services
 						}
 					}
 
-					// Інструкції
 					if (recipe.InstructionSteps?.Any() == true)
 					{
 						column.Item().PaddingTop(20).Text("Інструкції:")
@@ -302,7 +283,6 @@ namespace Cookbook.Services
 						}
 					}
 
-					// Додати зображення якщо є
 					if (recipe.Photos?.Any() == true)
 					{
 						var mainPhoto = recipe.Photos.OrderBy(p => p.Order).FirstOrDefault();
@@ -335,7 +315,6 @@ namespace Cookbook.Services
 					columns.RelativeColumn();
 				});
 
-				// Перший рядок
 				table.Cell().Border(1).BorderColor(Colors.Grey.Lighten1)
 					.Padding(5).Text("Категорія:").Bold();
 				table.Cell().Border(1).BorderColor(Colors.Grey.Lighten1)
@@ -345,7 +324,6 @@ namespace Cookbook.Services
 				table.Cell().Border(1).BorderColor(Colors.Grey.Lighten1)
 					.Padding(5).Text(recipe.Servings?.ToString() ?? "N/A");
 
-				// Другий рядок
 				table.Cell().Border(1).BorderColor(Colors.Grey.Lighten1)
 					.Padding(5).Text("Час підготовки:").Bold();
 				table.Cell().Border(1).BorderColor(Colors.Grey.Lighten1)
@@ -366,11 +344,9 @@ namespace Cookbook.Services
 
 				page.Content().Column(column =>
 				{
-					// Заголовок
 					column.Item().Text(textPage.Title)
 						.FontSize(20).Bold().FontColor(Colors.Orange.Darken2);
 
-					// Контент
 					column.Item().PaddingTop(20).Text(textPage.Content)
 						.FontSize(12);
 				});

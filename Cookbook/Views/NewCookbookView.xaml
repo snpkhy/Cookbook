@@ -282,16 +282,17 @@
                                 FontSize="12"/>
                     </StackPanel>
 
-                    <!-- Recipe list -->
                     <DataGrid Grid.Row="2"
                               ItemsSource="{Binding FilteredRecipes}"
                               AutoGenerateColumns="False"
                               CanUserAddRows="False"
                               CanUserDeleteRows="False"
                               CanUserResizeRows="False"
+                              CanUserReorderColumns="False"
                               GridLinesVisibility="Horizontal"
                               HeadersVisibility="Column"
-                              SelectionMode="Extended">
+                              SelectionMode="Extended"
+                              SelectionUnit="FullRow">
 
                         <DataGrid.Columns>
                             <DataGridCheckBoxColumn Header="Обрати" 
@@ -324,7 +325,7 @@
                                 <Setter Property="Cursor" Value="Hand"/>
                                 <Style.Triggers>
                                     <Trigger Property="IsMouseOver" Value="True">
-                                        <Setter Property="Background" Value="#F8F9FA"/>
+                                        <Setter Property="Background" Value="Transparent"/>
                                     </Trigger>
                                 </Style.Triggers>
                             </Style>
