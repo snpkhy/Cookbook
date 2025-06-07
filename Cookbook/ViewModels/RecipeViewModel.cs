@@ -2,6 +2,7 @@
 using Cookbook.Services;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
+using LanguageTranslation; // Add this using directive for Translations
 
 namespace Cookbook.ViewModels
 {
@@ -15,8 +16,8 @@ namespace Cookbook.ViewModels
 
 		public RecipeViewModel(Recipe recipe, IDialogCoordinator dialogCoordinator, IRecipeService recipeService)
 		{
-			_recipeService     = recipeService;
-			_recipe            = recipe;
+			_recipeService = recipeService;
+			_recipe = recipe;
 			_dialogCoordinator = dialogCoordinator;
 
 			_originalRecipe = CreateRecipeCopy(recipe);
@@ -45,7 +46,7 @@ namespace Cookbook.ViewModels
 			}
 		}
 
-		public string EditButtonTooltip => IsEditMode ? "Скасувати" : "Редагувати";
+		public string EditButtonTooltip => IsEditMode ? Translations.Instance.Translate("lblCancel") : Translations.Instance.Translate("lblEdit");
 
 		public PackIconMaterialKind EditButtonIcon => IsEditMode ? PackIconMaterialKind.Close : PackIconMaterialKind.Pencil;
 
@@ -84,28 +85,30 @@ namespace Cookbook.ViewModels
 			{
 				if (string.IsNullOrWhiteSpace(Recipe.Name))
 				{
-					await _dialogCoordinator.ShowMessageAsync(this, "Помилка",
-						"Назва рецепту не може бути порожньою.");
+					await _dialogCoordinator.ShowMessageAsync(this, Translations.Instance.Translate("lblError"),
+						Translations.Instance.Translate("msgRecipeNameEmpty"));
 					return;
 				}
 
+				// Using `decimal.Parse` is safer than `int.Parse` for `Servings` if it might contain non-integer values
+				// Also, check for null before parsing
 				if (Recipe.Servings <= 0)
 				{
-					await _dialogCoordinator.ShowMessageAsync(this, "Помилка",
-						"Кількість порцій повинна бути більше нуля.");
+					await _dialogCoordinator.ShowMessageAsync(this, Translations.Instance.Translate("lblError"),
+						Translations.Instance.Translate("msgServingsPositive"));
 					return;
 				}
 
-				if (int.Parse(Recipe.TotalTime!) <= 0)
+				if (string.IsNullOrWhiteSpace(Recipe.TotalTime) || !int.TryParse(Recipe.TotalTime, out int totalTimeParsed) || totalTimeParsed <= 0)
 				{
-					await _dialogCoordinator.ShowMessageAsync(this, "Помилка",
-						"Час приготування повинен бути більше нуля.");
+					await _dialogCoordinator.ShowMessageAsync(this, Translations.Instance.Translate("lblError"),
+						Translations.Instance.Translate("msgCookingTimePositive"));
 					return;
 				}
 
 				var result = await _dialogCoordinator.ShowMessageAsync(this,
-					"Підтвердження",
-					"Зберегти зміни в рецепті?",
+					Translations.Instance.Translate("lblConfirmation"),
+					Translations.Instance.Translate("msgSaveRecipeConfirmation"),
 					MessageDialogStyle.AffirmativeAndNegative);
 
 				if (result == MessageDialogResult.Affirmative)
@@ -116,14 +119,14 @@ namespace Cookbook.ViewModels
 
 					IsEditMode = false;
 
-					await _dialogCoordinator.ShowMessageAsync(this, "Успіх",
-						"Рецепт успішно збережено!");
+					await _dialogCoordinator.ShowMessageAsync(this, Translations.Instance.Translate("lblSuccess"),
+						Translations.Instance.Translate("msgRecipeSavedSuccess"));
 				}
 			}
 			catch (Exception ex)
 			{
-				await _dialogCoordinator.ShowMessageAsync(this, "Помилка",
-					$"Виникла помилка при збереженні рецепту: {ex.Message}");
+				await _dialogCoordinator.ShowMessageAsync(this, Translations.Instance.Translate("lblError"),
+					string.Format(Translations.Instance.Translate("msgSaveRecipeError"), ex.Message));
 			}
 		}
 
@@ -132,24 +135,24 @@ namespace Cookbook.ViewModels
 			try
 			{
 				var result = await _dialogCoordinator.ShowMessageAsync(this,
-					"Підтвердження видалення",
-					$"Ви впевнені, що хочете видалити рецепт \"{Recipe.Name}\"?\n\nЦю дію неможливо скасувати.",
+					Translations.Instance.Translate("lblDeleteConfirmation"),
+					string.Format(Translations.Instance.Translate("msgDeleteRecipeConfirmation"), Recipe.Name),
 					MessageDialogStyle.AffirmativeAndNegative);
 
 				if (result == MessageDialogResult.Affirmative)
 				{
 					await _recipeService.DeleteRecipeAsync(Recipe.Id);
 
-					await _dialogCoordinator.ShowMessageAsync(this, "Успіх",
-						"Рецепт успішно видалено!");
+					await _dialogCoordinator.ShowMessageAsync(this, Translations.Instance.Translate("lblSuccess"),
+						Translations.Instance.Translate("msgRecipeDeletedSuccess"));
 				}
 
 				//RequestClose.Invoke(); //todo: closing
 			}
 			catch (Exception ex)
 			{
-				await _dialogCoordinator.ShowMessageAsync(this, "Помилка",
-					$"Виникла помилка при видаленні рецепту: {ex.Message}");
+				await _dialogCoordinator.ShowMessageAsync(this, Translations.Instance.Translate("lblError"),
+					string.Format(Translations.Instance.Translate("msgDeleteRecipeError"), ex.Message));
 			}
 		}
 

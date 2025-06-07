@@ -10,18 +10,19 @@
              xmlns:icons="http://metro.mahapps.com/winfx/xaml/iconpacks"
              xmlns:controls="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:behaviors="http://schemas.microsoft.com/xaml/behaviors"
+             xmlns:translations="clr-namespace:LanguageTranslation;assembly=LanguageTranslation"
              d:DataContext="{d:DesignInstance viewModels:HomeViewModel}"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
         <TabControl>
-            <TabItem Header="Курси">
+            <TabItem Header="{translations:Txt lblCourses}">
                 <local:CoursesView/>
             </TabItem>
-            <TabItem Header="Категорії">
+            <TabItem Header="{translations:Txt lblCategories}">
                 <local:CategoriesView/>
             </TabItem>
-            <TabItem Header="Улюблене">
+            <TabItem Header="{translations:Txt lblFavorite}">
                 <local:FavoritesView/>
             </TabItem>
         </TabControl>

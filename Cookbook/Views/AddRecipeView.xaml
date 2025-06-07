@@ -28,14 +28,12 @@
             </ResourceDictionary.MergedDictionaries>
             <converters:CoursesToItemsSourceConverter x:Key="CoursesToItemsSourceConverter"/>
 
-            <!-- Динамічні кольори для тем -->
             <SolidColorBrush x:Key="CardBackgroundBrush" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
             <SolidColorBrush x:Key="MainBackgroundBrush" Color="{DynamicResource {x:Static SystemColors.ControlColorKey}}"/>
             <SolidColorBrush x:Key="TextPrimaryBrush" Color="{DynamicResource {x:Static SystemColors.WindowTextColorKey}}"/>
             <SolidColorBrush x:Key="TextSecondaryBrush" Color="{DynamicResource {x:Static SystemColors.GrayTextColorKey}}"/>
             <SolidColorBrush x:Key="HeaderBackgroundBrush" Color="{DynamicResource {x:Static SystemColors.WindowColorKey}}"/>
 
-            <!-- Стилі для карток з адаптацією до теми -->
             <Style x:Key="CardBorder" TargetType="Border">
                 <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}"/>
                 <Setter Property="CornerRadius" Value="8"/>
@@ -54,14 +52,12 @@
                 </Setter>
             </Style>
 
-            <!-- Стиль для заголовків секцій з градієнтами -->
             <Style x:Key="SectionHeader" TargetType="TextBlock" BasedOn="{StaticResource TextBlockStyle}">
                 <Setter Property="FontSize" Value="18"/>
                 <Setter Property="FontWeight" Value="SemiBold"/>
                 <Setter Property="Margin" Value="0,0,0,15"/>
             </Style>
 
-            <!-- Стиль для підзаголовків -->
             <Style x:Key="SubHeader" TargetType="TextBlock" BasedOn="{StaticResource TextBlockStyle}">
                 <Setter Property="FontSize" Value="14"/>
                 <Setter Property="FontWeight" Value="Medium"/>
@@ -69,7 +65,6 @@
                 <Setter Property="Margin" Value="0,0,0,5"/>
             </Style>
 
-            <!-- Стиль для основного заголовка -->
             <Style x:Key="MainTitle" TargetType="TextBlock">
                 <Setter Property="FontSize" Value="28"/>
                 <Setter Property="FontWeight" Value="Bold"/>
@@ -77,7 +72,6 @@
                 <Setter Property="VerticalAlignment" Value="Center"/>
             </Style>
 
-            <!-- Стиль для фото -->
             <Style x:Key="PhotoThumbnail" TargetType="Image">
                 <Setter Property="Width" Value="80"/>
                 <Setter Property="Height" Value="80"/>
@@ -85,7 +79,6 @@
                 <Setter Property="Margin" Value="5"/>
             </Style>
 
-            <!-- Стиль для кнопок фото -->
             <Style x:Key="PhotoButton" TargetType="Button" BasedOn="{StaticResource ButtonStyle}">
                 <Setter Property="Width" Value="30"/>
                 <Setter Property="Height" Value="30"/>
@@ -104,7 +97,6 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Заголовок та кнопки -->
         <Border Grid.Row="0" Background="{DynamicResource HeaderBackgroundBrush}" Padding="20,15">
             <Border.BorderThickness>0,0,0,1</Border.BorderThickness>
             <Border.BorderBrush>
@@ -114,7 +106,8 @@
                 <DropShadowEffect ShadowDepth="1" BlurRadius="4" Opacity="0.1" Color="Gray"/>
             </Border.Effect>
             <Grid>
-                <TextBlock Text="New Recipe" Style="{StaticResource MainTitle}"/>
+                <TextBlock Text="{translations:Txt lblNewRecipe}"
+                           Style="{StaticResource MainTitle}"/>
 
                 <StackPanel HorizontalAlignment="Right" 
                             Orientation="Horizontal">
@@ -125,7 +118,7 @@
                             <icons:PackIconMaterial Kind="ContentSave"
                                                     VerticalAlignment="Center"
                                                     Margin="0,0,8,0"/>
-                            <TextBlock Text="Save"/>
+                            <TextBlock Text="{translations:Txt lblSave}"/>
                         </StackPanel>
                     </Button>
                     <Button Style="{StaticResource ButtonStyle}"
@@ -135,14 +128,13 @@
                             <icons:PackIconMaterial Kind="Cancel"
                                                     VerticalAlignment="Center"
                                                     Margin="0,0,8,0"/>
-                            <TextBlock Text="Cancel"/>
+                            <TextBlock Text="{translations:Txt lblCancel}"/>
                         </StackPanel>
                     </Button>
                 </StackPanel>
             </Grid>
         </Border>
 
-        <!-- Основний контент -->
         <ScrollViewer Grid.Row="1" 
                       VerticalScrollBarVisibility="Auto"
                       Padding="10">
@@ -153,12 +145,11 @@
                     <ColumnDefinition Width="*" MinWidth="300"/>
                 </Grid.ColumnDefinitions>
 
-                <!-- Ліва колонка - Основна інформація та фото -->
                 <StackPanel Grid.Column="0">
-                    <!-- Основна інформація -->
                     <Border Style="{StaticResource CardBorder}">
                         <StackPanel>
-                            <TextBlock Text="Basic Information" Style="{StaticResource SectionHeader}">
+                            <TextBlock Text="{translations:Txt lblBasicInformation}"
+                                       Style="{StaticResource SectionHeader}">
                                 <TextBlock.Foreground>
                                     <LinearGradientBrush>
                                         <GradientStop Color="#E67E22" Offset="0"/>
@@ -167,24 +158,24 @@
                                 </TextBlock.Foreground>
                             </TextBlock>
 
-                            <TextBlock Text="Recipe Title" Style="{StaticResource SubHeader}"/>
+                            <TextBlock Text="{translations:Txt lblRecipeTitle}" Style="{StaticResource SubHeader}"/>
                             <TextBox Text="{Binding Title}" 
                                      Style="{StaticResource TextBoxStyle}"
                                      Margin="0,0,0,15"/>
 
-                            <TextBlock Text="Course" Style="{StaticResource SubHeader}"/>
-                            <ComboBox ItemsSource="{Binding Source={x:Type enums:Courses}, Converter={StaticResource CoursesToItemsSourceConverter}}"
+                            <TextBlock Text="{translations:Txt lblCourse}" Style="{StaticResource SubHeader}"/>
+                            <ComboBox ItemsSource="{Binding Courses}"
                                       SelectedItem="{Binding SelectedCourse}"
                                       Style="{StaticResource ComboBoxStyle}"
                                       Margin="0,0,0,15"/>
 
-                            <TextBlock Text="Categories" Style="{StaticResource SubHeader}"/>
+                            <TextBlock Text="{translations:Txt lblCategories}" Style="{StaticResource SubHeader}"/>
                             <ComboBox Style="{StaticResource ComboBoxStyle}" Margin="0,0,0,15"/>
 
-                            <TextBlock Text="Collections" Style="{StaticResource SubHeader}"/>
+                            <TextBlock Text="{translations:Txt lblCollections}" Style="{StaticResource SubHeader}"/>
                             <ComboBox Style="{StaticResource ComboBoxStyle}" Margin="0,0,0,15"/>
 
-                            <TextBlock Text="Source (book/magazine/website)" Style="{StaticResource SubHeader}"/>
+                            <TextBlock Text="{translations:Txt lblSource}" Style="{StaticResource SubHeader}"/>
                             <TextBox Text="{Binding Source}" 
                                      Style="{StaticResource TextBoxStyle}"
                                      Margin="0,0,0,15"/>
@@ -194,7 +185,7 @@
                     <Border Style="{StaticResource CardBorder}">
                         <StackPanel>
                             <Grid>
-                                <TextBlock Text="Recipe Photos" Style="{StaticResource SectionHeader}">
+                                <TextBlock Text="{translations:Txt lblRecipePhotos}" Style="{StaticResource SectionHeader}">
                                     <TextBlock.Foreground>
                                         <LinearGradientBrush>
                                             <GradientStop Color="#9B59B6" Offset="0"/>
@@ -212,7 +203,7 @@
                                         <icons:PackIconMaterial Kind="Plus"
                                                                 VerticalAlignment="Center"
                                                                 Margin="0,0,5,0"/>
-                                        <TextBlock Text="Add Photo"/>
+                                        <TextBlock Text="{translations:Txt lblAddPhoto}"/>
                                     </StackPanel>
                                 </Button>
                             </Grid>
@@ -287,7 +278,7 @@
                 <StackPanel Grid.Column="1">
                     <Border Style="{StaticResource CardBorder}">
                         <StackPanel>
-                            <TextBlock Text="Cooking Time" Style="{StaticResource SectionHeader}">
+                            <TextBlock Text="{translations:Txt lblCookingTime}" Style="{StaticResource SectionHeader}">
                                 <TextBlock.Foreground>
                                     <LinearGradientBrush>
                                         <GradientStop Color="#27AE60" Offset="0"/>
@@ -303,7 +294,7 @@
                                 </Grid.ColumnDefinitions>
 
                                 <StackPanel Grid.Column="0" Margin="0,0,10,0">
-                                    <TextBlock Text="Prep Time" Style="{StaticResource SubHeader}"/>
+                                    <TextBlock Text="{translations:Txt lblPrepTime}" Style="{StaticResource SubHeader}"/>
                                     <controls:TimePicker SelectedDateTime="{Binding PreparationTime}"
                                                          Margin="0,0,0,15"
                                                          SelectedTimeFormat="Short"
@@ -311,7 +302,7 @@
                                 </StackPanel>
 
                                 <StackPanel Grid.Column="1" Margin="10,0,0,0">
-                                    <TextBlock Text="Cook Time" Style="{StaticResource SubHeader}"/>
+                                    <TextBlock Text="{translations:Txt lblCookTime}" Style="{StaticResource SubHeader}"/>
                                     <controls:TimePicker SelectedDateTime="{Binding CookingTime}"
                                                          Margin="0,0,0,15"
                                                          SelectedTimeFormat="Short"
@@ -319,17 +310,16 @@
                                 </StackPanel>
                             </Grid>
 
-                            <TextBlock Text="Serving Size" Style="{StaticResource SubHeader}"/>
+                            <TextBlock Text="{translations:Txt lblServingSize}" Style="{StaticResource SubHeader}"/>
                             <TextBox Text="{Binding ServingSize}" 
                                      Style="{StaticResource TextBoxStyle}"
                                      Margin="0,0,0,15"/>
                         </StackPanel>
                     </Border>
 
-                    <!-- Інгредієнти -->
                     <Border Style="{StaticResource CardBorder}">
                         <StackPanel>
-                            <TextBlock Text="Ingredients" Style="{StaticResource SectionHeader}">
+                            <TextBlock Text="{translations:Txt lblIngredients}" Style="{StaticResource SectionHeader}">
                                 <TextBlock.Foreground>
                                     <LinearGradientBrush>
                                         <GradientStop Color="#3498DB" Offset="0"/>
@@ -347,10 +337,9 @@
                         </StackPanel>
                     </Border>
 
-                    <!-- Інструкції -->
                     <Border Style="{StaticResource CardBorder}">
                         <StackPanel>
-                            <TextBlock Text="Directions" Style="{StaticResource SectionHeader}">
+                            <TextBlock Text="{translations:Txt lblDirections}" Style="{StaticResource SectionHeader}">
                                 <TextBlock.Foreground>
                                     <LinearGradientBrush>
                                         <GradientStop Color="#E74C3C" Offset="0"/>
@@ -369,12 +358,10 @@
                     </Border>
                 </StackPanel>
 
-                <!-- Права колонка - Харчова цінність та нотатки -->
                 <StackPanel Grid.Column="2">
-                    <!-- Харчова цінність -->
                     <Border Style="{StaticResource CardBorder}">
                         <StackPanel>
-                            <TextBlock Text="Nutrition Information" Style="{StaticResource SectionHeader}">
+                            <TextBlock Text="{translations:Txt lblNutritionInformation}" Style="{StaticResource SectionHeader}">
                                 <TextBlock.Foreground>
                                     <LinearGradientBrush>
                                         <GradientStop Color="#1ABC9C" Offset="0"/>
@@ -383,62 +370,61 @@
                                 </TextBlock.Foreground>
                             </TextBlock>
 
-                            <TextBlock Text="Amount per serving" Style="{StaticResource SubHeader}"/>
+                            <TextBlock Text="{translations:Txt lblAmountPerServing}" Style="{StaticResource SubHeader}"/>
                             <TextBox Text="{Binding AmountPerServing}" 
                                      Style="{StaticResource TextBoxStyle}"
                                      Margin="0,0,0,15"/>
 
-                            <TextBlock Text="Calories" Style="{StaticResource SubHeader}"/>
+                            <TextBlock Text="{translations:Txt lblCalories}" Style="{StaticResource SubHeader}"/>
                             <TextBox Text="{Binding Calories}" 
                                      Style="{StaticResource TextBoxStyle}"
                                      Margin="0,0,0,15"/>
 
-                            <TextBlock Text="Total Fat (g)" Style="{StaticResource SubHeader}"/>
+                            <TextBlock Text="{translations:Txt lblTotalFat}" Style="{StaticResource SubHeader}"/>
                             <TextBox Text="{Binding TotalFat}" 
                                      Style="{StaticResource TextBoxStyle}"
                                      Margin="0,0,0,15"/>
 
-                            <TextBlock Text="Saturated Fat (g)" Style="{StaticResource SubHeader}"/>
+                            <TextBlock Text="{translations:Txt lblSaturatedFat}" Style="{StaticResource SubHeader}"/>
                             <TextBox Text="{Binding SaturatedFat}" 
                                      Style="{StaticResource TextBoxStyle}"
                                      Margin="0,0,0,15"/>
 
-                            <TextBlock Text="Cholesterol (mg)" Style="{StaticResource SubHeader}"/>
+                            <TextBlock Text="{translations:Txt lblCholesterol}" Style="{StaticResource SubHeader}"/>
                             <TextBox Text="{Binding Cholesterol}" 
                                      Style="{StaticResource TextBoxStyle}"
                                      Margin="0,0,0,15"/>
 
-                            <TextBlock Text="Sodium (mg)" Style="{StaticResource SubHeader}"/>
+                            <TextBlock Text="{translations:Txt lblSodium}" Style="{StaticResource SubHeader}"/>
                             <TextBox Text="{Binding Sodium}" 
                                      Style="{StaticResource TextBoxStyle}"
                                      Margin="0,0,0,15"/>
 
-                            <TextBlock Text="Total Carbs (g)" Style="{StaticResource SubHeader}"/>
+                            <TextBlock Text="{translations:Txt lblTotalCarbohydrates}" Style="{StaticResource SubHeader}"/>
                             <TextBox Text="{Binding TotalCarbs}" 
                                      Style="{StaticResource TextBoxStyle}"
                                      Margin="0,0,0,15"/>
 
-                            <TextBlock Text="Dietary Fiber (g)" Style="{StaticResource SubHeader}"/>
+                            <TextBlock Text="{translations:Txt lblDietaryFiber}" Style="{StaticResource SubHeader}"/>
                             <TextBox Text="{Binding DietaryFiber}" 
                                      Style="{StaticResource TextBoxStyle}"
                                      Margin="0,0,0,15"/>
 
-                            <TextBlock Text="Sugars (g)" Style="{StaticResource SubHeader}"/>
+                            <TextBlock Text="{translations:Txt lblSugars}" Style="{StaticResource SubHeader}"/>
                             <TextBox Text="{Binding Sugars}" 
                                      Style="{StaticResource TextBoxStyle}"
                                      Margin="0,0,0,15"/>
 
-                            <TextBlock Text="Protein (g)" Style="{StaticResource SubHeader}"/>
+                            <TextBlock Text="{translations:Txt lblProtein}" Style="{StaticResource SubHeader}"/>
                             <TextBox Text="{Binding Protein}" 
                                      Style="{StaticResource TextBoxStyle}"
                                      Margin="0,0,0,15"/>
                         </StackPanel>
                     </Border>
 
-                    <!-- Нотатки -->
                     <Border Style="{StaticResource CardBorder}">
                         <StackPanel>
-                            <TextBlock Text="Notes" Style="{StaticResource SectionHeader}">
+                            <TextBlock Text="{translations:Txt lblNotes}" Style="{StaticResource SectionHeader}">
                                 <TextBlock.Foreground>
                                     <LinearGradientBrush>
                                         <GradientStop Color="#F39C12" Offset="0"/>

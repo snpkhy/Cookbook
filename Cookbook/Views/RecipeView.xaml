@@ -3,7 +3,6 @@
                       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-                      xmlns:local="clr-namespace:Cookbook.Views"
                       xmlns:icons="http://metro.mahapps.com/winfx/xaml/iconpacks"
                       xmlns:controls="http://metro.mahapps.com/winfx/xaml/controls"
                       xmlns:viewModels="clr-namespace:Cookbook.ViewModels"
@@ -11,6 +10,7 @@
                       mc:Ignorable="d"
                       d:Height="900" d:Width="1400"
                       WindowStartupLocation="CenterScreen"
+                      xmlns:translations="clr-namespace:LanguageTranslation;assembly=LanguageTranslation"
                       WindowState="Maximized"
                       d:DataContext="{d:DesignInstance viewModels:RecipeViewModel}"
                       prism:ViewModelLocator.AutoWireViewModel="True"
@@ -18,12 +18,12 @@
                       xmlns:converters="clr-namespace:Cookbook.Converters"
                       dialog:DialogParticipation.Register="{Binding}"
                       Title="{Binding Recipe.Name}"
+                      TitleCharacterCasing="Normal"
                       BorderBrush="#FF6B6B"
                       BorderThickness="2"
                       GlowBrush="#FF6B6B">
 
     <controls:MetroWindow.Resources>
-        <!-- Стилі для карток -->
         <Style x:Key="CardStyle" TargetType="Border">
             <Setter Property="Background" Value="White"/>
             <Setter Property="CornerRadius" Value="12"/>
@@ -35,7 +35,6 @@
             </Setter>
         </Style>
 
-        <!-- Стиль для заголовків секцій -->
         <Style x:Key="SectionHeaderStyle" TargetType="TextBlock">
             <Setter Property="FontSize" Value="20"/>
             <Setter Property="FontWeight" Value="Bold"/>
@@ -43,14 +42,12 @@
             <Setter Property="Margin" Value="0,0,0,12"/>
         </Style>
 
-        <!-- Стиль для кнопок дій -->
         <Style x:Key="ActionButtonStyle" TargetType="Button" BasedOn="{StaticResource MahApps.Styles.Button.Circle}">
             <Setter Property="Width" Value="45"/>
             <Setter Property="Height" Value="45"/>
             <Setter Property="Margin" Value="5"/>
         </Style>
 
-        <!-- Стиль для полів редагування -->
         <Style x:Key="EditTextBoxStyle" TargetType="TextBox">
             <Setter Property="FontSize" Value="15"/>
             <Setter Property="Padding" Value="8"/>
@@ -58,7 +55,6 @@
             <Setter Property="BorderBrush" Value="#FF6B6B"/>
         </Style>
 
-        <!-- Конвертер для видимості -->
         <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
         <converters:InverseBooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter"/>
         <LinearGradientBrush x:Key="HeaderGradient" StartPoint="0,0" EndPoint="1,1">
@@ -73,7 +69,6 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Хедер з основною інформацією про рецепт -->
         <Border Grid.Row="0" Background="{StaticResource HeaderGradient}" Padding="30,25">
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -82,7 +77,6 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
-                <!-- Фото рецепту -->
                 <Border Grid.Column="0" CornerRadius="15" Width="180" Height="120" 
                         Background="White" Margin="0,0,25,0">
                     <Image Source="{Binding Recipe.Photo.FilePath}" 
@@ -94,9 +88,7 @@
                     </Image>
                 </Border>
 
-                <!-- Основна інформація -->
                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                    <!-- Назва рецепту - редагується -->
                     <TextBlock Text="{Binding Recipe.Name}" 
                                FontSize="32" FontWeight="Bold" 
                                Foreground="White" Margin="0,0,0,8"
@@ -107,7 +99,6 @@
                              Background="White" BorderBrush="Transparent"
                              Visibility="{Binding IsEditMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
 
-                    <!-- Резюме рецепту - редагується -->
                     <TextBlock Text="{Binding Recipe.Summary}" 
                                FontSize="16" Foreground="White" 
                                Opacity="0.9" TextWrapping="Wrap" 
@@ -119,87 +110,80 @@
                              TextWrapping="Wrap" Margin="0,0,0,12"
                              Visibility="{Binding IsEditMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
 
-                    <!-- Швидка інформація -->
                     <StackPanel Orientation="Horizontal">
-                        <!-- Час приготування -->
                         <StackPanel Orientation="Horizontal" Margin="0,0,20,0">
                             <icons:PackIconMaterial Kind="Clock" 
-                                                  Foreground="White" 
-                                                  Width="18" Height="18" 
-                                                  VerticalAlignment="Center" 
-                                                  Margin="0,0,5,0"/>
+                                                    Foreground="White" 
+                                                    Width="18" Height="18" 
+                                                    VerticalAlignment="Center" 
+                                                    Margin="0,0,5,0"/>
                             <TextBlock Text="{Binding Recipe.TotalTime}" 
-                                     Foreground="White" FontSize="14" 
-                                     Margin="5"
-                                     VerticalAlignment="Center"
-                                     Visibility="{Binding IsEditMode, Converter={StaticResource InverseBooleanToVisibilityConverter}}"/>
+                                       Foreground="White" FontSize="14" 
+                                       Margin="5"
+                                       VerticalAlignment="Center"
+                                       Visibility="{Binding IsEditMode, Converter={StaticResource InverseBooleanToVisibilityConverter}}"/>
                             <controls:NumericUpDown Value="{Binding Recipe.TotalTime}" 
-                                                  Minimum="1" Maximum="999"
-                                                  Width="100" Height="25"
-                                                  Visibility="{Binding IsEditMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                                                    Minimum="1" Maximum="999"
+                                                    Width="100" Height="25"
+                                                    Visibility="{Binding IsEditMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
                         </StackPanel>
 
-                        <!-- Порції -->
                         <StackPanel Orientation="Horizontal" Margin="0,0,20,0">
                             <icons:PackIconMaterial Kind="Account" 
-                                                  Foreground="White" 
-                                                  Width="18" Height="18" 
-                                                  VerticalAlignment="Center" 
-                                                  Margin="0,0,5,0"/>
+                                                    Foreground="White" 
+                                                    Width="18" Height="18" 
+                                                    VerticalAlignment="Center" 
+                                                    Margin="0,0,5,0"/>
                             <TextBlock Text="{Binding Recipe.Servings}" 
-                                     Foreground="White" FontSize="14"
-                                     Margin="5"
-                                     VerticalAlignment="Center"
-                                     Visibility="{Binding IsEditMode, Converter={StaticResource InverseBooleanToVisibilityConverter}}"/>
+                                       Foreground="White" FontSize="14"
+                                       Margin="5"
+                                       VerticalAlignment="Center"
+                                       Visibility="{Binding IsEditMode, Converter={StaticResource InverseBooleanToVisibilityConverter}}"/>
                             <controls:NumericUpDown Value="{Binding Recipe.Servings}" 
-                                                  Minimum="1" Maximum="50"
-                                                  Width="100" Height="25"
-                                                  Visibility="{Binding IsEditMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                                                    Minimum="1" Maximum="50"
+                                                    Width="100" Height="25"
+                                                    Visibility="{Binding IsEditMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
                         </StackPanel>
 
-                        <!-- Складність -->
                         <StackPanel Orientation="Horizontal" Margin="0,0,20,0">
                             <icons:PackIconMaterial Kind="ChefHat" 
-                                                  Foreground="White" 
-                                                  Width="18" Height="18" 
-                                                  VerticalAlignment="Center" 
-                                                  Margin="0,0,5,0"/>
+                                                    Foreground="White" 
+                                                    Width="18" Height="18" 
+                                                    VerticalAlignment="Center" 
+                                                    Margin="0,0,5,0"/>
                             <TextBlock Text="{Binding Recipe.Difficulty}" 
-                                     Foreground="White" FontSize="14" 
-                                     VerticalAlignment="Center"
-                                     Visibility="{Binding IsEditMode, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=Inverted}"/>
+                                       Foreground="White" FontSize="14" 
+                                       VerticalAlignment="Center"
+                                       Visibility="{Binding IsEditMode, Converter={StaticResource InverseBooleanToVisibilityConverter}}"/>
                             <ComboBox SelectedItem="{Binding Recipe.Difficulty}" 
-                                    Width="80" Height="25"
-                                    Visibility="{Binding IsEditMode, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                      Width="80" Height="25"
+                                      Visibility="{Binding IsEditMode, Converter={StaticResource BooleanToVisibilityConverter}}">
                                 <ComboBoxItem>Легко</ComboBoxItem>
                                 <ComboBoxItem>Середньо</ComboBoxItem>
                                 <ComboBoxItem>Важко</ComboBoxItem>
                             </ComboBox>
                         </StackPanel>
 
-                        <!-- Рейтинг -->
                         <StackPanel Orientation="Horizontal">
                             <icons:PackIconMaterial Kind="Star" 
-                                                  Foreground="Gold" 
-                                                  Width="18" Height="18" 
-                                                  VerticalAlignment="Center" 
-                                                  Margin="0,0,5,0"/>
+                                                    Foreground="Gold" 
+                                                    Width="18" Height="18" 
+                                                    VerticalAlignment="Center" 
+                                                    Margin="0,0,5,0"/>
                             <TextBlock Text="{Binding Recipe.Rating}" 
-                                     Foreground="White" FontSize="14" 
-                                     Margin="5"
-                                     VerticalAlignment="Center"
-                                     Visibility="{Binding IsEditMode, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=Inverted}"/>
+                                       Foreground="White" FontSize="14" 
+                                       Margin="5"
+                                       VerticalAlignment="Center"
+                                       Visibility="{Binding IsEditMode, Converter={StaticResource InverseBooleanToVisibilityConverter}}"/>
                             <controls:NumericUpDown Value="{Binding Recipe.Rating}" 
-                                                  Minimum="1" Maximum="5"
-                                                  Width="100" Height="25" Interval="0.1"
-                                                  Visibility="{Binding IsEditMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                                                    Minimum="1" Maximum="5"
+                                                    Width="100" Height="25" Interval="0.1"
+                                                    Visibility="{Binding IsEditMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
                         </StackPanel>
                     </StackPanel>
                 </StackPanel>
 
-                <!-- Кнопки дій -->
                 <StackPanel Grid.Column="2" VerticalAlignment="Center">
-                    <!-- Кнопка редагування/скасування -->
                     <Button Style="{StaticResource ActionButtonStyle}" 
                             Background="#2196F3" BorderBrush="#2196F3"
                             Command="{Binding ToggleEditModeCommand}"
@@ -208,34 +192,33 @@
                             <TextBlock Text="{Binding EditButtonTooltip}"/>
                         </Button.ToolTip>
                         <icons:PackIconMaterial Kind="{Binding EditButtonIcon}" 
-                                              Width="20" Height="20" 
-                                              Foreground="White"/>
+                                                Width="20" Height="20" 
+                                                Foreground="White"/>
                     </Button>
 
                     <StackPanel Orientation="Horizontal">
                         <Button Style="{StaticResource ActionButtonStyle}" 
                                 Background="#4CAF50" BorderBrush="#4CAF50"
                                 Command="{Binding SaveRecipeCommand}"
-                                ToolTip="Зберегти рецепт">
+                                ToolTip="{translations:Txt lblSaveRecipe}">
                             <icons:PackIconMaterial Kind="ContentSave" 
-                                                  Foreground="White" 
-                                                  Width="20" Height="20"/>
+                                                    Foreground="White" 
+                                                    Width="20" Height="20"/>
                         </Button>
 
                         <Button Style="{StaticResource ActionButtonStyle}" 
                                 Background="#F44336" BorderBrush="#F44336"
                                 Command="{Binding DeleteRecipeCommand}"
-                                ToolTip="Видалити рецепт">
+                                ToolTip="{translations:Txt lblDeleteRecipe}">
                             <icons:PackIconMaterial Kind="Delete" 
-                                                  Foreground="White" 
-                                                  Width="20" Height="20"/>
+                                                    Foreground="White" 
+                                                    Width="20" Height="20"/>
                         </Button>
                     </StackPanel>
                 </StackPanel>
             </Grid>
         </Border>
 
-        <!-- Основний контент -->
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" 
                       HorizontalScrollBarVisibility="Disabled" 
                       Padding="20">
@@ -245,13 +228,10 @@
                     <ColumnDefinition Width="1.5*"/>
                 </Grid.ColumnDefinitions>
 
-                <!-- Ліва колонка: Інгредієнти + Харчування -->
                 <StackPanel Grid.Column="0">
-
-                    <!-- Інгредієнти -->
                     <Border Style="{StaticResource CardStyle}" Padding="25">
                         <StackPanel>
-                            <TextBlock Text="🥘 Інгредієнти" Style="{StaticResource SectionHeaderStyle}"/>
+                            <TextBlock Text="{translations:Txt lblIngredients}" Style="{StaticResource SectionHeaderStyle}"/>
 
                             <ItemsControl ItemsSource="{Binding Recipe.RecipeIngredients}">
                                 <ItemsControl.ItemTemplate>
@@ -272,27 +252,11 @@
                                                          VerticalAlignment="Center"/>
 
                                                 <StackPanel Grid.Column="1" Orientation="Horizontal">
-                                                    <!-- Режим перегляду -->
                                                     <StackPanel Orientation="Horizontal" 
                                                               Visibility="{Binding DataContext.IsEditMode, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
-                                                        <!--<TextBlock Text="{Binding Quantity}" 
-                                                                 FontWeight="Bold" 
-                                                                 FontSize="14" 
-                                                                 Foreground="#FF6B6B" 
-                                                                 VerticalAlignment="Center"/>-->
-                                                        <!--<TextBlock Text="{Binding Unit}" 
-                                                                 FontSize="14"
-                                                                 Margin="3,0,0,0" 
-                                                                 VerticalAlignment="Center"/>-->
                                                     </StackPanel>
-
-                                                    <!-- Режим редагування -->
                                                     <StackPanel Orientation="Horizontal" 
                                                               Visibility="{Binding DataContext.IsEditMode, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                                        <!--<controls:NumericUpDown Value="{Binding Quantity}" 
-                                                                              Width="60" Height="25" 
-                                                                              Minimum="0.1" Maximum="999"
-                                                                              Interval="0.1"/>-->
                                                         <TextBlock Text="{Binding Unit}" 
                                                                  FontSize="14" 
                                                                  Margin="3,0,0,0" 
@@ -307,10 +271,9 @@
                         </StackPanel>
                     </Border>
 
-                    <!-- Харчова цінність -->
                     <Border Style="{StaticResource CardStyle}" Padding="25">
                         <StackPanel>
-                            <TextBlock Text="📊 Харчова цінність" Style="{StaticResource SectionHeaderStyle}"/>
+                            <TextBlock Text="{translations:Txt lblNutritionalValue}" Style="{StaticResource SectionHeaderStyle}"/>
 
                             <Grid>
                                 <Grid.ColumnDefinitions>
@@ -325,40 +288,38 @@
                                     <RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
 
-                                <!-- Калорії -->
                                 <Border Grid.Row="0" Grid.ColumnSpan="2" 
                                         Background="#E3F2FD" CornerRadius="8" 
                                         Padding="15" Margin="0,0,0,10">
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                        <TextBlock Text="Калорії: " FontSize="16" FontWeight="Bold"/>
+                                        <TextBlock Text="{translations:Txt lblCalories}" FontSize="16" FontWeight="Bold"/>
                                         <TextBlock Text="{Binding Recipe.NutritionInfo.Calories}" 
                                                  FontSize="20" FontWeight="Bold" 
                                                  Foreground="#1976D2"/>
-                                        <TextBlock Text=" ккал" FontSize="14" VerticalAlignment="Bottom"/>
+                                        <TextBlock Text="{translations:Txt lblKcal}" FontSize="14" VerticalAlignment="Bottom"/>
                                     </StackPanel>
                                 </Border>
 
-                                <!-- Інші показники -->
                                 <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,5,8">
-                                    <TextBlock Text="Білки" FontWeight="Bold" Margin="0,0,0,3"/>
+                                    <TextBlock Text="{translations:Txt lblProteins}" FontWeight="Bold" Margin="0,0,0,3"/>
                                     <TextBlock Text="{Binding Recipe.NutritionInfo.Protein}" 
                                              FontSize="14" Foreground="#666"/>
                                 </StackPanel>
 
                                 <StackPanel Grid.Row="1" Grid.Column="1" Margin="5,0,0,8">
-                                    <TextBlock Text="Жири" FontWeight="Bold" Margin="0,0,0,3"/>
+                                    <TextBlock Text="{translations:Txt lblFats}" FontWeight="Bold" Margin="0,0,0,3"/>
                                     <TextBlock Text="{Binding Recipe.NutritionInfo.TotalFat}" 
                                              FontSize="14" Foreground="#666"/>
                                 </StackPanel>
 
                                 <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,5,8">
-                                    <TextBlock Text="Вуглеводи" FontWeight="Bold" Margin="0,0,0,3"/>
+                                    <TextBlock Text="{translations:Txt lblCarbohydrates}" FontWeight="Bold" Margin="0,0,0,3"/>
                                     <TextBlock Text="{Binding Recipe.NutritionInfo.TotalCarbohydrate}" 
                                              FontSize="14" Foreground="#666"/>
                                 </StackPanel>
 
                                 <StackPanel Grid.Row="2" Grid.Column="1" Margin="5,0,0,8">
-                                    <TextBlock Text="Клітковина" FontWeight="Bold" Margin="0,0,0,3"/>
+                                    <TextBlock Text="{translations:Txt lblFiber}" FontWeight="Bold" Margin="0,0,0,3"/>
                                     <TextBlock Text="{Binding Recipe.NutritionInfo.DietaryFiber}" 
                                              FontSize="14" Foreground="#666"/>
                                 </StackPanel>
@@ -366,10 +327,9 @@
                         </StackPanel>
                     </Border>
 
-                    <!-- Категорії -->
                     <Border Style="{StaticResource CardStyle}" Padding="25">
                         <StackPanel>
-                            <TextBlock Text="🏷️ Категорії" Style="{StaticResource SectionHeaderStyle}"/>
+                            <TextBlock Text="{translations:Txt lblCategories}" Style="{StaticResource SectionHeaderStyle}"/>
 
                             <ItemsControl ItemsSource="{Binding Recipe.RecipeCategories}">
                                 <ItemsControl.ItemsPanel>
@@ -394,13 +354,10 @@
                     </Border>
                 </StackPanel>
 
-                <!-- Права колонка: Інструкції + Додаткова інформація -->
                 <StackPanel Grid.Column="1" Margin="10,0,0,0">
-
-                    <!-- Інструкції приготування -->
                     <Border Style="{StaticResource CardStyle}" Padding="25">
                         <StackPanel>
-                            <TextBlock Text="👨‍🍳 Інструкції приготування" Style="{StaticResource SectionHeaderStyle}"/>
+                            <TextBlock Text="{translations:Txt lblCookingInstructions}" Style="{StaticResource SectionHeaderStyle}"/>
 
                             <ItemsControl ItemsSource="{Binding Recipe.InstructionSteps}">
                                 <ItemsControl.ItemTemplate>
@@ -417,36 +374,34 @@
                                                     <ColumnDefinition Width="*"/>
                                                 </Grid.ColumnDefinitions>
 
-                                                <!-- Номер кроку -->
                                                 <Border Grid.Column="0" 
                                                         Background="#FF6B6B" 
                                                         CornerRadius="20" 
                                                         Width="35" Height="35" 
                                                         Margin="0,0,15,0">
                                                     <TextBlock Text="{Binding StepNumber}" 
-                                                             Foreground="White" 
-                                                             FontWeight="Bold" 
-                                                             HorizontalAlignment="Center" 
-                                                             VerticalAlignment="Center"/>
+                                                               Foreground="White" 
+                                                               FontWeight="Bold" 
+                                                               HorizontalAlignment="Center" 
+                                                               VerticalAlignment="Center"/>
                                                 </Border>
 
-                                                <!-- Опис кроку - редагується -->
                                                 <TextBlock Grid.Column="1" 
-                                                         Text="{Binding Description}" 
-                                                         TextWrapping="Wrap" 
-                                                         FontSize="15" 
-                                                         LineHeight="24" 
-                                                         VerticalAlignment="Top"
-                                                         Visibility="{Binding DataContext.IsEditMode, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource InverseBooleanToVisibilityConverter}}"/>
+                                                           Text="{Binding Description}" 
+                                                           TextWrapping="Wrap" 
+                                                           FontSize="15" 
+                                                           LineHeight="24" 
+                                                           VerticalAlignment="Top"
+                                                           Visibility="{Binding DataContext.IsEditMode, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource InverseBooleanToVisibilityConverter}}"/>
 
                                                 <TextBox Grid.Column="1" 
-                                                       Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" 
-                                                       TextWrapping="Wrap" 
-                                                       FontSize="15" 
-                                                       AcceptsReturn="True"
-                                                       MinHeight="50"
-                                                       VerticalAlignment="Top"
-                                                       Visibility="{Binding DataContext.IsEditMode, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                                                         Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" 
+                                                         TextWrapping="Wrap" 
+                                                         FontSize="15" 
+                                                         AcceptsReturn="True"
+                                                         MinHeight="50"
+                                                         VerticalAlignment="Top"
+                                                         Visibility="{Binding DataContext.IsEditMode, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource BooleanToVisibilityConverter}}"/>
                                             </Grid>
                                         </Border>
                                     </DataTemplate>
@@ -455,11 +410,9 @@
                         </StackPanel>
                     </Border>
 
-                    <!-- Додаткові фото -->
                     <Border Style="{StaticResource CardStyle}" Padding="25">
                         <StackPanel>
-                            <TextBlock Text="📸 Додаткові фото" Style="{StaticResource SectionHeaderStyle}"/>
-
+                            <TextBlock Text="{translations:Txt lblAdditionalPhotos}" Style="{StaticResource SectionHeaderStyle}"/>
                             <ItemsControl ItemsSource="{Binding Recipe.Photos}">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>
@@ -485,54 +438,57 @@
                         </StackPanel>
                     </Border>
 
-                    <!-- Нотатки та додаткова інформація -->
                     <Border Style="{StaticResource CardStyle}" Padding="25">
                         <StackPanel>
-                            <TextBlock Text="📝 Додаткова інформація" Style="{StaticResource SectionHeaderStyle}"/>
+                            <TextBlock Text="{translations:Txt lblAdditionalInformation}" Style="{StaticResource SectionHeaderStyle}"/>
 
-                            <TextBlock Text="Опис:" FontWeight="Bold" Margin="0,0,0,5"/>
+                            <TextBlock Text="{translations:Txt lblDescription}" 
+                                       FontWeight="Bold" 
+                                       Margin="0,0,0,5"/>
                             <TextBlock Text="{Binding Recipe.Description}" 
-                                     TextWrapping="Wrap" 
-                                     Margin="0,0,0,15" 
-                                     FontSize="14" 
-                                     LineHeight="20"
-                                     Visibility="{Binding IsEditMode, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=Inverted}"/>
+                                       TextWrapping="Wrap" 
+                                       Margin="0,0,0,15" 
+                                       FontSize="14" 
+                                       LineHeight="20"
+                                       Visibility="{Binding IsEditMode, Converter={StaticResource InverseBooleanToVisibilityConverter}}"/>
                             <TextBox Text="{Binding Recipe.Description, UpdateSourceTrigger=PropertyChanged}" 
-                                   TextWrapping="Wrap" 
-                                   Margin="0,0,0,15" 
-                                   FontSize="14" 
-                                   AcceptsReturn="True"
-                                   MinHeight="60"
-                                   Style="{StaticResource EditTextBoxStyle}"
-                                   Visibility="{Binding IsEditMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
-
-                            <TextBlock Text="Нотатки:" FontWeight="Bold" Margin="0,0,0,5"/>
-                            <TextBlock Text="{Binding Recipe.Notes}" 
                                      TextWrapping="Wrap" 
                                      Margin="0,0,0,15" 
                                      FontSize="14" 
-                                     LineHeight="20" 
-                                     FontStyle="Italic"
-                                     Visibility="{Binding IsEditMode, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=Inverted}"/>
-                            <TextBox Text="{Binding Recipe.Notes, UpdateSourceTrigger=PropertyChanged}" 
-                                   TextWrapping="Wrap" 
-                                   Margin="0,0,0,15" 
-                                   FontSize="14" 
-                                   AcceptsReturn="True"
-                                   MinHeight="60"
-                                   FontStyle="Italic"
-                                   Style="{StaticResource EditTextBoxStyle}"
-                                   Visibility="{Binding IsEditMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                                     AcceptsReturn="True"
+                                     MinHeight="60"
+                                     Style="{StaticResource EditTextBoxStyle}"
+                                     Visibility="{Binding IsEditMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
 
-                            <TextBlock Text="Джерело:" FontWeight="Bold" Margin="0,0,0,5"/>
-                            <TextBlock Text="{Binding Recipe.Source}" 
+                            <TextBlock Text="{translations:Txt msgNotes}" 
+                                       FontWeight="Bold" 
+                                       Margin="0,0,0,5"/>
+                            <TextBlock Text="{Binding Recipe.Notes}" 
+                                       TextWrapping="Wrap" 
+                                       Margin="0,0,0,15" 
+                                       FontSize="14" 
+                                       LineHeight="20" 
+                                       FontStyle="Italic"
+                                       Visibility="{Binding IsEditMode, Converter={StaticResource InverseBooleanToVisibilityConverter}}"/>
+                            <TextBox Text="{Binding Recipe.Notes, UpdateSourceTrigger=PropertyChanged}" 
+                                     TextWrapping="Wrap" 
+                                     Margin="0,0,0,15" 
                                      FontSize="14" 
-                                     Foreground="#666"
-                                     Visibility="{Binding IsEditMode, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=Inverted}"/>
+                                     AcceptsReturn="True"
+                                     MinHeight="60"
+                                     FontStyle="Italic"
+                                     Style="{StaticResource EditTextBoxStyle}"
+                                     Visibility="{Binding IsEditMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+
+                            <TextBlock Text="{translations:Txt msgSource}" FontWeight="Bold" Margin="0,0,0,5"/>
+                            <TextBlock Text="{Binding Recipe.Source}" 
+                                       FontSize="14" 
+                                       Foreground="#666"
+                                       Visibility="{Binding IsEditMode, Converter={StaticResource InverseBooleanToVisibilityConverter}}"/>
                             <TextBox Text="{Binding Recipe.Source, UpdateSourceTrigger=PropertyChanged}" 
-                                   FontSize="14" 
-                                   Style="{StaticResource EditTextBoxStyle}"
-                                   Visibility="{Binding IsEditMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                                     FontSize="14" 
+                                     Style="{StaticResource EditTextBoxStyle}"
+                                     Visibility="{Binding IsEditMode, Converter={StaticResource BooleanToVisibilityConverter}}"/>
                         </StackPanel>
                     </Border>
                 </StackPanel>

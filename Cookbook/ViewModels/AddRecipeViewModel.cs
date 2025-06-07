@@ -1,13 +1,11 @@
-﻿using System.Collections.ObjectModel;
+﻿using Cookbook.Dao;
+using Cookbook.EventAggregator;
 using Cookbook.Models;
-using Cookbook.Models.Enums;
 using Cookbook.Services;
+using Microsoft.Win32;
+using System.Collections.ObjectModel;
 using System.Globalization;
 using System.IO;
-using System.Text.RegularExpressions;
-using Cookbook.Dao;
-using Cookbook.EventAggregator;
-using Microsoft.Win32;
 
 namespace Cookbook.ViewModels;
 
@@ -18,8 +16,6 @@ public class AddRecipeViewModel : BindableBase
 	private readonly INavigationService _navigationService;
 	private readonly IUserDao _userDao;
 	private readonly IUserService _userService;
-
-	private User _currentUser;
 
 	private string? _saturatedFat;
 	public string? SaturatedFat
@@ -98,7 +94,6 @@ public class AddRecipeViewModel : BindableBase
 		set => SetProperty(ref _source, value);
 	}
 
-
 	private string? _title;
 	public string? Title
 	{
@@ -106,8 +101,25 @@ public class AddRecipeViewModel : BindableBase
 		set => SetProperty(ref _title, value);
 	}
 
-	private Courses _selectedCourse;
-	public Courses SelectedCourse
+	private List<string> _courses =
+	[
+		LanguageTranslation.Translations.Instance.Translate("categoryAppetizer"),
+		LanguageTranslation.Translations.Instance.Translate("categoryBeverage"),
+		LanguageTranslation.Translations.Instance.Translate("categoryBreakfast"),
+		LanguageTranslation.Translations.Instance.Translate("categoryBrunch"),
+		LanguageTranslation.Translations.Instance.Translate("categoryDessert"),
+		LanguageTranslation.Translations.Instance.Translate("categoryMainDish"),
+		LanguageTranslation.Translations.Instance.Translate("categorySideDish"),
+		LanguageTranslation.Translations.Instance.Translate("categorySnack")
+	];
+	public List<string> Courses
+	{
+		get => _courses;
+		set => SetProperty(ref _courses, value);
+	}
+
+	private string _selectedCourse;
+	public string SelectedCourse
 	{
 		get => _selectedCourse;
 		set => SetProperty(ref _selectedCourse, value);
@@ -182,6 +194,23 @@ public class AddRecipeViewModel : BindableBase
 		RemovePhotoCommand = new DelegateCommand<RecipePhotoViewModel>(RemovePhoto);
 		MovePhotoUpCommand = new DelegateCommand<RecipePhotoViewModel>(MovePhotoUp);
 		MovePhotoDownCommand = new DelegateCommand<RecipePhotoViewModel>(MovePhotoDown);
+
+		_eventAggregator.GetEvent<LanguageChangedEvent>().Subscribe(OnLanguageChanged);
+	}
+
+	private void OnLanguageChanged()
+	{
+		Courses = 
+		[
+			LanguageTranslation.Translations.Instance.Translate("categoryAppetizer"),
+			LanguageTranslation.Translations.Instance.Translate("categoryBeverage"),
+			LanguageTranslation.Translations.Instance.Translate("categoryBreakfast"),
+			LanguageTranslation.Translations.Instance.Translate("categoryBrunch"),
+			LanguageTranslation.Translations.Instance.Translate("categoryDessert"),
+			LanguageTranslation.Translations.Instance.Translate("categoryMainDish"),
+			LanguageTranslation.Translations.Instance.Translate("categorySideDish"),
+			LanguageTranslation.Translations.Instance.Translate("categorySnack")
+		];
 	}
 
 	public DelegateCommand<RecipePhotoViewModel> MovePhotoDownCommand { get; }
@@ -472,7 +501,7 @@ public class AddRecipeViewModel : BindableBase
 
 		PreparationTime = DateTime.Today.AddHours(0);
 		CookingTime = DateTime.Today.AddHours(0);
-		SelectedCourse = Courses.MainDish;
+		//SelectedCourse = LanguageTranslation.Translations.Instance.Translate("categoryMainDish");
 	}
 	private Guid GetCurrentUserId()
 	{
@@ -488,8 +517,7 @@ public class AddRecipeViewModel : BindableBase
 	{
 		var recipePhotos = new List<RecipePhoto>();
 		var photosDirectory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Cookbook", "Photos");
-
-		// Створюємо папку, якщо її немає
+		
 		if (!Directory.Exists(photosDirectory))
 		{
 			Directory.CreateDirectory(photosDirectory);
@@ -499,12 +527,10 @@ public class AddRecipeViewModel : BindableBase
 		{
 			try
 			{
-				// Генеруємо унікальне ім'я файлу
 				var fileExtension = Path.GetExtension(photoViewModel.FilePath);
 				var newFileName = $"{recipeId}_{Guid.NewGuid()}{fileExtension}";
 				var destinationPath = Path.Combine(photosDirectory, newFileName);
 
-				// Копіюємо файл
 				File.Copy(photoViewModel.FilePath, destinationPath, true);
 
 				var recipePhoto = new RecipePhoto

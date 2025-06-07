@@ -2,6 +2,7 @@
 using System.Windows;
 using ControlzEx.Theming;
 using Cookbook.Dao;
+using Cookbook.EventAggregator;
 using Cookbook.Helpers;
 using Cookbook.Models;
 using LanguageTranslation;
@@ -12,6 +13,7 @@ public class SettingsViewModel : BindableBase
 {
 	private readonly ITranslationsDao _translationsDao;
 	private readonly ISettingsDao _settingsDao;
+	private readonly IEventAggregator _eventAggregator;
 	private readonly Settings? _settings;
 
 	#region public List<string> AvailableLanguages
@@ -49,6 +51,7 @@ public class SettingsViewModel : BindableBase
 					select s).FirstOrDefault();
 				Translations.Instance.CurrentLanguage = culture!;
 				_translationsDao.SaveLanguage(culture!);
+				_eventAggregator.GetEvent<LanguageChangedEvent>().Publish();
 			}
 		}
 	}
@@ -79,10 +82,11 @@ public class SettingsViewModel : BindableBase
 
 	#endregion
 
-	public SettingsViewModel(ITranslationsDao translationsDao, ISettingsDao settingsDao)
+	public SettingsViewModel(ITranslationsDao translationsDao, ISettingsDao settingsDao, IEventAggregator eventAggregator)
 	{
 		_translationsDao                                   = translationsDao;
 		_settingsDao                                       = settingsDao;
+		_eventAggregator = eventAggregator;
 		_settings = _settingsDao.Read();
 		IsDarkModeOn = _settings.IsDarkModeOn;
 		var culture                                  = _translationsDao.LoadLanguage();

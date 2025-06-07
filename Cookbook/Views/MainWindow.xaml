@@ -6,14 +6,15 @@
                       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
                       xmlns:viewModels="clr-namespace:Cookbook.ViewModels"
-                      xmlns:views="clr-namespace:Cookbook.Views"
                       xmlns:icons="http://metro.mahapps.com/winfx/xaml/iconpacks"
                       xmlns:behaviors="http://schemas.microsoft.com/xaml/behaviors"
+                      xmlns:translations="clr-namespace:LanguageTranslation;assembly=LanguageTranslation"
                       mc:Ignorable="d"
                       Height="450" Width="800"
                       prism:ViewModelLocator.AutoWireViewModel="True"
                       WindowStartupLocation="CenterScreen"
                       WindowState="Maximized"
+                      Icon="pack://application:,,,/Resources/app-logo.png"
                       d:DataContext="{d:DesignInstance viewModels:MainWindowViewModel}">
 
     <behaviors:Interaction.Triggers>
@@ -67,7 +68,8 @@
                 <controls:HamburgerMenuItemCollection>
                     <controls:HamburgerMenuIconItem Tag="AddRecipe"
                                                     Command="{Binding NavigateCommand}"
-                                                    CommandParameter="AddRecipeView">
+                                                    CommandParameter="AddRecipeView"
+                                                    Label="{translations:Txt lblNewRecipe}">
                         <controls:HamburgerMenuIconItem.Icon>
                             <icons:PackIconMaterial Kind="Plus" 
                                         Width="20" 
@@ -76,13 +78,11 @@
                                         HorizontalAlignment="Center" 
                                         Margin="{StaticResource Margin}"/>
                         </controls:HamburgerMenuIconItem.Icon>
-                        <controls:HamburgerMenuIconItem.Label>
-                            New Recipe
-                        </controls:HamburgerMenuIconItem.Label>
                     </controls:HamburgerMenuIconItem>
                     <controls:HamburgerMenuIconItem Tag="Home"
                                                     Command="{Binding NavigateCommand}"
-                                                    CommandParameter="HomeView">
+                                                    CommandParameter="HomeView"
+                                                    Label="{translations:Txt lblHome}">
                         <controls:HamburgerMenuIconItem.Icon>
                             <icons:PackIconMaterial Kind="Home" 
                                         Width="20"
@@ -91,13 +91,11 @@
                                         HorizontalAlignment="Center" 
                                         Margin="{StaticResource Margin}"/>
                         </controls:HamburgerMenuIconItem.Icon>
-                        <controls:HamburgerMenuIconItem.Label>
-                            Home
-                        </controls:HamburgerMenuIconItem.Label>
                     </controls:HamburgerMenuIconItem>
                     <controls:HamburgerMenuIconItem Tag="Account"
                                                     Command="{Binding NavigateCommand}"
-                                                    CommandParameter="AccountView">
+                                                    CommandParameter="AccountView"
+                                                    Label="{translations:Txt lblAccount}">
                         <controls:HamburgerMenuIconItem.Icon>
                             <icons:PackIconMaterial Kind="Account" 
                                         Width="20" 
@@ -106,13 +104,11 @@
                                         HorizontalAlignment="Center" 
                                         Margin="{StaticResource Margin}"/>
                         </controls:HamburgerMenuIconItem.Icon>
-                        <controls:HamburgerMenuIconItem.Label>
-                            Account
-                        </controls:HamburgerMenuIconItem.Label>
                     </controls:HamburgerMenuIconItem>
                     <controls:HamburgerMenuIconItem Tag="Account"
                                                     Command="{Binding NavigateCommand}"
-                                                    CommandParameter="CookbooksView">
+                                                    CommandParameter="CookbooksView"
+                                                    Label="{translations:Txt lblCookbooks}">
                         <controls:HamburgerMenuIconItem.Icon>
                             <icons:PackIconMaterial Kind="BookOpen" 
                                                     Width="20" 
@@ -121,16 +117,13 @@
                                                     HorizontalAlignment="Center" 
                                                     Margin="{StaticResource Margin}"/>
                         </controls:HamburgerMenuIconItem.Icon>
-                        <controls:HamburgerMenuIconItem.Label>
-                            Cookbooks
-                        </controls:HamburgerMenuIconItem.Label>
                     </controls:HamburgerMenuIconItem>
                 </controls:HamburgerMenuItemCollection>
             </controls:HamburgerMenu.ItemsSource>
 
             <controls:HamburgerMenu.OptionsItemsSource>
                 <controls:HamburgerMenuItemCollection>
-                    <controls:HamburgerMenuIconItem Tag="Help"
+                    <!--<controls:HamburgerMenuIconItem Tag="Help"
                                                     Command="{Binding NavigateCommand}"
                                                     CommandParameter="HelpView">
                         <controls:HamburgerMenuIconItem.Icon>
@@ -144,10 +137,11 @@
                         <controls:HamburgerMenuIconItem.Label>
                             Help
                         </controls:HamburgerMenuIconItem.Label>
-                    </controls:HamburgerMenuIconItem>
+                    </controls:HamburgerMenuIconItem>-->
                     <controls:HamburgerMenuIconItem Tag="Settings"
                                                     Command="{Binding NavigateCommand}"
-                                                    CommandParameter="SettingsView">
+                                                    CommandParameter="SettingsView"
+                                                    Label="{translations:Txt lblSettings}">
                         <controls:HamburgerMenuIconItem.Icon>
                             <icons:PackIconMaterial Kind="Cog" 
                                                     Width="20" 
@@ -156,9 +150,6 @@
                                                     HorizontalAlignment="Center" 
                                                     Margin="{StaticResource Margin}"/>
                         </controls:HamburgerMenuIconItem.Icon>
-                        <controls:HamburgerMenuIconItem.Label>
-                            Settings
-                        </controls:HamburgerMenuIconItem.Label>
                     </controls:HamburgerMenuIconItem>
                 </controls:HamburgerMenuItemCollection>
             </controls:HamburgerMenu.OptionsItemsSource>

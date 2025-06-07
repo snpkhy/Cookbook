@@ -3,6 +3,7 @@ using Cookbook.Models;
 using Cookbook.Services;
 using MahApps.Metro.Controls.Dialogs;
 using System.Windows;
+using LanguageTranslation; // Add this using directive for Translations
 
 namespace Cookbook.ViewModels
 {
@@ -67,8 +68,8 @@ namespace Cookbook.ViewModels
 			{
 				var result = await _dialogCoordinator.ShowMessageAsync(
 					this,
-					"Підтвердження видалення",
-					$"Ви впевнені, що хочете видалити рецепт \"{recipe.Name}\"?\nЦю дію неможливо скасувати.",
+					Translations.Instance.Translate("lblDeleteConfirmation"),
+					string.Format(Translations.Instance.Translate("msgDeleteRecipeConfirmationCourse"), recipe.Name),
 					MessageDialogStyle.AffirmativeAndNegative);
 
 				if (result != MessageDialogResult.Affirmative)
@@ -85,15 +86,15 @@ namespace Cookbook.ViewModels
 
 					await _dialogCoordinator.ShowMessageAsync(
 						this,
-						"Успіх",
-						$"Рецепт \"{recipe.Name}\" успішно видалено.");
+						Translations.Instance.Translate("lblSuccess"),
+						string.Format(Translations.Instance.Translate("msgRecipeDeletedSuccessConfirm"), recipe.Name));
 				}
 				else
 				{
 					await _dialogCoordinator.ShowMessageAsync(
 						this,
-						"Помилка",
-						"Не вдалося видалити рецепт. Спробуйте ще раз.");
+						Translations.Instance.Translate("lblError"),
+						Translations.Instance.Translate("msgDeleteRecipeFailed"));
 				}
 			}
 			catch (Exception ex)
@@ -102,8 +103,8 @@ namespace Cookbook.ViewModels
 
 				await _dialogCoordinator.ShowMessageAsync(
 					this,
-					"Помилка",
-					$"Помилка при видаленні рецепта: {ex.Message}");
+					Translations.Instance.Translate("lblError"),
+					string.Format(Translations.Instance.Translate("msgDeleteRecipeErrorGeneric"), ex.Message));
 			}
 			finally
 			{
@@ -135,6 +136,10 @@ namespace Cookbook.ViewModels
 			catch (Exception ex)
 			{
 				System.Diagnostics.Debug.WriteLine($"Error loading recipes: {ex.Message}");
+				await _dialogCoordinator.ShowMessageAsync(
+					this,
+					Translations.Instance.Translate("lblError"),
+					string.Format(Translations.Instance.Translate("msgLoadingRecipesError"), ex.Message));
 			}
 			finally
 			{

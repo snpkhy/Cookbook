@@ -49,9 +49,9 @@
         <StackPanel Grid.Row="1"
                     Style="{StaticResource StackPanelStyle}"
                     Orientation="Horizontal">
-            <controls:ToggleSwitch Header="Dark mode"
-                                   OffContent="Off"
-                                   OnContent="On"
+            <controls:ToggleSwitch Header="{translations:Txt lblDarkMode}"
+                                   OffContent="{translations:Txt lblOff}"
+                                   OnContent="{translations:Txt lblOn}"
                                    Margin="5"
                                    IsOn="{Binding IsDarkModeOn}">
             </controls:ToggleSwitch>

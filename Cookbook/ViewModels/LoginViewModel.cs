@@ -73,13 +73,15 @@ public class LoginViewModel : BindableBase, IDialogAware
 		{
 			if (string.IsNullOrWhiteSpace(Email))
 			{
-				await _dialogCoordinator.ShowMessageAsync(this, "Помилка", "Введіть email");
+				await _dialogCoordinator.ShowMessageAsync(this, LanguageTranslation.Translations.Instance.Translate("lblError"),
+														   LanguageTranslation.Translations.Instance.Translate("msgEnterEmail"));
 				return;
 			}
 
 			if (string.IsNullOrWhiteSpace(Password))
 			{
-				await _dialogCoordinator.ShowMessageAsync(this, "Помилка", "Введіть пароль");
+				await _dialogCoordinator.ShowMessageAsync(this, LanguageTranslation.Translations.Instance.Translate("lblError"),
+														   LanguageTranslation.Translations.Instance.Translate("msgEnterPassword"));
 				return;
 			}
 
@@ -87,27 +89,30 @@ public class LoginViewModel : BindableBase, IDialogAware
 
 			if (user == null)
 			{
-				await _dialogCoordinator.ShowMessageAsync(this, "Помилка входу",
-					"Користувача з таким email не знайдено");
+				await _dialogCoordinator.ShowMessageAsync(this, LanguageTranslation.Translations.Instance.Translate("lblLoginError"),
+					LanguageTranslation.Translations.Instance.Translate("msgUserNotFound"));
 				return;
 			}
 
 			if (!VerifyPassword(Password, user.Password))
 			{
-				await _dialogCoordinator.ShowMessageAsync(this, "Помилка входу", "Невірний пароль");
+				await _dialogCoordinator.ShowMessageAsync(this, LanguageTranslation.Translations.Instance.Translate("lblLoginError"),
+														   LanguageTranslation.Translations.Instance.Translate("msgWrongPassword"));
 				return;
 			}
 
 			if (!user.IsActive)
 			{
-				await _dialogCoordinator.ShowMessageAsync(this, "Помилка входу", "Акаунт деактивовано");
+				await _dialogCoordinator.ShowMessageAsync(this, LanguageTranslation.Translations.Instance.Translate("lblLoginError"),
+														   LanguageTranslation.Translations.Instance.Translate("msgAccountDeactivated"));
 				return;
 			}
 
 			user.LastLoginAt = DateTime.Now;
 			await _userService.UpdateUserAsync(user);
 
-			await _dialogCoordinator.ShowMessageAsync(this, "Успіх", $"Ласкаво просимо, {GetDisplayName(user)}!");
+			await _dialogCoordinator.ShowMessageAsync(this, LanguageTranslation.Translations.Instance.Translate("lblSuccess"),
+													   string.Format(LanguageTranslation.Translations.Instance.Translate("msgWelcomeUser"), GetDisplayName(user)));
 
 			//var parameters = new DialogParameters
 			//{
@@ -124,7 +129,8 @@ public class LoginViewModel : BindableBase, IDialogAware
 		}
 		catch (Exception ex)
 		{
-			await _dialogCoordinator.ShowMessageAsync(this, "Помилка", $"Помилка входу: {ex.Message}");
+			await _dialogCoordinator.ShowMessageAsync(this, LanguageTranslation.Translations.Instance.Translate("lblError"),
+													   string.Format(LanguageTranslation.Translations.Instance.Translate("msgLoginErrorGeneric"), ex.Message));
 			System.Diagnostics.Debug.WriteLine($"Login error: {ex}");
 		}
 	}

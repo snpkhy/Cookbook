@@ -81,7 +81,12 @@ namespace Cookbook.Services
 				if (existingUser != null)
 					throw new InvalidOperationException("Користувач з таким email вже існує");
 
+				//string userPass = user.Password;
+				//string encryptedUserPass = Cryptography.Encrypt(userPass);
+				//string decryptedUserPass = Cryptography.Decrypt(userPass);
+
 				user.Password = Cryptography.Encrypt(user.Password);
+
 				user.Id = Guid.NewGuid();
 
 				_context.Users.Add(user);

@@ -16,6 +16,6 @@ namespace Cookbook.Services
 		Task<Recipe> UpdateRecipeAsync(Recipe recipe);
 		Task<bool> DeleteRecipeAsync(Guid id);
 		Task<Ingredient> GetOrCreateIngredientAsync(string name);
-		Task<List<Recipe>> GetRecipesByCourseAsync(Courses course);
+		Task<List<Recipe>> GetRecipesByCourseAsync(string course);
 	}
 }

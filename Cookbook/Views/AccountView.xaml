@@ -12,6 +12,7 @@
              xmlns:controls="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:viewModels="clr-namespace:Cookbook.ViewModels"
              prism:ViewModelLocator.AutoWireViewModel="True"
+             xmlns:translations="clr-namespace:LanguageTranslation;assembly=LanguageTranslation"
              xmlns:views="clr-namespace:Cookbook.Views"
              d:DataContext="{d:DesignInstance viewModels:AccountViewModel}"
              mc:Ignorable="d" 
@@ -184,7 +185,7 @@
         <TextBox Grid.Row="2"
                  Grid.Column="0"
                  Grid.ColumnSpan="2"
-                 controls:TextBoxHelper.Watermark="Tell us a little about yourself: your interests, skills, or what you do."
+                 controls:TextBoxHelper.Watermark="{translations:Txt msgBio}"
                  Style="{StaticResource TextBoxStyle}"
                  VerticalAlignment="Stretch"
                  AcceptsReturn="True"
@@ -212,7 +213,7 @@
                                             HorizontalAlignment="Center"
                                             Margin="{StaticResource Margin}"/>
                     <TextBlock Style="{StaticResource TextBlockStyle}"
-                               Text="Log out"/>
+                               Text="{translations:Txt lblLogOut}"/>
                 </StackPanel>
             </Button>
             <Button Grid.Column="1" 
@@ -227,7 +228,7 @@
                                             VerticalAlignment="Center"
                                             HorizontalAlignment="Center"/>
                     <TextBlock Style="{StaticResource TextBlockStyle}"
-                               Text="Delete account"/>
+                               Text="{translations:Txt lblDeleteAccount}"/>
                 </StackPanel>
             </Button>
         </Grid>
@@ -258,7 +259,7 @@
                     Style="{StaticResource StackPanelStyle}"
                     Orientation="Vertical">
                     <TextBlock Style="{StaticResource TextBlockStyle}"
-                       Text="First name"
+                       Text="{translations:Txt lblFirstName}"
                        HorizontalAlignment="Left"/>
                     <TextBox Style="{StaticResource TextBoxStyle}"
                              Text="{Binding FirstName}"/>
@@ -268,7 +269,7 @@
                     Style="{StaticResource StackPanelStyle}"
                     Orientation="Vertical">
                     <TextBlock Style="{StaticResource TextBlockStyle}"
-                       Text="Last name"
+                       Text="{translations:Txt lblLastName}"
                        HorizontalAlignment="Left"/>
                     <TextBox Style="{StaticResource TextBoxStyle}"
                              Text="{Binding LastName}"/>
@@ -279,7 +280,7 @@
                             Style="{StaticResource StackPanelStyle}"
                             Orientation="Vertical">
                     <TextBlock Style="{StaticResource TextBlockStyle}"
-                               Text="Email address"
+                               Text="{translations:Txt lblEmailAddress}"
                                HorizontalAlignment="Left"/>
                     <TextBox Style="{StaticResource TextBoxStyle}"
                              Text="{Binding Email}"/>
@@ -291,7 +292,7 @@
                             Orientation="Vertical">
                     <TextBlock Style="{StaticResource TextBlockStyle}"
                                HorizontalAlignment="Left"
-                               Text="Date of birth"/>
+                               Text="{translations:Txt lblDateOfBirth}"/>
                     <DatePicker FontSize="16"
                                 Margin="{StaticResource Margin}"
                                 SelectedDate="{Binding Birthday}"/>
@@ -302,7 +303,7 @@
                             Orientation="Vertical"
                             Style="{StaticResource StackPanelStyle}">
                     <TextBlock Style="{StaticResource TextBlockStyle}"
-                               Text="Gender"
+                               Text="{translations:Txt lblGender}"
                                HorizontalAlignment="Left"/>
                     <ItemsControl ItemsSource="{Binding Source={x:Type enums:Gender}, Converter={StaticResource GenderToItemsSourceConverter}}">
                         <ItemsControl.ItemsPanel>
@@ -332,7 +333,7 @@
                     Grid.ColumnSpan="2"
                     Orientation="Vertical"
                     Style="{StaticResource StackPanelStyle}">
-                    <TextBlock Text="Password"
+                    <TextBlock Text="{translations:Txt lblPassword}"
                        Style="{StaticResource TextBlockStyle}"
                        HorizontalAlignment="Left"/>
                     <TextBox Style="{StaticResource TextBoxStyle}"

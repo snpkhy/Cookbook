@@ -16,9 +16,16 @@ namespace Cookbook.Services
 
 		public async Task<Recipe> AddRecipeAsync(Recipe recipe)
 		{
-			_context.Recipes.Add(recipe);
-			await _context.SaveChangesAsync();
-			return recipe;
+			try
+			{
+				_context.Recipes.Add(recipe);
+				await _context.SaveChangesAsync();
+				return recipe;
+			}
+			catch (Exception ex)
+			{
+				throw ex;
+			}
 		}
 		public async Task<List<Recipe>> GetAllRecipesAsync()
 		{
@@ -71,7 +78,7 @@ namespace Cookbook.Services
 
 			return ingredient;
 		}
-		public async Task<List<Recipe>> GetRecipesByCourseAsync(Courses course)
+		public async Task<List<Recipe>> GetRecipesByCourseAsync(string course)
 		{
 			return await _context.Recipes
 				.Include(r => r.Photo)

@@ -7,16 +7,21 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using Cookbook.Dao;
+using Cookbook.Views;
+using MahApps.Metro.Controls.Dialogs;
+using LanguageTranslation; // Add this using directive for Translations
+using System; // Ensure System is included for Exception and Process
 
 namespace Cookbook.ViewModels
 {
 	public class NewCookbookViewModel : BindableBase, IDialogAware
 	{
-		private readonly IDialogService _dialogService;
+		private readonly IDialogService _dialogService; // This field is declared but not used, consider removing if not needed.
 		private readonly IUserService _userService;
 		private readonly IPdfService _pdfService;
 		private readonly IRecipeService _recipeService;
 		private readonly IUserDao _userDao;
+		private readonly IDialogCoordinator _dialogCoordinator;
 
 		private User _currentUser;
 
@@ -104,11 +109,11 @@ namespace Cookbook.ViewModels
 
 		private List<ColorScheme> _colorSchemes = new List<ColorScheme>
 		{
-			new ColorScheme { Name = "Класична", Primary = "#4A90E2", Secondary = "#F39C12" },
-			new ColorScheme { Name = "Природна", Primary = "#27AE60", Secondary = "#E67E22" },
-			new ColorScheme { Name = "Елегантна", Primary = "#8E44AD", Secondary = "#E74C3C" },
-			new ColorScheme { Name = "Мінімалістична", Primary = "#34495E", Secondary = "#95A5A6" },
-			new ColorScheme { Name = "Тепла", Primary = "#D35400", Secondary = "#F1C40F" }
+			new ColorScheme { Name = LanguageTranslation.Translations.Instance.Translate("lblClassic"), Primary = "#4A90E2", Secondary = "#F39C12" },
+			new ColorScheme { Name = LanguageTranslation.Translations.Instance.Translate("lblNatural"), Primary = "#27AE60", Secondary = "#E67E22" },
+			new ColorScheme { Name = LanguageTranslation.Translations.Instance.Translate("lblElegant"), Primary = "#8E44AD", Secondary = "#E74C3C" },
+			new ColorScheme { Name = LanguageTranslation.Translations.Instance.Translate("lblMinimalistic"), Primary = "#34495E", Secondary = "#95A5A6" },
+			new ColorScheme { Name = LanguageTranslation.Translations.Instance.Translate("lblWarm"), Primary = "#D35400", Secondary = "#F1C40F" }
 		};
 		public List<ColorScheme> ColorSchemes
 		{
@@ -196,11 +201,12 @@ namespace Cookbook.ViewModels
 			set => SetProperty(ref _selectedCookbookItem, value);
 		}
 
-		public NewCookbookViewModel(IUserService userService, IPdfService pdfService, IRecipeService recipeService, IUserDao userDao)
+		public NewCookbookViewModel(IUserService userService, IPdfService pdfService, IRecipeService recipeService, IUserDao userDao, IDialogCoordinator dialogCoordinator)
 		{
 			_userService = userService;
 			_pdfService = pdfService;
 			_userDao = userDao;
+			_dialogCoordinator = dialogCoordinator;
 
 			var currentUserId = _userDao.GetCurrentUserId();
 			if (currentUserId != Guid.Empty) _currentUser = _userService.GetUserByIdAsync(currentUserId).Result!;
@@ -262,13 +268,23 @@ namespace Cookbook.ViewModels
 		public DelegateCommand ChangeCoverPageLayoutCommand { get; private set; }
 		private void ChangeCoverPageLayout()
 		{
-			//todo: Відкрити діалог вибору макету обкладинки
+			//todo
+			CoverLayoutSelectionView dialog = new CoverLayoutSelectionView
+			{
+				DataContext = new CoverLayoutSelectionViewModel()
+			};
+			dialog.ShowDialog();
 		}
 
 		public DelegateCommand ChangeRecipePageLayoutCommand { get; private set; }
 		private void ChangeRecipePageLayout()
 		{
-			//todo: Відкрити діалог вибору макету сторінки рецепту
+			//todo
+			RecipeLayoutSelectionView dialog = new RecipeLayoutSelectionView
+			{
+				DataContext = new RecipeLayoutSelectionViewModel()
+			};
+			dialog.ShowDialog();
 		}
 
 		public DelegateCommand AddRecipesCommand { get; private set; }
@@ -291,7 +307,8 @@ namespace Cookbook.ViewModels
 			}
 			catch (Exception ex)
 			{
-				System.Diagnostics.Debug.WriteLine($"Помилка додавання рецептів: {ex.Message}");
+				await _dialogCoordinator.ShowMessageAsync(this, Translations.Instance.Translate("lblError"),
+					string.Format(Translations.Instance.Translate("msgAddRecipesError"), ex.Message));
 			}
 		}
 
@@ -301,7 +318,6 @@ namespace Cookbook.ViewModels
 			foreach (var recipe in FilteredRecipes)
 			{
 				recipe.IsSelected = true;
-				AddRecipeToBook(recipe.Recipe);
 			}
 
 			RefreshRecipeCounters();
@@ -322,8 +338,8 @@ namespace Cookbook.ViewModels
 		{
 			var chapterItem = new ChapterCookbookItem
 			{
-				Title = "Новий розділ",
-				Description = "Опис розділу",
+				Title = Translations.Instance.Translate("lblNewChapter"),
+				Description = Translations.Instance.Translate("lblChapterDescription"),
 				Order = CookbookItems.Count
 			};
 
@@ -336,8 +352,8 @@ namespace Cookbook.ViewModels
 		{
 			var textPageItem = new TextPageCookbookItem
 			{
-				Title = "Нова текстова сторінка",
-				Content = "Вміст сторінки",
+				Title = Translations.Instance.Translate("lblNewTextPage"),
+				Content = Translations.Instance.Translate("lblPageContent"),
 				Order = CookbookItems.Count
 			};
 
@@ -361,7 +377,8 @@ namespace Cookbook.ViewModels
 			}
 			catch (Exception ex)
 			{
-				System.Diagnostics.Debug.WriteLine($"Помилка попереднього перегляду: {ex.Message}");
+				await _dialogCoordinator.ShowMessageAsync(this, Translations.Instance.Translate("lblError"),
+					string.Format(Translations.Instance.Translate("msgPreviewError"), ex.Message));
 			}
 		}
 
@@ -375,7 +392,8 @@ namespace Cookbook.ViewModels
 			}
 			catch (Exception ex)
 			{
-				System.Diagnostics.Debug.WriteLine($"Помилка друку: {ex.Message}");
+				await _dialogCoordinator.ShowMessageAsync(this, Translations.Instance.Translate("lblError"),
+					string.Format(Translations.Instance.Translate("msgPrintingError"), ex.Message));
 			}
 		}
 
@@ -387,27 +405,26 @@ namespace Cookbook.ViewModels
 				var cookbook = CreateCookbookModel();
 				var pdfPath = await _pdfService.GenerateCookbookPdfAsync(cookbook);
 
-				System.Windows.MessageBox.Show($"PDF створено: {pdfPath}", "Успішно",
-					System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
+				await _dialogCoordinator.ShowMessageAsync(this, Translations.Instance.Translate("lblSuccess"),
+					string.Format(Translations.Instance.Translate("msgPdfCreatedSuccess"), pdfPath));
 			}
 			catch (Exception ex)
 			{
-				System.Diagnostics.Debug.WriteLine($"Помилка створення PDF: {ex.Message}");
-				System.Windows.MessageBox.Show($"Помилка створення PDF: {ex.Message}", "Помилка",
-					System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
+				await _dialogCoordinator.ShowMessageAsync(this, Translations.Instance.Translate("lblError"),
+					string.Format(Translations.Instance.Translate("msgCreatePdfError"), ex.Message));
 			}
 		}
 
 		public DelegateCommand ExportRecipesCommand { get; private set; }
 		private void ExportRecipes()
 		{
-			// TODO: Експорт рецептів в різні формати
+			//todo: Експорт рецептів в різні формати
 		}
 
 		public DelegateCommand SaveCommand { get; private set; }
 		private void Save()
 		{
-			// TODO: Зберегти книгу в базі даних або файл
+			//todo: Зберегти книгу в базі даних або файл
 			RequestClose?.Invoke(new DialogResult(ButtonResult.OK));
 		}
 
@@ -528,13 +545,23 @@ namespace Cookbook.ViewModels
 										 r.Summary?.Contains(SearchText, StringComparison.OrdinalIgnoreCase) == true);
 			}
 
-			if (!string.IsNullOrWhiteSpace(SelectedCategory) && SelectedCategory != "Всі категорії")
+			if (!string.IsNullOrWhiteSpace(SelectedCategory) && SelectedCategory != Translations.Instance.Translate("lblAllCategories"))
 			{
 				query = query.Where(r => r.RecipeCategories != null &&
 					r.RecipeCategories.Any(rc => rc.Category?.Name?.Equals(SelectedCategory, StringComparison.OrdinalIgnoreCase) == true));
 			}
 
-			var filteredList = query.Select(recipe => new SelectableRecipe(recipe)).ToList();
+			var filteredList = query.Select(recipe =>
+			{
+				var selectableRecipe = new SelectableRecipe(recipe);
+				selectableRecipe.PropertyChanged += OnSelectableRecipePropertyChanged;
+				return selectableRecipe;
+			}).ToList();
+
+			foreach (var oldRecipe in FilteredRecipes)
+			{
+				oldRecipe.PropertyChanged -= OnSelectableRecipePropertyChanged;
+			}
 
 			FilteredRecipes.Clear();
 			foreach (var item in filteredList)
@@ -545,21 +572,33 @@ namespace Cookbook.ViewModels
 			RefreshRecipeCounters();
 		}
 
+		private void OnSelectableRecipePropertyChanged(object sender, PropertyChangedEventArgs e)
+		{
+			if (e.PropertyName == nameof(SelectableRecipe.IsSelected))
+			{
+				RefreshRecipeCounters();
+
+				if (sender is SelectableRecipe selectableRecipe && selectableRecipe.IsSelected)
+				{
+					AddRecipeToBook(selectableRecipe.Recipe);
+				}
+			}
+		}
+
 		private void LoadSelectableRecipes()
 		{
+			foreach (var oldRecipe in FilteredRecipes)
+			{
+				oldRecipe.PropertyChanged -= OnSelectableRecipePropertyChanged;
+			}
+
 			FilteredRecipes.Clear();
 			if (AllRecipes != null)
 			{
 				foreach (var recipe in AllRecipes)
 				{
 					var selectableRecipe = new SelectableRecipe(recipe);
-					selectableRecipe.PropertyChanged += (s, e) =>
-					{
-						if (e.PropertyName == nameof(SelectableRecipe.IsSelected))
-						{
-							RefreshRecipeCounters();
-						}
-					};
+					selectableRecipe.PropertyChanged += OnSelectableRecipePropertyChanged;
 					FilteredRecipes.Add(selectableRecipe);
 				}
 			}
@@ -570,7 +609,7 @@ namespace Cookbook.ViewModels
 
 		private void LoadCategories()
 		{
-			var categories = new List<string> { "Всі категорії" };
+			var categories = new List<string> { Translations.Instance.Translate("lblAllCategories") };
 			if (AllRecipes != null)
 			{
 				var recipeCategories = AllRecipes
@@ -587,7 +626,7 @@ namespace Cookbook.ViewModels
 			Categories = categories;
 			if (string.IsNullOrEmpty(SelectedCategory))
 			{
-				SelectedCategory = "Всі категорії";
+				SelectedCategory = Translations.Instance.Translate("lblAllCategories");
 			}
 		}
 
@@ -601,10 +640,10 @@ namespace Cookbook.ViewModels
 		{
 			return new CookbookModel
 			{
-				Name = CookbookName ?? "Моя книга рецептів",
+				Name = CookbookName ?? Translations.Instance.Translate("msgMyRecipeBook"),
 				TableOfContent = SelectedTableContent,
 				PageNumber = SelectedPageNumber,
-				PageSize = SelectedPageSize ?? "A4 8.27\" x 11.69\"",
+				PageSize = SelectedPageSize ?? "A4 8.27\" x 11.69\"", // This can also be localized if needed
 				PageOrientation = SelectedPageOrientation,
 				PageMargin = SelectedPageMargins,
 				Items = CookbookItems.Select(vm => vm.Item).ToList(),
@@ -623,7 +662,7 @@ namespace Cookbook.ViewModels
 
 				if (!userRecipes.Any())
 				{
-					//todo
+					await _dialogCoordinator.ShowMessageAsync(this, Translations.Instance.Translate("lblInfo"), Translations.Instance.Translate("msgNoUserRecipes"));
 				}
 
 				UserRecipes.Clear();
@@ -639,7 +678,8 @@ namespace Cookbook.ViewModels
 			}
 			catch (Exception ex)
 			{
-				System.Diagnostics.Debug.WriteLine($"Помилка завантаження рецептів: {ex.Message}");
+				await _dialogCoordinator.ShowMessageAsync(this, Translations.Instance.Translate("lblError"),
+					string.Format(Translations.Instance.Translate("msgLoadingUserRecipesError"), ex.Message));
 			}
 		}
 
@@ -649,7 +689,13 @@ namespace Cookbook.ViewModels
 
 		public bool CanCloseDialog() => true;
 
-		public void OnDialogClosed() { }
+		public void OnDialogClosed()
+		{
+			foreach (var recipe in FilteredRecipes)
+			{
+				recipe.PropertyChanged -= OnSelectableRecipePropertyChanged;
+			}
+		}
 
 		public async void OnDialogOpened(IDialogParameters parameters)
 		{
@@ -664,7 +710,7 @@ namespace Cookbook.ViewModels
 
 		public event Action<IDialogResult> RequestClose;
 
-		public string Title => "Створення нової книги рецептів";
+		public string Title => Translations.Instance.Translate("lblCreateNewRecipeBookTitle");
 
 		#endregion
 	}

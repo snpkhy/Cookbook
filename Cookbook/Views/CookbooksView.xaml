@@ -6,6 +6,7 @@
              xmlns:prism="http://prismlibrary.com/"
              xmlns:viewModels="clr-namespace:Cookbook.ViewModels"
              xmlns:icons="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:translations="clr-namespace:LanguageTranslation;assembly=LanguageTranslation"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800"
              d:DataContext="{d:DesignInstance viewModels:CookbooksViewModel}"
@@ -29,7 +30,7 @@
 
         <TextBlock Grid.Row="0"
                    Style="{StaticResource TextBlockStyle}"
-                   Text="Cookbooks"
+                   Text="{translations:Txt lblCookbooks}"
                    HorizontalAlignment="Left"
                    FontSize="24"
                    Margin="20"/>
@@ -53,16 +54,16 @@
             <StackPanel Grid.Row="1"
                         Style="{StaticResource StackPanelStyle}">
                 <TextBlock Style="{StaticResource TextBlockStyle}"
-                           Text="Create a beautiful cookbook of your recipes for printing or sharing as a"/>
+                           Text="{translations:Txt msgCreateNewCookbookFirstMessage}"/>
                 <TextBlock Grid.Row="1"
                            Style="{StaticResource TextBlockStyle}"
-                           Text="PDF with cover page, table of contents , custom layouts and more."/>
+                           Text="{translations:Txt msgCreateNewCookbookSecondMessage}"/>
             </StackPanel>
             <Button Grid.Row="2"
                     Style="{StaticResource ButtonStyle}"
                     Command="{Binding CreateCookbookCommand}">
                 <TextBlock Style="{StaticResource TextBlockStyle}"
-                           Text="Create cookbook"></TextBlock>
+                           Text="{translations:Txt lblCreateCookbook}"></TextBlock>
             </Button>
         </Grid>
     </Grid>

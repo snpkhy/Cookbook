@@ -13,7 +13,8 @@
              prism:ViewModelLocator.AutoWireViewModel="True"
              d:DataContext="{d:DesignInstance viewModels:CoursesViewModel}"
              xmlns:dialog="clr-namespace:MahApps.Metro.Controls.Dialogs;assembly=MahApps.Metro"
-             dialog:DialogParticipation.Register="{Binding}">
+             dialog:DialogParticipation.Register="{Binding}"
+             xmlns:translations="clr-namespace:LanguageTranslation;assembly=LanguageTranslation">
 
     <UserControl.Resources>
         <ResourceDictionary>
@@ -147,7 +148,7 @@
         </Grid.RowDefinitions>
 
         <TextBlock Grid.Row="0" 
-                   Text="Рецепти" 
+                   Text="{translations:Txt lblRecipes}" 
                    Style="{StaticResource HeaderTextBlock}"
                    HorizontalAlignment="Left"
                    Margin="20,20,20,20"/>
@@ -164,7 +165,7 @@
                                             Height="16" 
                                             Margin="0,0,5,0"
                                             VerticalAlignment="Center"/>
-                    <TextBlock Text="Додати рецепт" 
+                    <TextBlock Text="{translations:Txt lblAddRecipe}" 
                                VerticalAlignment="Center"/>
                 </StackPanel>
             </Button>
@@ -178,7 +179,7 @@
                                             Height="16" 
                                             Margin="0,0,5,0"
                                             VerticalAlignment="Center"/>
-                    <TextBlock Text="Оновити"
+                    <TextBlock Text="{translations:Txt lblUpdate}"
                                VerticalAlignment="Center"/>
                 </StackPanel>
             </Button>
@@ -193,7 +194,7 @@
                                        Width="50" 
                                        Height="50"
                                        Margin="0,0,0,10"/>
-                <TextBlock Text="Завантаження рецептів..." 
+                <TextBlock Text="{translations:Txt msgDownloadingRecipes}" 
                            FontSize="14" 
                            Foreground="#666666"/>
             </StackPanel>
@@ -206,7 +207,7 @@
                                        Width="50" 
                                        Height="50"
                                        Margin="0,0,0,10"/>
-                <TextBlock Text="Видалення рецепта..." 
+                <TextBlock Text="{translations:Txt msgDeletingRecipe}" 
                            FontSize="14" 
                            Foreground="#666666"/>
             </StackPanel>
@@ -276,7 +277,7 @@
                                                 HorizontalAlignment="Right"
                                                 VerticalAlignment="Top"
                                                 Margin="5"
-                                                ToolTip="Видалити рецепт"
+                                                ToolTip="{translations:Txt lblDeleteRecipe}"
                                                 Panel.ZIndex="1">
                                             <icons:PackIconMaterial Kind="Close" Width="12" Height="12"/>
                                         </Button>
@@ -312,12 +313,12 @@
                             Foreground="#CCCCCC"
                             HorizontalAlignment="Center"
                             Margin="0,0,0,16"/>
-                <TextBlock Text="Рецепти відсутні" 
+                <TextBlock Text="{translations:Txt msgNoRecipesFound}" 
                            FontSize="18" 
                            Foreground="#666666"
                            HorizontalAlignment="Center"
                            Margin="0,0,0,8"/>
-                <TextBlock Text="Додайте свій перший рецепт, щоб почати" 
+                <TextBlock Text="{translations:Txt msgAddFirstRecipe}" 
                            FontSize="14" 
                            Foreground="#999999"
                            HorizontalAlignment="Center"/>

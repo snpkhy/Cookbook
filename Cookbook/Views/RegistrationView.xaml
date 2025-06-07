@@ -8,6 +8,7 @@
              xmlns:prism="http://prismlibrary.com/"
              xmlns:converters="clr-namespace:Cookbook.Converters"
              xmlns:enums="clr-namespace:Cookbook.Models.Enums"
+             xmlns:translations="clr-namespace:LanguageTranslation;assembly=LanguageTranslation"
              mc:Ignorable="d" 
              d:DesignHeight="600" d:DesignWidth="450"
              prism:ViewModelLocator.AutoWireViewModel="True"
@@ -37,7 +38,7 @@
 
         <TextBlock Grid.Row="0" 
                    Margin="{StaticResource Margin}"
-                   Text="Welcome to Cookbook!"
+                   Text="{translations:Txt msgGreeting}"
                    Style="{StaticResource TextBlockStyle}"
                    FontSize="24"/>
 
@@ -65,7 +66,7 @@
                             Style="{StaticResource StackPanelStyle}"
                             Orientation="Vertical">
                     <TextBlock Style="{StaticResource TextBlockStyle}"
-                               Text="First name"
+                               Text="{translations:Txt lblFirstName}"
                                HorizontalAlignment="Left"/>
                     <TextBox Style="{StaticResource TextBoxStyle}"
                              Text="{Binding FirstName}"/>
@@ -75,7 +76,7 @@
                             Style="{StaticResource StackPanelStyle}"
                             Orientation="Vertical">
                     <TextBlock Style="{StaticResource TextBlockStyle}"
-                               Text="Last name"
+                               Text="{translations:Txt lblLastName}"
                                HorizontalAlignment="Left"/>
                     <TextBox Style="{StaticResource TextBoxStyle}"
                              Text="{Binding LastName}"/>
@@ -86,7 +87,7 @@
                             Style="{StaticResource StackPanelStyle}"
                             Orientation="Vertical">
                     <TextBlock Style="{StaticResource TextBlockStyle}"
-                               Text="Email address"
+                               Text="{translations:Txt lblEmailAddress}"
                                HorizontalAlignment="Left"/>
                     <TextBox Style="{StaticResource TextBoxStyle}"
                              Text="{Binding Email}"/>
@@ -98,7 +99,7 @@
                             Orientation="Vertical">
                     <TextBlock Style="{StaticResource TextBlockStyle}"
                                HorizontalAlignment="Left"
-                               Text="Date of birth"/>
+                               Text="{translations:Txt lblDateOfBirth}"/>
                     <DatePicker FontSize="16"
                                 Margin="{StaticResource Margin}"
                                 SelectedDate="{Binding Birthday}"/>
@@ -109,7 +110,7 @@
                             Orientation="Vertical"
                             Style="{StaticResource StackPanelStyle}">
                     <TextBlock Style="{StaticResource TextBlockStyle}"
-                               Text="Gender"
+                               Text="{translations:Txt lblGender}"
                                HorizontalAlignment="Left"/>
                     <ItemsControl ItemsSource="{Binding Source={x:Type enums:Gender}, Converter={StaticResource GenderToItemsSourceConverter}}">
                         <ItemsControl.ItemsPanel>
@@ -140,7 +141,7 @@
                             Grid.ColumnSpan="2"
                             Orientation="Vertical"
                             Style="{StaticResource StackPanelStyle}">
-                    <TextBlock Text="Password"
+                    <TextBlock Text="{translations:Txt lblPassword}"
                                Style="{StaticResource TextBlockStyle}"
                                HorizontalAlignment="Left"/>
                     <TextBox Style="{StaticResource TextBoxStyle}"
@@ -150,7 +151,7 @@
                         Grid.Column="0"
                         Grid.ColumnSpan="2"
                         Style="{StaticResource ButtonStyle}"
-                        Content="Sign up"
+                        Content="{translations:Txt lblSignUp}"
                         Width="200"
                         Command="{Binding SignUpCommand}"/>
                 <!--<StackPanel Grid.Row="6"

@@ -3,6 +3,7 @@ using Cookbook.Models.Enums;
 using Cookbook.Services;
 using MahApps.Metro.Controls.Dialogs;
 using System.Text.RegularExpressions;
+using Cookbook.Dao;
 
 namespace Cookbook.ViewModels;
 
@@ -78,11 +79,11 @@ public class RegistrationViewModel : BindableBase, IDialogAware
 		//todo
 		return true;
 		//return !string.IsNullOrWhiteSpace(FirstName) &&
-		//       !string.IsNullOrWhiteSpace(LastName) &&
-		//       !string.IsNullOrWhiteSpace(Email) &&
-		//       !string.IsNullOrWhiteSpace(Password) &&
-		//       IsValidEmail(Email) && 
-		//       Password.Length > 6;
+		//       !string.IsNullOrWhiteSpace(LastName) &&
+		//       !string.IsNullOrWhiteSpace(Email) &&
+		//       !string.IsNullOrWhiteSpace(Password) &&
+		//       IsValidEmail(Email) && 
+		//       Password.Length > 6;
 	}
 	private bool IsValidEmail(string email)
 	{
@@ -104,33 +105,37 @@ public class RegistrationViewModel : BindableBase, IDialogAware
 		var errors = new List<string>();
 
 		if (string.IsNullOrWhiteSpace(FirstName))
-			errors.Add("First name is required");
+			errors.Add(LanguageTranslation.Translations.Instance.Translate("msgFirstNameRequired"));
 		else if (FirstName.Trim().Length < 2)
-			errors.Add("First name must be at least 2 characters");
+			errors.Add(LanguageTranslation.Translations.Instance.Translate("msgFirstNameMinLength"));
 
 		if (string.IsNullOrWhiteSpace(LastName))
-			errors.Add("Last name is required");
+			errors.Add(LanguageTranslation.Translations.Instance.Translate("msgLastNameRequired"));
 		else if (LastName.Trim().Length < 2)
-			errors.Add("Last name must be at least 2 characters");
+			errors.Add(LanguageTranslation.Translations.Instance.Translate("msgLastNameMinLength"));
 
 		if (string.IsNullOrWhiteSpace(Email))
-			errors.Add("Email is required");
+			errors.Add(LanguageTranslation.Translations.Instance.Translate("msgEmailRequired"));
 		else if (!IsValidEmail(Email))
-			errors.Add("Please enter a valid email address");
+			errors.Add(LanguageTranslation.Translations.Instance.Translate("msgEmailInvalid"));
 
 		if (string.IsNullOrWhiteSpace(Password))
-			errors.Add("Password is required");
+			errors.Add(LanguageTranslation.Translations.Instance.Translate("msgPasswordRequired"));
 		else if (Password.Length < 6)
-			errors.Add("Password must be at least 6 characters");
+			errors.Add(LanguageTranslation.Translations.Instance.Translate("msgPasswordMinLength"));
 
 		if (Birthday > DateTime.Now.AddYears(-13))
-			errors.Add("You must be at least 13 years old");
+			errors.Add(LanguageTranslation.Translations.Instance.Translate("msgAgeRestriction"));
 
 		if (Birthday < DateTime.Now.AddYears(-120))
-			errors.Add("Please enter a valid birth date");
+			errors.Add(LanguageTranslation.Translations.Instance.Translate("msgValidBirthDate"));
 
 		if (errors.Any())
 		{
+			// Join all errors into a single string for display
+			_dialogCoordinator.ShowMessageAsync(this,
+				LanguageTranslation.Translations.Instance.Translate("lblValidationError"),
+				string.Join(Environment.NewLine, errors));
 			return false;
 		}
 
@@ -138,8 +143,8 @@ public class RegistrationViewModel : BindableBase, IDialogAware
 	}
 	private async Task SignUpAsync()
 	{
-		var loadingDialog = await _dialogCoordinator.ShowProgressAsync(this, "Creating Account",
-			"Please wait while we create your account...");
+		var loadingDialog = await _dialogCoordinator.ShowProgressAsync(this, LanguageTranslation.Translations.Instance.Translate("lblCreatingAccount"),
+			LanguageTranslation.Translations.Instance.Translate("msgCreatingAccount"));
 		loadingDialog.SetIndeterminate();
 
 		try
@@ -147,8 +152,7 @@ public class RegistrationViewModel : BindableBase, IDialogAware
 			if (!ValidateInput())
 			{
 				await loadingDialog.CloseAsync();
-				await _dialogCoordinator.ShowMessageAsync(this, "Validation Error",
-					"Please check your input and try again.");
+				// Error message already displayed by ValidateInput()
 				return;
 			}
 
@@ -156,8 +160,8 @@ public class RegistrationViewModel : BindableBase, IDialogAware
 			if (existingUser != null)
 			{
 				await loadingDialog.CloseAsync();
-				await _dialogCoordinator.ShowMessageAsync(this, "Registration Error",
-					"A user with this email already exists.");
+				await _dialogCoordinator.ShowMessageAsync(this, LanguageTranslation.Translations.Instance.Translate("lblRegistrationError"),
+					LanguageTranslation.Translations.Instance.Translate("msgEmailExists"));
 				return;
 			}
 
@@ -180,8 +184,8 @@ public class RegistrationViewModel : BindableBase, IDialogAware
 
 			if (createdUser != null!)
 			{
-				await _dialogCoordinator.ShowMessageAsync(this, "Success",
-					"Account created successfully! Welcome to Cookbook!");
+				await _dialogCoordinator.ShowMessageAsync(this, LanguageTranslation.Translations.Instance.Translate("lblSuccess"),
+					LanguageTranslation.Translations.Instance.Translate("msgAccountCreated"));
 
 				var parameters = new DialogParameters
 				{
@@ -191,14 +195,15 @@ public class RegistrationViewModel : BindableBase, IDialogAware
 			}
 			else
 			{
-				await _dialogCoordinator.ShowMessageAsync(this, "Registration Error",
-					"Failed to create user account. Please try again.");
+				await _dialogCoordinator.ShowMessageAsync(this, LanguageTranslation.Translations.Instance.Translate("lblRegistrationError"),
+					LanguageTranslation.Translations.Instance.Translate("msgAccountCreationFailed"));
 			}
 		}
 		catch (Exception ex)
 		{
 			await loadingDialog.CloseAsync();
-			await _dialogCoordinator.ShowMessageAsync(this, "Error", $"Registration error: {ex.Message}");
+			await _dialogCoordinator.ShowMessageAsync(this, LanguageTranslation.Translations.Instance.Translate("lblError"),
+													   LanguageTranslation.Translations.Instance.Translate("msgRegistrationGenericError"));
 			System.Diagnostics.Debug.WriteLine($"Registration error: {ex}");
 		}
 	}

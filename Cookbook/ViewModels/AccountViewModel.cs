@@ -244,8 +244,13 @@ public class AccountViewModel : BindableBase
 
 		try
 		{
-			Password = !string.IsNullOrEmpty(user.Password) ?
-				Cryptography.Decrypt(user.Password) : string.Empty;
+
+			var currPassword = user.Password;
+			var decryptedPassword = Cryptography.Decrypt(currPassword);
+
+
+			//Password = !string.IsNullOrEmpty(user.Password) ?
+			//	Cryptography.Decrypt(user.Password) : string.Empty;
 		}
 		catch
 		{
@@ -284,6 +289,12 @@ public class AccountViewModel : BindableBase
 
 				ProfileImageSource = bitmap;
 				HasProfileImage = true;
+
+				//todo
+			
+				_currentUser.Photo = openFileDialog.FileName;
+				await _userService.UpdateUserAsync(_currentUser);
+
 			}
 			catch (Exception ex)
 			{

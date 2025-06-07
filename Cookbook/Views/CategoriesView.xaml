@@ -7,6 +7,7 @@
              xmlns:icons="http://metro.mahapps.com/winfx/xaml/iconpacks"
              xmlns:viewModels="clr-namespace:Cookbook.ViewModels"
              xmlns:converters="clr-namespace:Cookbook.Converters"
+             xmlns:translations="clr-namespace:LanguageTranslation;assembly=LanguageTranslation"
              xmlns:prism="http://prismlibrary.com/"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800"
@@ -44,12 +45,12 @@
                     <Setter.Value>
                         <ControlTemplate TargetType="Button">
                             <Border Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="8"
-                                Padding="{TemplateBinding Padding}">
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="8"
+                                    Padding="{TemplateBinding Padding}">
                                 <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
                             </Border>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
@@ -77,11 +78,11 @@
                     <Setter.Value>
                         <ControlTemplate TargetType="Button">
                             <Border Background="{TemplateBinding Background}"
-                                CornerRadius="15"
-                                Width="{TemplateBinding Width}"
-                                Height="{TemplateBinding Height}">
+                                    CornerRadius="15"
+                                    Width="{TemplateBinding Width}"
+                                    Height="{TemplateBinding Height}">
                                 <ContentPresenter HorizontalAlignment="Center"
-                                            VerticalAlignment="Center"/>
+                                                VerticalAlignment="Center"/>
                             </Border>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
@@ -116,10 +117,10 @@
                     <Setter.Value>
                         <ControlTemplate TargetType="Button">
                             <Border Background="{TemplateBinding Background}"
-                                CornerRadius="4"
-                                Padding="{TemplateBinding Padding}">
+                                    CornerRadius="4"
+                                    Padding="{TemplateBinding Padding}">
                                 <ContentPresenter HorizontalAlignment="Center"
-                                            VerticalAlignment="Center"/>
+                                                VerticalAlignment="Center"/>
                             </Border>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
@@ -147,7 +148,7 @@
         </Grid.RowDefinitions>
 
         <TextBlock Grid.Row="0" 
-                   Text="Рецепти" 
+                   Text="{translations:Txt lblRecipes}" 
                    Style="{StaticResource HeaderTextBlock}"
                    HorizontalAlignment="Left"
                    Margin="20,20,20,20"/>
@@ -164,7 +165,7 @@
                                             Height="16" 
                                             Margin="0,0,5,0"
                                             VerticalAlignment="Center"/>
-                    <TextBlock Text="Додати рецепт" 
+                    <TextBlock Text="{translations:Txt lblAddRecipe}" 
                                VerticalAlignment="Center"/>
                 </StackPanel>
             </Button>
@@ -178,7 +179,7 @@
                                             Height="16" 
                                             Margin="0,0,5,0"
                                             VerticalAlignment="Center"/>
-                    <TextBlock Text="Оновити"
+                    <TextBlock Text="{translations:Txt lblUpdate}"
                                VerticalAlignment="Center"/>
                 </StackPanel>
             </Button>
@@ -193,19 +194,20 @@
                                        Width="50" 
                                        Height="50"
                                        Margin="0,0,0,10"/>
-                <TextBlock Text="Завантаження рецептів..." 
+                <TextBlock Text="{translations:Txt msgDownloadingRecipes}" 
                            FontSize="14" 
                            Foreground="#666666"/>
             </StackPanel>
 
             <StackPanel Orientation="Vertical" 
-                        HorizontalAlignment="Center" VerticalAlignment="Center"
+                        HorizontalAlignment="Center" 
+                        VerticalAlignment="Center"
                         Visibility="{Binding IsDeletingRecipe, Converter={StaticResource BooleanToVisibilityConverter}}">
                 <controls:ProgressRing IsActive="{Binding IsDeletingRecipe}" 
                                        Width="50" 
                                        Height="50"
                                        Margin="0,0,0,10"/>
-                <TextBlock Text="Видалення рецепта..." 
+                <TextBlock Text="{translations:Txt msgDeletingRecipe}" 
                            FontSize="14" 
                            Foreground="#666666"/>
             </StackPanel>
@@ -275,11 +277,9 @@
                                                 HorizontalAlignment="Right"
                                                 VerticalAlignment="Top"
                                                 Margin="5"
-                                                ToolTip="Видалити рецепт"
+                                                ToolTip="{translations:Txt lblDeleteRecipe}"
                                                 Panel.ZIndex="1">
-                                            <icons:PackIconMaterial Kind="Close" 
-                                                                    Width="12" 
-                                                                    Height="12"/>
+                                            <icons:PackIconMaterial Kind="Close" Width="12" Height="12"/>
                                         </Button>
                                     </Grid>
                                 </Button>
@@ -308,17 +308,17 @@
                 </StackPanel.Style>
 
                 <icons:PackIconMaterial Kind="ChefHat" 
-                                        Width="64" 
-                                        Height="64" 
-                                        Foreground="#CCCCCC"
-                                        HorizontalAlignment="Center"
-                                        Margin="0,0,0,16"/>
-                <TextBlock Text="Рецепти відсутні" 
+                            Width="64" 
+                            Height="64" 
+                            Foreground="#CCCCCC"
+                            HorizontalAlignment="Center"
+                            Margin="0,0,0,16"/>
+                <TextBlock Text="{translations:Txt msgNoRecipesFound}" 
                            FontSize="18" 
                            Foreground="#666666"
                            HorizontalAlignment="Center"
                            Margin="0,0,0,8"/>
-                <TextBlock Text="Додайте свій перший рецепт, щоб почати" 
+                <TextBlock Text="{translations:Txt msgAddFirstRecipe}" 
                            FontSize="14" 
                            Foreground="#999999"
                            HorizontalAlignment="Center"/>
