@@ -170,10 +170,15 @@
                                       Margin="0,0,0,15"/>
 
                             <TextBlock Text="{translations:Txt lblCategories}" Style="{StaticResource SubHeader}"/>
-                            <ComboBox Style="{StaticResource ComboBoxStyle}" Margin="0,0,0,15"/>
+                            <ComboBox Style="{StaticResource ComboBoxStyle}" 
+                                      ItemsSource="{Binding CategoriesNames}"
+                                      SelectedItem="{Binding SelectedCategoryName}"
+                                      Margin="0,0,0,15"/>
 
                             <TextBlock Text="{translations:Txt lblCollections}" Style="{StaticResource SubHeader}"/>
-                            <ComboBox Style="{StaticResource ComboBoxStyle}" Margin="0,0,0,15"/>
+                            <ComboBox Style="{StaticResource ComboBoxStyle}"
+                                      ItemsSource="{Binding Collection}"
+                                      Margin="0,0,0,15"/>
 
                             <TextBlock Text="{translations:Txt lblSource}" Style="{StaticResource SubHeader}"/>
                             <TextBox Text="{Binding Source}" 

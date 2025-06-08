@@ -643,7 +643,7 @@ namespace Cookbook.ViewModels
 				Name = CookbookName ?? Translations.Instance.Translate("msgMyRecipeBook"),
 				TableOfContent = SelectedTableContent,
 				PageNumber = SelectedPageNumber,
-				PageSize = SelectedPageSize ?? "A4 8.27\" x 11.69\"", // This can also be localized if needed
+				PageSize = SelectedPageSize ?? "A4 8.27\" x 11.69\"",
 				PageOrientation = SelectedPageOrientation,
 				PageMargin = SelectedPageMargins,
 				Items = CookbookItems.Select(vm => vm.Item).ToList(),

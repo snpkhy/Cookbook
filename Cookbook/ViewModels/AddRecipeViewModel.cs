@@ -15,7 +15,6 @@ public class AddRecipeViewModel : BindableBase
 	private readonly IRecipeService _recipeService;
 	private readonly INavigationService _navigationService;
 	private readonly IUserDao _userDao;
-	private readonly IUserService _userService;
 
 	private string? _saturatedFat;
 	public string? SaturatedFat
@@ -99,6 +98,39 @@ public class AddRecipeViewModel : BindableBase
 	{
 		get => _title;
 		set => SetProperty(ref _title, value);
+	}
+
+	private List<string> _collection = 
+	[
+		LanguageTranslation.Translations.Instance.Translate("lblMeatDishes"),
+		LanguageTranslation.Translations.Instance.Translate("lblFishAndSeafood"),
+		LanguageTranslation.Translations.Instance.Translate("lblPastriesAndDesserts")
+	];
+	public List<string> Collection
+	{
+		get => _collection;
+		set => SetProperty(ref _collection, value);
+	}
+
+	private List<string> _categoriesNames = 
+	[
+		LanguageTranslation.Translations.Instance.Translate("lblUkrainianCuisine"),
+		LanguageTranslation.Translations.Instance.Translate("lblItalianCuisine"),
+		LanguageTranslation.Translations.Instance.Translate("lblAsianCuisine	"),
+		LanguageTranslation.Translations.Instance.Translate("lblFrenchCuisine"),
+		LanguageTranslation.Translations.Instance.Translate("lblMexicanCuisine")
+	];
+	public List<string> CategoriesNames
+	{
+		get => _categoriesNames;
+		set => SetProperty(ref _categoriesNames, value);
+	}
+
+	private string _selectedCategoryName;
+	public string SelectedCategoryName
+	{
+		get => _selectedCategoryName;
+		set => SetProperty(ref _selectedCategoryName, value);
 	}
 
 	private List<string> _courses =
@@ -210,6 +242,20 @@ public class AddRecipeViewModel : BindableBase
 			LanguageTranslation.Translations.Instance.Translate("categoryMainDish"),
 			LanguageTranslation.Translations.Instance.Translate("categorySideDish"),
 			LanguageTranslation.Translations.Instance.Translate("categorySnack")
+		];
+		CategoriesNames =
+		[
+			LanguageTranslation.Translations.Instance.Translate("lblUkrainianCuisine"),
+			LanguageTranslation.Translations.Instance.Translate("lblItalianCuisine"),
+			LanguageTranslation.Translations.Instance.Translate("lblAsianCuisine"),
+			LanguageTranslation.Translations.Instance.Translate("lblFrenchCuisine"),
+			LanguageTranslation.Translations.Instance.Translate("lblMexicanCuisine")
+		];
+		Collection =
+		[
+			LanguageTranslation.Translations.Instance.Translate("lblMeatDishes"),
+			LanguageTranslation.Translations.Instance.Translate("lblFishAndSeafood"),
+			LanguageTranslation.Translations.Instance.Translate("lblPastriesAndDesserts")
 		];
 	}
 

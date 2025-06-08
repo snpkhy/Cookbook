@@ -40,6 +40,24 @@ namespace Cookbook.DataBase
 				.WithOne()
 				.HasForeignKey<RecipePhoto>(rp => rp.RecipeId);
 
+			modelBuilder.Entity<RecipeCategory>()
+				.HasOne(rc => rc.Recipe)
+				.WithMany(r => r.RecipeCategories)
+				.HasForeignKey(rc => rc.RecipeId);
+
+			modelBuilder.Entity<RecipeCategory>()
+				.HasOne(rc => rc.Category)
+				.WithMany(c => c.RecipeCategories)
+				.HasForeignKey(rc => rc.CategoryId);
+
+			modelBuilder.Entity<Category>().HasData(
+				new Category { Id = Guid.NewGuid(), Name = "Українська кухня" },
+				new Category { Id = Guid.NewGuid(), Name = "Італійська кухня" },
+				new Category { Id = Guid.NewGuid(), Name = "Азіатська кухня" },
+				new Category { Id = Guid.NewGuid(), Name = "Французька кухня" },
+				new Category { Id = Guid.NewGuid(), Name = "Мексиканська кухня" }
+			);
+
 			base.OnModelCreating(modelBuilder);
 		}
 	}

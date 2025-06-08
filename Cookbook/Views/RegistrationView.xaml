@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:Cookbook.Views"
              xmlns:viewModels="clr-namespace:Cookbook.ViewModels"
+             xmlns:controls="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:prism="http://prismlibrary.com/"
              xmlns:converters="clr-namespace:Cookbook.Converters"
              xmlns:enums="clr-namespace:Cookbook.Models.Enums"
@@ -144,8 +145,13 @@
                     <TextBlock Text="{translations:Txt lblPassword}"
                                Style="{StaticResource TextBlockStyle}"
                                HorizontalAlignment="Left"/>
-                    <TextBox Style="{StaticResource TextBoxStyle}"
-                             Text="{Binding Password}"/>
+                    <!--<TextBox Style="{StaticResource TextBoxStyle}"
+                             Text="{Binding Password}"/>-->
+                    <PasswordBox FontSize="16"
+                                 Margin="{StaticResource Margin}"
+                                 controls:TextBoxHelper.Watermark="{translations:Txt lblPassword}"
+                                 controls:PasswordBoxBindingBehavior.Password="{Binding Password}"
+                                 Style="{DynamicResource MahApps.Styles.PasswordBox.Button.Revealed}"/>
                 </StackPanel>
                 <Button Grid.Row="5"
                         Grid.Column="0"

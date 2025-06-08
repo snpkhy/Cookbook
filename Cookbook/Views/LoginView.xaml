@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:controls="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:icons="http://metro.mahapps.com/winfx/xaml/iconpacks"
              xmlns:viewModels="clr-namespace:Cookbook.ViewModels"
              xmlns:prism="http://prismlibrary.com/"
@@ -74,8 +75,13 @@
                     <TextBlock Text="{translations:Txt lblPassword}"
                                Style="{StaticResource TextBlockStyle}"
                                HorizontalAlignment="Left"/>
-                    <TextBox Style="{StaticResource TextBoxStyle}"
-                             Text="{Binding Password}"/>
+                    <!--<TextBox Style="{StaticResource TextBoxStyle}"
+                             Text="{Binding Password}"/>-->
+                    <PasswordBox FontSize="16"
+                                 Margin="{StaticResource Margin}"
+                                 controls:TextBoxHelper.Watermark="{translations:Txt lblPassword}"
+                                 controls:PasswordBoxBindingBehavior.Password="{Binding Password}"
+                                 Style="{DynamicResource MahApps.Styles.PasswordBox.Button.Revealed}"/>
                 </StackPanel>
                 <CheckBox Grid.Row="3"
                           Margin="10"

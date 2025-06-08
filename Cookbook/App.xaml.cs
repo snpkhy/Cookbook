@@ -26,6 +26,7 @@ public partial class App
 
 	protected override void RegisterTypes(IContainerRegistry containerRegistry)
 	{
+		containerRegistry.RegisterSingleton<ICategoryService, CategoryService>();
 		containerRegistry.RegisterSingleton<IUserDao, UserDao>();
 		containerRegistry.RegisterSingleton<IPdfService, PdfService>();
 		containerRegistry.RegisterSingleton<INavigationService, NavigationService>();

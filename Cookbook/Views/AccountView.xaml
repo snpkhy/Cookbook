@@ -336,8 +336,13 @@
                     <TextBlock Text="{translations:Txt lblPassword}"
                        Style="{StaticResource TextBlockStyle}"
                        HorizontalAlignment="Left"/>
-                    <TextBox Style="{StaticResource TextBoxStyle}"
-                             Text="{Binding Password}"/>
+                    <!--<TextBox Style="{StaticResource TextBoxStyle}"
+                             Text="{Binding Password}"/>-->
+                    <PasswordBox FontSize="16"
+                                 Margin="{StaticResource Margin}"
+                                 controls:TextBoxHelper.Watermark="{translations:Txt lblPassword}"
+                                 controls:PasswordBoxBindingBehavior.Password="{Binding Password}"
+                                 Style="{DynamicResource MahApps.Styles.PasswordBox.Button.Revealed}"/>
                 </StackPanel>
             </Grid>
         </Border>
